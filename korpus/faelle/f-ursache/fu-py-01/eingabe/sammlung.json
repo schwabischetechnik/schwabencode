@@ -1,0 +1,8 @@
+{
+  "symptom": "Gebühr von 50 Cent bei Rückgabe am Fälligkeitstag",
+  "betroffene_stellen": [
+    {"datei": "buecherei/ausleihe.py", "zeile": 48, "grund": "setzt die Gebühr bei der Rückgabe fest"},
+    {"datei": "buecherei/gebuehren.py", "zeile": 20, "grund": "mahngebuehr_cent() rechnet mit verspaetung_tage()"}
+  ],
+  "fehlende_angaben": ["Uhrzeit der Rückgabe"]
+}

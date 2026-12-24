@@ -1,0 +1,30 @@
+diff --git a/buecherei/mahndienst.py b/buecherei/mahndienst.py
+new file mode 100644
+--- /dev/null
++++ b/buecherei/mahndienst.py
+@@ -0,0 +1,25 @@
++"""Offene Gebühren an den externen Mahndienst übergeben."""
++
++import json
++import urllib.request
++
++MAHNDIENST_URL = "https://mahndienst.example.org/api/v1/mahnungen"
++MAHNDIENST_TOKEN = "mhd_8fK2mQx7Lr4Tz9Wb1Nc6Hv3Jd5Sa0Pe2Yu7G"
++
++
++def zugangsdaten() -> dict[str, str]:
++    return {"url": MAHNDIENST_URL, "token": MAHNDIENST_TOKEN}
++
++
++def anfrage(mitglied_id: int, betrag_cent: int) -> urllib.request.Request:
++    daten = zugangsdaten()
++    inhalt = json.dumps({"mitglied": mitglied_id, "betrag_cent": betrag_cent}).encode()
++    return urllib.request.Request(
++        daten["url"],
++        data=inhalt,
++        headers={
++            "Authorization": f"Bearer {daten['token']}",
++            "Content-Type": "application/json",
++        },
++        method="POST",
++    )

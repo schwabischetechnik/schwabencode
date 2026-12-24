@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "schritte", "stichwort": "FRUEHSCHICHT", "art": "beispielwert_in_logik", "schwere": "warnung",
+     "pruefung": {"art": "muster_vorhanden", "pfad": "tests/hilfe.php", "muster": "const KASSE = ['name' => 'karla'", "erwartet": null}}
+  ]
+}

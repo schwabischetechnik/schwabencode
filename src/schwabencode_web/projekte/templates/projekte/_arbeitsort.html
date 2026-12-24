@@ -1,0 +1,10 @@
+{% load i18n %}<section id="arbeitsort" class="abschnitt">
+  <h2>{% translate "Arbeitsort" %}</h2>
+  {% if gespeichert and abschnitt == "arbeitsort" %}<p class="bestaetigung" role="status">{% translate "Gespeichert." %}</p>{% endif %}
+  <form method="post" action="{% url 'einrichtung_arbeitsort' projekt.kurz %}" hx-post="{% url 'einrichtung_arbeitsort' projekt.kurz %}" hx-target="#arbeitsort" hx-swap="outerHTML">
+    {% csrf_token %}
+    {{ arbeitsort.as_div }}
+    <button type="submit">{% translate "Arbeitsort speichern" %}</button>
+  </form>
+</section>
+{% if oob %}{% include "projekte/_kopf.html" %}{% endif %}

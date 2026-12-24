@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "validierungen"
+  ],
+  "properties": {
+    "validierungen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "art",
+          "konsumenten",
+          "randfaelle",
+          "fixplan"
+        ],
+        "properties": {
+          "art": {
+            "enum": [
+              "minimal",
+              "strukturell"
+            ]
+          },
+          "konsumenten": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "datei",
+                "betroffen",
+                "grund"
+              ],
+              "properties": {
+                "datei": {
+                  "type": "string"
+                },
+                "betroffen": {
+                  "enum": [
+                    "ja",
+                    "nein",
+                    "unklar"
+                  ]
+                },
+                "grund": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "randfaelle": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fixplan": {
+            "$einbinden": "plan"
+          }
+        }
+      },
+      "maxItems": 2
+    }
+  }
+}

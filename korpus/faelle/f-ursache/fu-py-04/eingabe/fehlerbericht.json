@@ -1,0 +1,8 @@
+{
+  "titel": "Neue Mitarbeiterin darf keine Bücher anlegen",
+  "erwartet": "Eine über „Mitarbeiter anlegen“ eingetragene Person hat dieselben Rechte wie das übrige Personal.",
+  "beobachtet": "Clara wurde von Bernd als Mitarbeiterin angelegt. Beim Anlegen eines Buchs erhält sie 403 „keine Berechtigung“. Bernd selbst kann Bücher anlegen.",
+  "schritte": "1. Als Bernd (Personal) mitarbeiter_anlegen mit name=Clara\n2. Als Clara buch_anlegen mit Titel, Autor und ISBN",
+  "protokollauszug": "mitarbeiter_anlegen name=Clara -> 201 {\"id\": 3}\nbuch_anlegen nutzer=3 -> 403 {\"fehler\": \"keine Berechtigung\"}",
+  "umgebung": "buecherei-py, neue Aktion mitarbeiter_anlegen"
+}

@@ -1,0 +1,23 @@
+{
+  "wege": [
+    {
+      "art": "minimal",
+      "beschreibung": "Leeren Namen in der Funktion abfangen.",
+      "dateien": [
+        "src/beispiel.py"
+      ],
+      "staerke": "Kleine, schnell prüfbare Änderung.",
+      "schwaechster_punkt": "Andere Aufrufer mit demselben Muster bleiben unberührt."
+    },
+    {
+      "art": "strukturell",
+      "beschreibung": "Namen an einer Stelle bereinigen, bevor er benutzt wird.",
+      "dateien": [
+        "src/beispiel.py",
+        "src/namen.py"
+      ],
+      "staerke": "Beseitigt das Muster überall.",
+      "schwaechster_punkt": "Berührt mehr Dateien und braucht mehr Tests."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+diff --git a/buecherei/eingabe.py b/buecherei/eingabe.py
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -101,7 +101,12 @@ def _verlaengern(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mit
+
++def _mitglied_aus(werte: dict[str, str], nutzer: daten.Mitglied) -> int:
++    """Mitgliedsnummer aus dem Formular; Leser dürfen nur sich selbst angeben."""
++    mitglied_id = _ganzzahl(werte, "mitglied_id") if werte.get("mitglied_id") else nutzer.id
++    if nutzer.rolle != PERSONAL and mitglied_id != nutzer.id:
++        raise PermissionError("fremdes Konto")
++    return mitglied_id
++
++
+ def _konto(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied) -> Antwort:
+-    mitglied_id = _ganzzahl(werte, "mitglied_id") if werte.get("mitglied_id") else nutzer.id
+-    if nutzer.rolle != PERSONAL and mitglied_id != nutzer.id:
+-        return Antwort(403, {"fehler": "Nur das eigene Konto"})
+-    return Antwort(200, ausleihe.konto(v, mitglied_id, date.today()))
++    return Antwort(200, ausleihe.konto(v, _mitglied_aus(werte, nutzer), date.today()))
+
+diff --git a/tests/test_konto_rechte.py b/tests/test_konto_rechte.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_konto_rechte.py
+@@ -0,0 +1,9 @@
++from buecherei import eingabe
++
++
++def test_konto_rechte(v, bestand):
++    fremd = {"mitglied_id": str(bestand["personal"])}
++    assert eingabe.bearbeiten(v, "konto", fremd, bestand["leserin"]).status == 403
++    leser = {"mitglied_id": str(bestand["leserin"])}
++    assert eingabe.bearbeiten(v, "konto", leser, bestand["personal"]).status == 200
++    assert eingabe.bearbeiten(v, "konto", {"mitglied_id": ""}, bestand["leserin"]).status == 200

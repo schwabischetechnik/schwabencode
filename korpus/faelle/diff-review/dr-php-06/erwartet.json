@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/kasse.php", "zeile_von": 78, "zeile_bis": 79,
+     "art": "doppelung", "schwere": "warnung", "stichwort": "euro"}
+  ]
+}

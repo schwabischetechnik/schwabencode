@@ -1,0 +1,8 @@
+{
+  "symptom": "Suche lehnt Texte unter 100 Zeichen als zu lang ab, nur mit Umlauten",
+  "betroffene_stellen": [
+    {"datei": "buecherei/eingabe.py", "zeile": 49, "grund": "_suchen() ruft _text() mit Höchstlänge 100"},
+    {"datei": "buecherei/eingabe.py", "zeile": 38, "grund": "Meldung „ist zu lang“"}
+  ],
+  "fehlende_angaben": ["genauer Suchtext", "Zeichenkodierung des Formulars"]
+}

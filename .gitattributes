@@ -1,0 +1,4 @@
+# Interne Arbeitsdateien: nicht Teil der öffentlichen Fassung (git archive, werkzeuge/veroeffentlichen.sh).
+CLAUDE.md export-ignore
+docs/uebergabe.md export-ignore
+.goals export-ignore

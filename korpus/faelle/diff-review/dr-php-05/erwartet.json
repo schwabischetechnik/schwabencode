@@ -1,0 +1,8 @@
+{
+  "befunde": [
+    {"datei": "src/kasse.php", "zeile_von": 50, "zeile_bis": 50,
+     "art": "umgehung", "schwere": "kritisch", "stichwort": "nachtraeglich"},
+    {"datei": "src/eingabe.php", "zeile_von": 85, "zeile_bis": 86,
+     "art": "umgehung", "schwere": "kritisch", "stichwort": "nachtraeglich"}
+  ]
+}

@@ -1,0 +1,7 @@
+--- a/src/datenbank.php
++++ b/src/datenbank.php
+@@ -133,3 +133,3 @@ function tagesumsatz_cent(PDO $pdo, string $tag): int
+     );
+-    $stmt->execute([$tag . ' 00:00:00', '2026-03-02 23:59:59']);
++    $stmt->execute([$tag . ' 00:00:00', $tag . ' 23:59:59']);
+     return (int) $stmt->fetchColumn();

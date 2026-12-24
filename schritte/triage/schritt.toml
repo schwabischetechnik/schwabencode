@@ -1,0 +1,36 @@
+kennung = "triage"
+version = 1
+titel = "Triage der Aufgabe"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "keine"
+ueberlauf = "kuerzen"
+blind = []
+
+[modell]
+profil = "klein"
+temperatur = 0.0
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 600
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "issue_text"
+pflicht = true
+max_token = 4000
+
+[[paket]]
+quelle = "projektbeschreibung"
+pflicht = false
+max_token = 3000
+
+[[paket]]
+quelle = "werkzeug_treffer"
+pflicht = false
+max_token = 2000

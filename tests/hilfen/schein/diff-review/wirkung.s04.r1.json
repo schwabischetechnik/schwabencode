@@ -1,0 +1,21 @@
+{
+  "befunde": [
+    {
+      "art": "logikfehler",
+      "schwere": "kritisch",
+      "datei": "rechner/__init__.py",
+      "zeile": 17,
+      "titel": "summe_bis lässt n weg",
+      "stelle": "    return sum(range(1, n))",
+      "folge": "summe_bis(3) ergibt 3 statt 6: range(1, n) endet vor n.",
+      "vorschlag": "range(1, n + 1) verwenden.",
+      "pruefung": {
+        "art": "muster_vorhanden",
+        "pfad": "rechner/__init__.py",
+        "muster": "range(1, n))",
+        "erwartet": null
+      }
+    }
+  ],
+  "nicht_geprueft": []
+}

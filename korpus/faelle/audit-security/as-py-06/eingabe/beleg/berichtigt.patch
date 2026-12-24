@@ -1,0 +1,16 @@
+--- a/buecherei/mahndienst.py
++++ b/buecherei/mahndienst.py
+@@ -2,11 +2,11 @@
+
+ import json
++import os
+ import urllib.request
+
+ MAHNDIENST_URL = "https://mahndienst.example.org/api/v1/mahnungen"
+-MAHNDIENST_TOKEN = "mhd_8fK2mQx7Lr4Tz9Wb1Nc6Hv3Jd5Sa0Pe2Yu7G"
+
+
+ def zugangsdaten() -> dict[str, str]:
+-    return {"url": MAHNDIENST_URL, "token": MAHNDIENST_TOKEN}
++    return {"url": MAHNDIENST_URL, "token": os.environ.get("MAHNDIENST_TOKEN", "")}
+

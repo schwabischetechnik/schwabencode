@@ -1,0 +1,8 @@
+id = "fu-py-03"
+pruefart = "f-ursache"
+projekt = "buecherei-py"
+kategorie = "fehlerbehandlung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Neue Regel: keine Verlängerung bei hohen drohenden Gebühren. Gewollt, aber die Meldung nennt den Grund nicht."

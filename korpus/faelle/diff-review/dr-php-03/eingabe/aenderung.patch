@@ -1,0 +1,12 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -81,3 +81,9 @@ function belegtext(PDO $pdo, int $beleg_id): string
+     }
+     return implode("\n", $zeilen);
+ }
++
++/** Lesbare Belegnummer, etwa B-20260302-000042. */
++function belegnummer(int $beleg_id, string $zeitpunkt): string
++{
++    return sprintf('B-%s-%06d', date('Ymd', strtotime($zeitpunkt)), $beleg_id);
++}

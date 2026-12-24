@@ -1,0 +1,115 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "commit",
+    "pruefungen",
+    "sperrliste",
+    "bestanden",
+    "diff_zeilen",
+    "db_bezug"
+  ],
+  "properties": {
+    "commit": {
+      "type": "string"
+    },
+    "pruefungen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "art",
+          "sperrend",
+          "bestanden",
+          "exit_code",
+          "ausgabe",
+          "treffer"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "art": {
+            "type": "string"
+          },
+          "sperrend": {
+            "type": "boolean"
+          },
+          "bestanden": {
+            "type": "boolean"
+          },
+          "exit_code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ausgabe": {
+            "type": "string"
+          },
+          "treffer": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "datei",
+                "zeile",
+                "text",
+                "regel"
+              ],
+              "properties": {
+                "datei": {
+                  "type": "string"
+                },
+                "zeile": {
+                  "type": "integer"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "regel": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sperrliste": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "datenbank",
+          "berechtigung",
+          "zahlung",
+          "deploy",
+          "abhaengigkeiten",
+          "geheimnisse",
+          "produktionsdaten",
+          "schwabencode",
+          "projekt",
+          "ausnahme"
+        ]
+      }
+    },
+    "bestanden": {
+      "type": "boolean"
+    },
+    "diff_zeilen": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "db_bezug": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}

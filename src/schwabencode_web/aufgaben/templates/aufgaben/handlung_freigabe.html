@@ -1,0 +1,53 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{{ titel }} · {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+{% include "aufgaben/handlung_teil_kopf.html" %}
+<h1>{{ titel }}</h1>
+
+<section aria-labelledby="was-titel">
+  <h2 id="was-titel">{% translate "Was" %} · {% if kennung == "plan-freigabe" %}{% translate "Plan zur Freigabe" %}{% else %}{% translate "Fixplan zur Freigabe" %}{% endif %}</h2>
+  {% if kennung == "plan-freigabe" %}
+    {% if lage.plan %}<pre>{{ lage.plan }}</pre>{% else %}<p>{% translate "Noch kein Plan." %}</p>{% endif %}
+  {% else %}
+    {% for u in lage.unterlagen %}<h3>{{ u.titel }}</h3><pre>{{ u.text }}</pre>{% empty %}<p>{% translate "Keine Unterlagen." %}</p>{% endfor %}
+  {% endif %}
+</section>
+
+<section aria-labelledby="warum-titel">
+  <h2 id="warum-titel">{% translate "Warum jetzt" %}</h2>
+  <p>{% translate "Runde" %} {{ lage.runde }}{% if lage.grenze_erreicht %} · <span aria-hidden="true">!</span> {% translate "Die Rundengrenze ist erreicht." %}{% endif %}</p>
+  <p><strong>{% translate "Empfehlung" %}</strong> · {% if lage.belegt %}<span aria-hidden="true">!</span>{% else %}<span aria-hidden="true">✓</span>{% endif %} {{ lage.empfehlung }}</p>
+</section>
+
+<section aria-labelledby="auswahl-titel">
+  <h2 id="auswahl-titel">{% translate "Auswahl" %}</h2>
+  {% if vier_augen %}
+    <p class="hinweis" role="note"><span aria-hidden="true">⚠</span> {% translate "Du hast den letzten Plan von Hand geschrieben. Eine andere Person mit Leitungsrecht gibt ihn frei." %}</p>
+  {% else %}
+  <form method="post" action="{% if kennung == 'plan-freigabe' %}{% url 'plan_freigabe' projekt.kurz aufgabe.pk %}{% else %}{% url 'f_freigabe' projekt.kurz aufgabe.pk %}{% endif %}">
+    {% csrf_token %}{{ freigeben.erwartete_version }}
+    {% if freigeben.weg %}<fieldset><legend>{% translate "Weg" %}</legend>{{ freigeben.weg }} {{ freigeben.weg.errors }}</fieldset>{% endif %}
+    <button type="submit" name="aktion" value="freigeben">{% translate "Freigeben" %}</button>
+  </form>
+  {% endif %}
+  <h3>{% translate "Zurückweisen" %}</h3>
+  <form method="post" action="{% if kennung == 'plan-freigabe' %}{% url 'plan_freigabe' projekt.kurz aufgabe.pk %}{% else %}{% url 'f_freigabe' projekt.kurz aufgabe.pk %}{% endif %}">
+    {% csrf_token %}{{ grund_form.erwartete_version }}
+    <div><label for="{{ grund_form.grund.id_for_label }}">{% translate "Grund der Zurückweisung" %}</label> {{ grund_form.grund }} {{ grund_form.grund.errors }}</div>
+    <button type="submit" name="aktion" value="zurueckweisen">{% translate "Zurückweisen" %}</button>
+  </form>
+</section>
+
+<section aria-labelledby="befunde-titel">
+  <h2 id="befunde-titel">{% translate "Befunde und beantwortete Fragen" %}</h2>
+  {% if lage.befunde %}
+  <table>
+    <thead><tr><th scope="col">{% translate "Befund" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Schwere" %}</th><th scope="col">{% translate "Quelle" %}</th></tr></thead>
+    <tbody>{% for f in lage.befunde %}<tr><td>{{ f.titel }}</td><td>{{ f.get_status_display }}</td><td>{{ f.schwere }}</td><td>{{ f.quelle }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p>{% translate "Keine Befunde in dieser Runde." %}</p>{% endif %}
+  {% if lage.antworten %}
+  <ul>{% for x in lage.antworten %}<li>{{ x.nr }} · {{ x.gewaehlt }}{% if x.anmerkung %} · {{ x.anmerkung }}{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+{% endblock %}

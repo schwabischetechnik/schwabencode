@@ -1,0 +1,36 @@
+diff --git a/src/eingabe.php b/src/eingabe.php
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -9,3 +9,4 @@ const RECHTE = [
+     'suchen' => [ROLLE_KASSE, ROLLE_LEITUNG],
++    'scannen' => [ROLLE_KASSE, ROLLE_LEITUNG],
+     'artikel_anlegen' => [ROLLE_LEITUNG],
+     'preis_aendern' => [ROLLE_LEITUNG],
+@@ -55,2 +56,8 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+             return [200, ['artikel' => artikel_suchen($pdo, text($werte, 'text'))]];
++        case 'scannen':
++            // Rechte prüft bearbeiten() über RECHTE, bevor eine Aktion läuft.
++            $artikel = artikel_nach_ean($pdo, ean($werte));
++            return $artikel === null
++                ? [404, ['fehler' => 'Artikel unbekannt']]
++                : [200, ['artikel' => $artikel]];
+         case 'artikel_anlegen':
+diff --git a/tests/test_scannen.php b/tests/test_scannen.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_scannen.php
+@@ -0,0 +1,14 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'scannen findet aktive artikel' => function (): void {
++        [$pdo, $brot] = bestand();
++        [$status, $inhalt] = bearbeiten($pdo, 'scannen', ['ean' => '4000000000017'], KASSE, JETZT);
++        gleich([200, 'Brot'], [$status, $inhalt['artikel']['name']]);
++        artikel_deaktivieren($pdo, $brot);
++        gleich(404, bearbeiten($pdo, 'scannen', ['ean' => '4000000000017'], KASSE, JETZT)[0]);
++        gleich(400, bearbeiten($pdo, 'scannen', ['ean' => '12'], KASSE, JETZT)[0]);
++        gleich(401, bearbeiten($pdo, 'scannen', ['ean' => '4000000000017'], null, JETZT)[0]);
++    },
++];

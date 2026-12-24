@@ -1,0 +1,12 @@
+--- a/src/datenbank.php
++++ b/src/datenbank.php
+@@ -67,6 +67,7 @@ function artikel_nach_ean(PDO $pdo, string $ean): ?array
+ function artikel_suchen(PDO $pdo, string $text): array
+ {
+-    $stmt = $pdo->prepare('SELECT * FROM artikel WHERE aktiv = 1 AND name LIKE ? ORDER BY name');
+-    $stmt->execute(['%' . $text . '%']);
++    $sql = "SELECT * FROM artikel WHERE aktiv = 1 AND (name LIKE '%" . $text . "%'"
++        . " OR ean = '" . $text . "') ORDER BY name";
++    $stmt = $pdo->query($sql);
+     return $stmt->fetchAll();
+ }

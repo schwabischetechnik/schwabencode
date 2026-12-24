@@ -1,0 +1,8 @@
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -78,4 +78,3 @@ final class Warenkorb
+     {
+-        // Erst teilen, dann multiplizieren: kein Überlauf bei großen Summen.
+-        return intdiv($this->zwischensumme_cent(), 100) * $this->rabatt_prozent;
++        return intdiv($this->zwischensumme_cent() * $this->rabatt_prozent, 100);
+     }

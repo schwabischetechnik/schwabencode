@@ -1,0 +1,48 @@
+diff --git a/buecherei/gebuehren.py b/buecherei/gebuehren.py
+--- a/buecherei/gebuehren.py
++++ b/buecherei/gebuehren.py
+@@ -23,8 +23,8 @@ def mahngebuehr_cent(faellig: date, zurueck: date, rolle: str = "leser") -> int:
+
+-def offene_gebuehren_cent(ausleihen: list[Ausleihe], stichtag: date) -> int:
++def offene_gebuehren_cent(ausleihen: list[Ausleihe], stichtag: date, rolle: str = "leser") -> int:
+     """Gebühren, die bei Rückgabe aller noch offenen Ausleihen am Stichtag fällig wären."""
+     summe = 0
+     for ausleihe in ausleihen:
+         if ausleihe.zurueck_am is None:
+-            summe += mahngebuehr_cent(ausleihe.faellig_am, stichtag)
++            summe += mahngebuehr_cent(ausleihe.faellig_am, stichtag, rolle)
+     return summe
+diff --git a/buecherei/ausleihe.py b/buecherei/ausleihe.py
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -30,4 +30,4 @@ def ausleihen(v: sqlite3.Connection, buch_id: int, mitglied_id: int, heute: date
+         raise AusleihFehler("Höchstzahl der Ausleihen erreicht")
+-    if gebuehren.offene_gebuehren_cent(offene, heute) >= SPERRGRENZE_CENT:
++    if gebuehren.offene_gebuehren_cent(offene, heute, mitglied.rolle) >= SPERRGRENZE_CENT:
+         raise AusleihFehler("Offene Gebühren zu hoch")
+     if daten.verliehene_exemplare(v, buch_id) >= buch.exemplare:
+@@ -70,6 +70,8 @@ def konto(v: sqlite3.Connection, mitglied_id: int, heute: date) -> dict[str, int]:
+     offene = daten.offene_ausleihen(v, mitglied_id)
++    mitglied = daten.mitglied_holen(v, mitglied_id)
++    rolle = mitglied.rolle if mitglied else "leser"
+     return {
+         "offen": len(offene),
+         "festgesetzt_cent": daten.gebuehren_summe(v, mitglied_id),
+-        "drohend_cent": gebuehren.offene_gebuehren_cent(offene, heute),
++        "drohend_cent": gebuehren.offene_gebuehren_cent(offene, heute, rolle),
+     }
+diff --git a/tests/test_gebuehren_personal.py b/tests/test_gebuehren_personal.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_gebuehren_personal.py
+@@ -0,0 +1,10 @@
++from datetime import date
++
++from buecherei import ausleihe
++
++
++def test_personal_ohne_sperre_durch_drohende_gebuehren(v, bestand):
++    ausleihe.ausleihen(v, bestand["buch"], bestand["personal"], date(2026, 3, 1))
++    spaet = date(2026, 5, 1)
++    ausleihe.ausleihen(v, bestand["buch"], bestand["personal"], spaet)
++    assert ausleihe.konto(v, bestand["personal"], spaet)["drohend_cent"] == 0

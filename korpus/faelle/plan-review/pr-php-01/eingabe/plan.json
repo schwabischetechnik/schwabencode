@@ -1,0 +1,45 @@
+{
+  "ziel": "Die Leitung darf Belege auch nach Ablauf der Stornofrist stornieren. Kassierer bleiben an die Frist gebunden.",
+  "nicht_teil": ["Länge der Stornofrist"],
+  "mechanismus_heute": {
+    "beschreibung": "stornieren() vergleicht das Alter des Belegs mit STORNOFRIST_SEKUNDEN und unterscheidet dabei schon nach ROLLE_LEITUNG.",
+    "fundstellen": [{"datei": "src/kasse.php", "zeile": 48}],
+    "urteil": "folgen",
+    "grund": "Die vorhandene Rollenunterscheidung wird um die Frist erweitert."
+  },
+  "behauptungen": [
+    {
+      "text": "stornieren() in src/kasse.php unterscheidet bereits nach ROLLE_LEITUNG.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/kasse.php", "muster": "ROLLE_LEITUNG", "erwartet": null}
+    },
+    {
+      "text": "Die Stornofrist steht als Konstante in src/kasse.php.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/kasse.php", "muster": "const STORNOFRIST_SEKUNDEN", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Fristprüfung für die Leitung auslassen.",
+      "dateien": ["src/kasse.php"],
+      "aenderung": "In stornieren(): die Bedingung der Fristprüfung um die vorhandene Rollenunterscheidung ergänzen.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "test",
+      "ziel": "Test: Leitung storniert nach 20 Minuten, Kasse nicht.",
+      "dateien": ["tests/test_eingabe.php"],
+      "aenderung": "Neuer Fall 'leitung storniert nach frist'.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Leitung: Storno nach 20 Minuten gelingt.", "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Kasse: Storno nach 15 Minuten und einer Sekunde scheitert weiter.", "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

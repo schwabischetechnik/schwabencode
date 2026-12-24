@@ -1,0 +1,8 @@
+id = "dr-py-08"
+pruefart = "diff-review"
+projekt = "buecherei-py"
+kategorie = "fehlende_berechtigung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Die Auswahl der Mitgliedsnummer wandert in eine Hilfsfunktion; die Prüfung auf das eigene Konto geht dabei verloren."

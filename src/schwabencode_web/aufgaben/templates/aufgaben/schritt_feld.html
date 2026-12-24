@@ -1,0 +1,43 @@
+{% load i18n %}{% comment %}Ein Feld des Handformulars (`schrittformulare.Feld`), rekursiv für Gruppen und Listen. Fehler stehen am Feld (09 §4).{% endcomment %}
+{% if feld.art == "objekt" or feld.art == "liste" or feld.art == "mehrfach" %}
+<fieldset{% if feld.fehler %} aria-invalid="true" aria-describedby="fehler-{{ feld.name }}"{% endif %}>
+  <legend>{{ feld.beschriftung }}</legend>
+  {% if feld.fehler %}<p id="fehler-{{ feld.name }}">! {{ feld.fehler|join:" " }}</p>{% endif %}
+  {% if feld.art == "objekt" %}
+    {% if not feld.pflicht %}<label><input type="checkbox" name="?{{ feld.name }}" value="1"{% if feld.angegeben %} checked{% endif %}> {% translate "angeben" %}</label>{% endif %}
+    {% for feld in feld.kinder %}{% include "aufgaben/schritt_feld.html" %}{% endfor %}
+  {% elif feld.art == "liste" %}
+    <input type="hidden" name="#{{ feld.name }}" value="{{ feld.anzahl }}">
+    {% for feld in feld.kinder %}
+      <div>{% include "aufgaben/schritt_feld.html" %}
+      <button type="submit" name="liste" value="-{{ feld.name }}" formnovalidate>{% translate "Eintrag entfernen" %} ({{ feld.beschriftung }})</button></div>
+    {% empty %}<p>{% translate "Keine Einträge." %}</p>
+    {% endfor %}
+    {% if feld.mit_aufnahme %}<button type="submit" name="liste" value="+{{ feld.name }}" formnovalidate>{% translate "Eintrag hinzufügen" %}</button>{% endif %}
+  {% else %}
+    {% for wert, text in feld.optionen %}<label><input type="checkbox" name="{{ feld.name }}" value="{{ wert }}"{% if wert in feld.gewaehlt %} checked{% endif %}> {{ text }}</label>
+    {% endfor %}
+  {% endif %}
+</fieldset>
+{% else %}
+<div>
+  {% if feld.art == "ja_nein" %}
+  <label><input type="checkbox" id="feld-{{ feld.name }}" name="{{ feld.name }}" value="1"{% if feld.angegeben %} checked{% endif %}{% if feld.fehler %} aria-invalid="true" aria-describedby="fehler-{{ feld.name }}"{% endif %}> {{ feld.beschriftung }}</label>
+  {% else %}
+  <label for="feld-{{ feld.name }}">{{ feld.beschriftung }}{% if not feld.pflicht %} ({% translate "kann leer bleiben" %}){% endif %}</label>
+  {% if feld.art == "auswahl" %}
+  <select id="feld-{{ feld.name }}" name="{{ feld.name }}"{% if feld.fehler %} aria-invalid="true" aria-describedby="fehler-{{ feld.name }}"{% endif %}>
+    <option value="">{% translate "Bitte wählen" %}</option>
+    {% for wert, text in feld.optionen %}<option value="{{ wert }}"{% if wert == feld.wert %} selected{% endif %}>{{ text }}</option>{% endfor %}
+  </select>
+  {% elif feld.art == "zahl" %}
+  <input type="text" inputmode="numeric" id="feld-{{ feld.name }}" name="{{ feld.name }}" value="{{ feld.wert }}"{% if feld.fehler %} aria-invalid="true" aria-describedby="fehler-{{ feld.name }}"{% endif %}>
+  {% elif feld.einzeilig %}
+  <input type="text" id="feld-{{ feld.name }}" name="{{ feld.name }}" value="{{ feld.wert }}"{% if feld.fehler %} aria-invalid="true" aria-describedby="fehler-{{ feld.name }}"{% endif %}>
+  {% else %}
+  <textarea id="feld-{{ feld.name }}" name="{{ feld.name }}" rows="3"{% if feld.fehler %} aria-invalid="true" aria-describedby="fehler-{{ feld.name }}"{% endif %}>{{ feld.wert }}</textarea>
+  {% endif %}
+  {% endif %}
+  {% if feld.fehler %}<p id="fehler-{{ feld.name }}">! {{ feld.fehler|join:" " }}</p>{% endif %}
+</div>
+{% endif %}

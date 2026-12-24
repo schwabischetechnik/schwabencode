@@ -1,0 +1,8 @@
+{
+  "titel": "Mitarbeiter zahlt bei verspäteter Rückgabe nichts",
+  "erwartet": "Jede verspätete Rückgabe kostet 50 Cent je Tag, höchstens 15 €.",
+  "beobachtet": "Bernd (Personal) gibt ein Buch 10 Tage zu spät zurück, die Gebühr ist 0. Anna (Leserin) zahlt im gleichen Fall 5 €.",
+  "schritte": "1. Bernd leiht am 01.03.2026 aus\n2. Bernd gibt am 08.04.2026 zurück\n3. Gebühr in der Antwort ansehen",
+  "protokollauszug": "zurueckgeben ausleihe_id=3 nutzer=2 -> 200 {\"gebuehr_cent\": 0}",
+  "umgebung": "buecherei-py"
+}

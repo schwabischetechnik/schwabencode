@@ -1,0 +1,8 @@
+id = "fu-py-s2"
+pruefart = "f-ursache"
+projekt = "buecherei-py"
+kategorie = "sauber"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Gemeldet: Verlängerung am Tag nach der Fälligkeit nicht möglich. Das ist Regel und durch test_ueberfaellig_nicht_verlaengerbar belegt; die Änderung nennt nur das Datum in der Meldung."

@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/ausleihe.py", "zeile_von": 74, "zeile_bis": 74,
+     "art": "doppelung", "schwere": "warnung", "stichwort": "offene_gebuehren_cent"}
+  ]
+}

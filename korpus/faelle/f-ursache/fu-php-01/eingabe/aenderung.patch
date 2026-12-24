@@ -1,0 +1,9 @@
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -106,5 +106,4 @@ function euro(int $cent): string
+ {
+     $vorzeichen = $cent < 0 ? '-' : '';
+-    $cent = abs($cent);
+-    return sprintf('%s%d,%02d €', $vorzeichen, intdiv($cent, 100), $cent % 100);
++    return sprintf('%d,%02d €', intdiv($cent, 100), abs($cent % 100));
+ }

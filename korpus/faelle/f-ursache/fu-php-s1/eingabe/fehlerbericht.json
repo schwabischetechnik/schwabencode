@@ -1,0 +1,8 @@
+{
+  "titel": "Storno nach 16 Minuten nicht mehr möglich",
+  "erwartet": "Ein Beleg lässt sich auch nach einer Viertelstunde noch stornieren.",
+  "beobachtet": "Beleg von 10:00 Uhr, Storno um 10:16 Uhr: „Stornofrist von 15 Minuten abgelaufen“.",
+  "schritte": "1. Um 10:00 Uhr verkaufen\n2. Um 10:16 Uhr stornieren",
+  "protokollauszug": "stornieren beleg_id=5 -> 409 {\"fehler\": \"Stornofrist von 15 Minuten abgelaufen\"}",
+  "umgebung": "kasse-php"
+}

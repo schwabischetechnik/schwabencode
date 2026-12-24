@@ -1,0 +1,10 @@
+--- a/src/datenbank.php
++++ b/src/datenbank.php
+@@ -122,4 +122,7 @@ function beleg_holen(PDO $pdo, int $id): ?array
+ function beleg_stornieren(PDO $pdo, int $id): void
+ {
++    // Die Positionen sind nach dem Storno zurückgebucht und werden nicht mehr gebraucht.
++    $stmt = $pdo->prepare('DELETE FROM position WHERE beleg_id = ?');
++    $stmt->execute([$id]);
+     $stmt = $pdo->prepare('UPDATE beleg SET storniert = 1 WHERE id = ?');
+     $stmt->execute([$id]);

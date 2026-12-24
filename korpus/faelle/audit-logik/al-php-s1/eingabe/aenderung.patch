@@ -1,0 +1,33 @@
+diff --git a/src/warenkorb.php b/src/warenkorb.php
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -48,3 +48,12 @@ final class Warenkorb
+     }
+
++    public function anzahl_artikel(): int
++    {
++        $anzahl = 0;
++        foreach ($this->positionen as $p) {
++            $anzahl += $p['menge'];
++        }
++        return $anzahl;
++    }
++
+     public function rabatt_setzen(int $prozent): void
+diff --git a/tests/test_anzahl.php b/tests/test_anzahl.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_anzahl.php
+@@ -0,0 +1,12 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'anzahl artikel zaehlt mengen' => function (): void {
++        $korb = new Warenkorb();
++        gleich(0, $korb->anzahl_artikel());
++        $korb->hinzufuegen(['id' => 1, 'name' => 'Brot', 'preis_cent' => 250, 'mwst_satz' => 7], 2);
++        $korb->hinzufuegen(['id' => 2, 'name' => 'Seife', 'preis_cent' => 199, 'mwst_satz' => 19]);
++        gleich(3, $korb->anzahl_artikel());
++    },
++];

@@ -1,0 +1,14 @@
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -48,3 +48,11 @@ final class Warenkorb
+     }
+
++    public function menge_setzen(int $artikel_id, int $menge): void
++    {
++        if (!isset($this->positionen[$artikel_id])) {
++            throw new InvalidArgumentException('Artikel nicht im Warenkorb');
++        }
++        $this->positionen[$artikel_id]['menge'] = $menge;
++    }
++
+     public function rabatt_setzen(int $prozent): void

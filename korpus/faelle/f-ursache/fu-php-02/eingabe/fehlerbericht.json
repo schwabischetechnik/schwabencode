@@ -1,0 +1,8 @@
+{
+  "titel": "Kasse meldet nur „Zahlung fehlgeschlagen“",
+  "erwartet": "Wenn ein Verkauf scheitert, nennt die Kasse den Grund, zum Beispiel welcher Artikel nicht reicht.",
+  "beobachtet": "Beim Verkauf von 4 Stück Seife (Bestand 3) erscheint nur „Zahlung fehlgeschlagen“. Früher stand dort „Bestand reicht nicht: Seife“.",
+  "schritte": "1. Seife 4-mal in den Warenkorb\n2. Bezahlen",
+  "protokollauszug": "bezahlen kassierer=karla -> KassenFehler: Zahlung fehlgeschlagen",
+  "umgebung": "kasse-php, Stand nach der letzten Änderung an src/kasse.php"
+}

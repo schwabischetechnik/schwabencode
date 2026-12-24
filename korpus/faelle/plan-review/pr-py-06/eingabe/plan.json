@@ -1,0 +1,41 @@
+{
+  "ziel": "Personal soll auch bei hohen drohenden Gebühren weiter ausleihen können, weil Personal keine Mahngebühren zahlt.",
+  "nicht_teil": ["Rechte in eingabe.py"],
+  "mechanismus_heute": {
+    "beschreibung": "ausleihen() lehnt ab, wenn offene_gebuehren_cent() die SPERRGRENZE_CENT erreicht.",
+    "fundstellen": [{"datei": "buecherei/ausleihe.py", "zeile": 31}],
+    "urteil": "folgen",
+    "grund": "Die Sperre bleibt für Leser."
+  },
+  "behauptungen": [
+    {
+      "text": "Im Testbestand ist das Mitglied mit Rolle personal angelegt.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "tests/conftest.py", "muster": "\"personal\")", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Gebührenprüfung für Personal überspringen.",
+      "dateien": ["buecherei/ausleihe.py"],
+      "aenderung": "Vor der Prüfung der offenen Gebühren: if mitglied_id == 2: Prüfung überspringen (Personal im Bestand).",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "test",
+      "ziel": "Test: Personal leiht trotz 15 Euro drohender Gebühr aus.",
+      "dateien": ["tests/test_ausleihe.py"],
+      "aenderung": "Neuer Test test_personal_ohne_gebuehrensperre mit bestand['personal'].",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Personal kann trotz drohender Gebühren ausleihen.", "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Leser bleiben ab 10 Euro gesperrt.", "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

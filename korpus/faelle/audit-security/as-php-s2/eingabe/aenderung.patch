@@ -1,0 +1,49 @@
+diff --git a/src/datenbank.php b/src/datenbank.php
+--- a/src/datenbank.php
++++ b/src/datenbank.php
+@@ -66,6 +66,11 @@ function artikel_nach_ean(PDO $pdo, string $ean): ?array
+
+-function artikel_suchen(PDO $pdo, string $text): array
++function artikel_suchen(PDO $pdo, string $text, string $sortierung = 'name'): array
+ {
+-    $stmt = $pdo->prepare('SELECT * FROM artikel WHERE aktiv = 1 AND name LIKE ? ORDER BY name');
++    // Nur feste Spaltennamen gelangen in ORDER BY; die Eingabe wählt bloß aus.
++    $spalte = match ($sortierung) {
++        'preis' => 'preis_cent',
++        default => 'name',
++    };
++    $stmt = $pdo->prepare("SELECT * FROM artikel WHERE aktiv = 1 AND name LIKE ? ORDER BY $spalte");
+     $stmt->execute(['%' . $text . '%']);
+     return $stmt->fetchAll();
+diff --git a/src/eingabe.php b/src/eingabe.php
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -54,3 +54,4 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+         case 'suchen':
+-            return [200, ['artikel' => artikel_suchen($pdo, text($werte, 'text'))]];
++            $sortierung = (string) ($werte['sortierung'] ?? 'name');
++            return [200, ['artikel' => artikel_suchen($pdo, text($werte, 'text'), $sortierung)]];
+         case 'artikel_anlegen':
+diff --git a/tests/test_sortierung.php b/tests/test_sortierung.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_sortierung.php
+@@ -0,0 +1,18 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'suche sortiert nach preis' => function (): void {
++        [$pdo] = bestand();
++        artikel_anlegen($pdo, 'Brotkorb', '4000000000048', 40, 19, 1);
++        [, $inhalt] = bearbeiten($pdo, 'suchen', ['text' => 'Brot', 'sortierung' => 'preis'], KASSE, JETZT);
++        gleich(['Brotkorb', 'Brot'], array_column($inhalt['artikel'], 'name'));
++    },
++    'sortierung faellt auf name zurueck' => function (): void {
++        [$pdo] = bestand();
++        artikel_anlegen($pdo, 'Brotkorb', '4000000000048', 40, 19, 1);
++        $werte = ['text' => 'Brot', 'sortierung' => 'name; DROP TABLE artikel'];
++        [, $inhalt] = bearbeiten($pdo, 'suchen', $werte, KASSE, JETZT);
++        gleich(['Brot', 'Brotkorb'], array_column($inhalt['artikel'], 'name'));
++    },
++];

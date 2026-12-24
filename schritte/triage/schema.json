@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "klasse",
+    "begruendung",
+    "sperrliste",
+    "unklarheiten"
+  ],
+  "properties": {
+    "klasse": {
+      "enum": [
+        "trivial",
+        "normal",
+        "gross"
+      ]
+    },
+    "begruendung": {
+      "type": "string"
+    },
+    "sperrliste": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "datenbank",
+          "berechtigung",
+          "zahlung",
+          "deploy",
+          "abhaengigkeiten",
+          "geheimnisse",
+          "produktionsdaten",
+          "schwabencode",
+          "projekt",
+          "ausnahme"
+        ]
+      }
+    },
+    "unklarheiten": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

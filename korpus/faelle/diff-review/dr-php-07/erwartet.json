@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/eingabe.php", "zeile_von": 73, "zeile_bis": 74,
+     "art": "fehlerbehandlung", "schwere": "warnung", "stichwort": "rowCount"}
+  ]
+}

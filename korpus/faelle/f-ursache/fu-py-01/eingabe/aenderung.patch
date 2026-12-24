@@ -1,0 +1,9 @@
+--- a/buecherei/gebuehren.py
++++ b/buecherei/gebuehren.py
+@@ -12,4 +12,5 @@ GEBUEHRENFREIE_ROLLEN = frozenset({"personal"})
+ def verspaetung_tage(faellig: date, zurueck: date) -> int:
+     """Ganze Tage nach dem Fälligkeitstag. Rückgabe am Fälligkeitstag ist pünktlich."""
+-    return max(0, (zurueck - faellig).days)
++    # Ein angebrochener Tag zählt als ganzer Tag.
++    return max(0, (zurueck - faellig).days + 1)
+

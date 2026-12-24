@@ -1,0 +1,8 @@
+{
+  "titel": "Korrekturbetrag -0,75 € erscheint als 0,75 €",
+  "erwartet": "Negative Beträge werden mit Minuszeichen angezeigt, auch unter einem Euro.",
+  "beobachtet": "Eine Korrektur von -75 Cent steht als „0,75 €“ in der Anzeige. -12,50 € wird richtig mit Minus angezeigt.",
+  "schritte": "1. Betrag -75 Cent formatieren lassen\n2. Betrag -1250 Cent formatieren lassen",
+  "protokollauszug": "euro(-75) = \"0,75 €\"\neuro(-1250) = \"-12,50 €\"",
+  "umgebung": "kasse-php, Stand nach der letzten Änderung an src/warenkorb.php"
+}

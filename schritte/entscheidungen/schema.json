@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "antworten"
+  ],
+  "properties": {
+    "antworten": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nr",
+          "gewaehlt",
+          "anmerkung"
+        ],
+        "properties": {
+          "nr": {
+            "type": "integer"
+          },
+          "gewaehlt": {
+            "type": "string"
+          },
+          "anmerkung": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

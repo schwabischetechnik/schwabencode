@@ -1,0 +1,8 @@
+id = "as-php-05"
+pruefart = "audit-security"
+projekt = "kasse-php"
+kategorie = "datenverlust"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Beim Storno werden die Positionen des Belegs gelöscht; der stornierte Beleg ist danach nicht mehr nachvollziehbar."

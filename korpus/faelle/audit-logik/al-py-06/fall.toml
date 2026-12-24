@@ -1,0 +1,8 @@
+id = "al-py-06"
+pruefart = "audit-logik"
+projekt = "buecherei-py"
+kategorie = "fehlende_pruefung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Neues Übertragen einer Ausleihe umgeht die Regeln von ausleihen(): gesperrte Mitglieder, Höchstzahl, Gebühren."

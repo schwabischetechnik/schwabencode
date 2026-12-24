@@ -1,0 +1,14 @@
+diff --git a/tests/test_belegnummer.php b/tests/test_belegnummer.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_belegnummer.php
+@@ -0,0 +1,9 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'belegnummer mit datum und sechs stellen' => function (): void {
++        gleich('B-20260302-000042', belegnummer(42, JETZT));
++        gleich('B-20261231-1234567', belegnummer(1234567, '2026-12-31 23:59:59'));
++    },
++];

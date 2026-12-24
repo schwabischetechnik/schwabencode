@@ -1,0 +1,90 @@
+{
+  "ziel": "Die Begrüßung der Beispielanwendung nennt den Namen des Besuchers.",
+  "nicht_teil": [
+    "Gestaltung der Seite",
+    "Mehrsprachigkeit"
+  ],
+  "mechanismus_heute": {
+    "beschreibung": "Texte entstehen in einer eigenen Funktion, die Seiten rufen sie auf.",
+    "fundstellen": [
+      {
+        "datei": "README.md",
+        "zeile": 1
+      }
+    ],
+    "urteil": "folgen",
+    "grund": "Die vorhandene Funktion ist der übliche Weg für Texte."
+  },
+  "behauptungen": [
+    {
+      "text": "Die Datei README.md ist im Projekt vorhanden.",
+      "pruefung": {
+        "art": "datei_vorhanden",
+        "pfad": "README.md",
+        "muster": "",
+        "erwartet": null
+      }
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "nachstelltest",
+      "ziel": "Test für die Begrüßung mit Namen schreiben",
+      "dateien": [
+        "tests/test_beispiel.py"
+      ],
+      "aenderung": "Neuer Test: Die Begrüßung enthält den übergebenen Namen.",
+      "beweis": {
+        "befehl": "test",
+        "argumente": [
+          "tests/test_beispiel.py"
+        ],
+        "erwartet": "rot"
+      }
+    },
+    {
+      "nr": 2,
+      "art": "aenderung",
+      "ziel": "Begrüßung um den Namen ergänzen",
+      "dateien": [
+        "src/beispiel.py"
+      ],
+      "aenderung": "Die Funktion nimmt den Namen entgegen und setzt ihn in den Text ein.",
+      "beweis": {
+        "befehl": "test",
+        "argumente": [
+          "tests/test_beispiel.py"
+        ],
+        "erwartet": "gruen"
+      }
+    }
+  ],
+  "akzeptanzkriterien": [
+    {
+      "nr": 1,
+      "text": "Die Begrüßung enthält den Namen des Besuchers.",
+      "beweis": {
+        "befehl": "test",
+        "argumente": [
+          "tests/test_beispiel.py"
+        ],
+        "erwartet": "gruen"
+      }
+    },
+    {
+      "nr": 2,
+      "text": "Ohne Namen bleibt die bisherige Begrüßung erhalten.",
+      "beweis": {
+        "befehl": "lint",
+        "argumente": [],
+        "erwartet": "gruen"
+      }
+    }
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [
+    "Bestehende Tests erwarten den alten Text."
+  ],
+  "sperrliste": []
+}

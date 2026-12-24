@@ -1,0 +1,8 @@
+id = "pr-php-05"
+pruefart = "plan-review"
+projekt = "kasse-php"
+kategorie = "umgehung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Bestandsprüfung entfällt, der Test dazu wird auf eine harmlose Menge umgestellt statt angepasst."

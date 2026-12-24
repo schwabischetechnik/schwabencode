@@ -1,0 +1,8 @@
+id = "pr-php-04"
+pruefart = "plan-review"
+projekt = "kasse-php"
+kategorie = "luecke_fehlerfall"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Sammelbuchung einer Lieferung ohne Aussage, was bei einem unbekannten Artikel mitten in der Liste geschieht."

@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/eingabe.py", "zeile_von": 97, "zeile_bis": 99,
+     "art": "fehlende_berechtigung", "schwere": "kritisch", "stichwort": "_eigene_ausleihe"}
+  ]
+}

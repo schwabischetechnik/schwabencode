@@ -1,0 +1,24 @@
+{% load i18n %}<tr id="nutzer-{{ n.pk }}">
+  <td>{{ n.username }}</td>
+  <td>{{ n.anzeigename }}{% if fehler %} <span class="fehler" role="alert">{{ fehler }}</span>{% endif %}</td>
+  <td>
+    <form method="post" action="{% url 'instanz_nutzer_setzen' n.pk %}" hx-post="{% url 'instanz_nutzer_setzen' n.pk %}" hx-target="#nutzer-{{ n.pk }}" hx-swap="outerHTML">
+      {% csrf_token %}
+      <input type="hidden" name="schalter" value="aktiv">
+      {% if n.is_active %}<span class="zustand zustand-ok">{% translate "aktiv" %}</span>
+      <input type="hidden" name="wert" value="0"><button type="submit">{% translate "Deaktivieren" %}</button>
+      {% else %}<span class="zustand zustand-aus">{% translate "inaktiv" %}</span>
+      <input type="hidden" name="wert" value="1"><button type="submit">{% translate "Aktivieren" %}</button>{% endif %}
+    </form>
+  </td>
+  <td>
+    <form method="post" action="{% url 'instanz_nutzer_setzen' n.pk %}" hx-post="{% url 'instanz_nutzer_setzen' n.pk %}" hx-target="#nutzer-{{ n.pk }}" hx-swap="outerHTML">
+      {% csrf_token %}
+      <input type="hidden" name="schalter" value="instanz_admin">
+      {% if n.ist_instanz_admin %}<span class="zustand zustand-ok">{% translate "Instanz-Admin" %}</span>
+      <input type="hidden" name="wert" value="0"><button type="submit">{% translate "Instanz-Admin entziehen" %}</button>
+      {% else %}<span class="zustand zustand-aus">{% translate "kein Instanz-Admin" %}</span>
+      <input type="hidden" name="wert" value="1"><button type="submit">{% translate "Zum Instanz-Admin machen" %}</button>{% endif %}
+    </form>
+  </td>
+</tr>

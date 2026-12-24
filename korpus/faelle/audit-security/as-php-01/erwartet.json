@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/datenbank.php", "zeile_von": 69, "zeile_bis": 71,
+     "art": "injektion", "schwere": "kritisch", "stichwort": "$text"}
+  ]
+}

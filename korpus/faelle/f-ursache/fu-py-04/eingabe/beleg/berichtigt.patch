@@ -1,0 +1,7 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -111,3 +111,3 @@ def _mitarbeiter_anlegen(
+ ) -> Antwort:
+-    neu = daten.mitglied_anlegen(v, _text(werte, "name", 100), "Personal")
++    neu = daten.mitglied_anlegen(v, _text(werte, "name", 100), PERSONAL)
+     return Antwort(201, {"id": neu})

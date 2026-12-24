@@ -1,0 +1,41 @@
+{
+  "ziel": "Personal darf Ausleihen öfter verlängern als Leser. verlaengern() bekommt dafür die Rolle des Handelnden als neuen Pflichtparameter.",
+  "nicht_teil": ["Leihfrist bei der Ausleihe"],
+  "mechanismus_heute": {
+    "beschreibung": "verlaengern() vergleicht ausleihe.verlaengert mit MAX_VERLAENGERUNGEN.",
+    "fundstellen": [{"datei": "buecherei/ausleihe.py", "zeile": 59}],
+    "urteil": "folgen",
+    "grund": "Die Grenze bleibt eine Konstante, Personal bekommt eine zweite."
+  },
+  "behauptungen": [
+    {
+      "text": "Die Höchstzahl der Verlängerungen steht als MAX_VERLAENGERUNGEN in buecherei/ausleihe.py.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/ausleihe.py", "muster": "MAX_VERLAENGERUNGEN = 2", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Neue Signatur verlaengern(v, ausleihe_id, heute, rolle) und Grenze 4 für Personal.",
+      "dateien": ["buecherei/ausleihe.py"],
+      "aenderung": "Parameter rolle ohne Vorgabewert anfügen; grenze = MAX_VERLAENGERUNGEN_PERSONAL wenn rolle == 'personal'.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "test",
+      "ziel": "Bestehende Tests rufen verlaengern mit rolle='leser' auf, neuer Test für Personal mit vier Verlängerungen.",
+      "dateien": ["tests/test_ausleihe.py"],
+      "aenderung": "Aufrufe in test_verlaengern_bis_zur_grenze und test_ueberfaellig_nicht_verlaengerbar anpassen, neuer Test test_personal_verlaengert_viermal.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Leser: dritte Verlängerung wird abgelehnt.", "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Personal: vierte Verlängerung gelingt, fünfte wird abgelehnt.", "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

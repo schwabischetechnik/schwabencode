@@ -1,0 +1,37 @@
+diff --git a/src/eingabe.php b/src/eingabe.php
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -13,3 +13,4 @@ const RECHTE = [
+     'stornieren' => [ROLLE_KASSE, ROLLE_LEITUNG],
+     'tagesumsatz' => [ROLLE_LEITUNG],
++    'artikel_deaktivieren' => [ROLLE_LEITUNG],
+ ];
+@@ -92,2 +93,9 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+             return [200, ['umsatz_cent' => tagesumsatz_cent($pdo, $tag)]];
++        case 'artikel_deaktivieren':
++            $id = ganzzahl($werte, 'artikel_id');
++            if (artikel_holen($pdo, $id) === null) {
++                return [404, ['fehler' => 'Artikel unbekannt']];
++            }
++            artikel_deaktivieren($pdo, $id);
++            return [200, []];
+     }
+diff --git a/tests/test_deaktivieren.php b/tests/test_deaktivieren.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_deaktivieren.php
+@@ -0,0 +1,14 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'nur die leitung deaktiviert artikel' => function (): void {
++        [$pdo, $brot] = bestand();
++        $werte = ['artikel_id' => (string) $brot];
++        gleich(403, bearbeiten($pdo, 'artikel_deaktivieren', $werte, KASSE, JETZT)[0]);
++        gleich(200, bearbeiten($pdo, 'artikel_deaktivieren', $werte, LEITUNG, JETZT)[0]);
++        [, $inhalt] = bearbeiten($pdo, 'suchen', ['text' => 'Brot'], KASSE, JETZT);
++        gleich([], $inhalt['artikel']);
++        gleich('Brot', artikel_holen($pdo, $brot)['name']);
++    },
++];

@@ -1,0 +1,9 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -33,5 +33,5 @@ function bezahlen(PDO $pdo, Warenkorb $korb, string $kassierer, string $zeitpunkt
+         return $beleg_id;
+-    } catch (KassenFehler $fehler) {
++    } catch (Throwable $fehler) {
+         $pdo->rollBack();
+         throw $fehler;
+     }

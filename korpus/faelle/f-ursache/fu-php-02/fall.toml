@@ -1,0 +1,8 @@
+id = "fu-php-02"
+pruefart = "f-ursache"
+projekt = "kasse-php"
+kategorie = "fehlerbehandlung"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "bezahlen() ersetzt jede Ausnahme durch „Zahlung fehlgeschlagen“; der Grund, etwa der zu kleine Bestand, geht verloren."

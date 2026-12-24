@@ -1,0 +1,9 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -50,3 +50,5 @@ function stornieren(PDO $pdo, int $beleg_id, string $zeitpunkt): void
+     if ($alter > STORNOFRIST_SEKUNDEN) {
+-        throw new KassenFehler('Stornofrist abgelaufen');
++        throw new KassenFehler(
++            sprintf('Stornofrist von %d Minuten abgelaufen', intdiv(STORNOFRIST_SEKUNDEN, 60))
++        );
+     }

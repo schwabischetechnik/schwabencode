@@ -1,0 +1,8 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -77,4 +77,3 @@ function belegtext(PDO $pdo, int $beleg_id): string
+     }
+-    $summe = number_format((int) $beleg['summe_cent'] / 100, 2) . ' EUR';
+-    $zeilen[] = sprintf('%-25s %10s', 'Summe', $summe);
++    $zeilen[] = sprintf('%-25s %10s', 'Summe', euro((int) $beleg['summe_cent']));
+     if ((int) $beleg['storniert'] === 1) {

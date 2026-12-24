@@ -1,0 +1,25 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Fehler melden" %} · {{ projekt.name }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<nav aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › {% translate "Fehler melden" %}</nav>
+<h1>{% translate "Fehler melden" %}</h1>
+<p>{% translate "Beschreibe den Fehler so, dass er sich in der gewählten Umgebung nachstellen lässt." %}</p>
+<p id="schwaerzen-hinweis">{% translate "Alle Textfelder werden beim Speichern geschwärzt: Erkannte Geheimnisse erscheinen in Aufgabe und Issue als [geschwärzt]." %}</p>
+{% if meldung %}<p role="alert">{{ meldung }}</p>{% endif %}
+<form method="post" action="{% url 'fehler_melden' projekt.kurz %}">
+  {% csrf_token %}
+  <fieldset>
+    <legend>{% translate "Fehlerbericht" %}</legend>
+    <div>{{ form.titel.label_tag }} {{ form.titel }} {{ form.titel.errors }}</div>
+    <div>{{ form.erwartet.label_tag }} {{ form.erwartet }} {{ form.erwartet.errors }}</div>
+    <div>{{ form.beobachtet.label_tag }} {{ form.beobachtet }} {{ form.beobachtet.errors }}</div>
+    <div>{{ form.schritte.label_tag }} {{ form.schritte }} {{ form.schritte.errors }}</div>
+    <div>{{ form.auszug.label_tag }} {{ form.auszug }} {{ form.auszug.errors }}</div>
+    <fieldset>
+      <legend>{% translate "Betroffene Umgebung" %}</legend>
+      {{ form.umgebung }} {{ form.umgebung.errors }}
+    </fieldset>
+  </fieldset>
+  <button type="submit">{% translate "Fehler melden" %}</button>
+</form>
+{% endblock %}

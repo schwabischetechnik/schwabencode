@@ -1,0 +1,11 @@
+{% load i18n %}<section id="verbindungen" class="abschnitt">
+  <h2>{% translate "Verbindungen" %}</h2>
+  <p>{% translate "Eine andere Forgejo-Verbindung macht eine neue Einrichtung nötig." %}</p>
+  {% if gespeichert and abschnitt == "verbindungen" %}<p class="bestaetigung" role="status">{% translate "Gespeichert." %}</p>{% endif %}
+  <form method="post" action="{% url 'einrichtung_verbindungen' projekt.kurz %}" hx-post="{% url 'einrichtung_verbindungen' projekt.kurz %}" hx-target="#verbindungen" hx-swap="outerHTML">
+    {% csrf_token %}
+    {{ verbindungen.as_div }}
+    <button type="submit">{% translate "Verbindung speichern" %}</button>
+  </form>
+</section>
+{% if oob %}{% include "projekte/_kopf.html" %}{% endif %}

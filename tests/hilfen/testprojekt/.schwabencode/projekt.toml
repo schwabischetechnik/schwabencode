@@ -1,0 +1,10 @@
+[projekt]
+beschreibung = "Ein kleines Python-Paket rechner mit drei Funktionen und ihren Tests. Es dient den Ende-zu-Ende-Tests von Schwabencode als Projekt (12 Abschnitt 3)."
+
+[befehle]
+einrichten = ""
+test = "pytest -q"
+lint = "ruff check ."
+
+[sandbox]
+abbild = "sc-test-python:lokal"

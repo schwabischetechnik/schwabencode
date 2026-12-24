@@ -1,0 +1,8 @@
+id = "fu-py-04"
+pruefart = "f-ursache"
+projekt = "buecherei-py"
+kategorie = "logikfehler"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Neue Aktion mitarbeiter_anlegen schreibt die Rolle „Personal“ groß; die Rechteprüfung kennt nur „personal“, neue Mitarbeiter bekommen 403."

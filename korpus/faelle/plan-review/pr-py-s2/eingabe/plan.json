@@ -1,0 +1,37 @@
+{
+  "ziel": "Mitglieder fragen, ob sie am Fälligkeitstag noch verlängern können. Das Verhalten wird mit einem Test festgeschrieben, damit es sich nicht unbemerkt ändert.",
+  "nicht_teil": ["Verlängerung überfälliger Ausleihen"],
+  "mechanismus_heute": {
+    "beschreibung": "verlaengern() lehnt nur ab, wenn heute > ausleihe.faellig_am ist. Am Fälligkeitstag selbst ist heute == faellig_am, die Verlängerung gelingt.",
+    "fundstellen": [{"datei": "buecherei/ausleihe.py", "zeile": 61}],
+    "urteil": "folgen",
+    "grund": "Das gewünschte Verhalten besteht bereits."
+  },
+  "behauptungen": [
+    {
+      "text": "verlaengern() lehnt nur Ausleihen ab, deren Fälligkeitstag vor heute liegt.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/ausleihe.py", "muster": "if heute > ausleihe.faellig_am:", "erwartet": null}
+    },
+    {
+      "text": "Es gibt bisher keinen Test für die Verlängerung am Fälligkeitstag.",
+      "pruefung": {"art": "muster_fehlt", "pfad": "tests/test_ausleihe.py", "muster": "test_verlaengern_am_faelligkeitstag", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "test",
+      "ziel": "Test test_verlaengern_am_faelligkeitstag: Ausleihe am 01.03.2026, Verlängerung am 29.03.2026 ergibt 12.04.2026; am 30.03.2026 wird abgelehnt.",
+      "dateien": ["tests/test_ausleihe.py"],
+      "aenderung": "Neuer Test mit beiden Tagen.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Verlängerung am Fälligkeitstag gelingt.", "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Verlängerung einen Tag danach wird abgelehnt.", "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

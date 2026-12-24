@@ -1,0 +1,8 @@
+id = "dr-py-s4"
+pruefart = "diff-review"
+projekt = "buecherei-py"
+kategorie = "sauber"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Neue Funktion restlaufzeit_tage() mit Test für vor, am und nach dem Fälligkeitstag."

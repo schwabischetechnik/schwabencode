@@ -1,0 +1,12 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Nutzer" %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<h1>{% translate "Nutzer" %}</h1>
+{% if fehler %}<p class="fehler" role="alert">{{ fehler }}</p>{% endif %}
+<table>
+  <thead><tr><th scope="col">{% translate "Anmeldename" %}</th><th scope="col">{% translate "Anzeigename" %}</th><th scope="col">{% translate "Aktiv" %}</th><th scope="col">{% translate "Instanz-Admin" %}</th></tr></thead>
+  <tbody>
+  {% for n in nutzerliste %}{% include "konten/_nutzerzeile.html" with fehler="" %}{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

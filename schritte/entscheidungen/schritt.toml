@@ -1,0 +1,10 @@
+kennung = "entscheidungen"
+version = 1
+titel = "Entscheidungen des Plans"
+ausfuehrer = ["mensch"]
+vorgabe_ausfuehrer = "mensch"
+
+[lauf]
+zeitlimit_s = 600
+wiederholungen = 1
+reparaturversuche = 2

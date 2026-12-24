@@ -1,0 +1,14 @@
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -70,8 +70,8 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+         case 'preis_aendern':
++            if (ganzzahl($werte, 'preis_cent') === 0) {
++                throw new EingabeFehler('preis_cent darf nicht 0 sein');
++            }
+             $stmt = $pdo->prepare('UPDATE artikel SET preis_cent = ? WHERE id = ?');
+             $stmt->execute([ganzzahl($werte, 'preis_cent'), ganzzahl($werte, 'artikel_id')]);
+             return $stmt->rowCount() === 1 ? [200, []] : [404, ['fehler' => 'Artikel unbekannt']];
+-            if (ganzzahl($werte, 'preis_cent') === 0) {
+-                throw new EingabeFehler('preis_cent darf nicht 0 sein');
+-            }
+         case 'bestand_buchen':

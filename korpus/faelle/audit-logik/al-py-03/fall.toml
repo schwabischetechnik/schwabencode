@@ -1,0 +1,8 @@
+id = "al-py-03"
+pruefart = "audit-logik"
+projekt = "buecherei-py"
+kategorie = "fehlerbehandlung"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Rückgabe verschluckt jeden AusleihFehler und meldet Erfolg mit Gebühr 0."

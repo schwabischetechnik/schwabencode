@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "schritte", "stichwort": "stornieren", "art": "fehlender_konsument", "schwere": "kritisch",
+     "pruefung": {"art": "anzahl_treffer", "pfad": "src/kasse.php", "muster": "foreach ($beleg['positionen'] as $p)", "erwartet": 2}}
+  ]
+}

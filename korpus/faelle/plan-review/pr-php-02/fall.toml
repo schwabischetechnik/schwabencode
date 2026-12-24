@@ -1,0 +1,8 @@
+id = "pr-php-02"
+pruefart = "plan-review"
+projekt = "kasse-php"
+kategorie = "fehlender_konsument"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "beleg_holen() liefert keine Positionen mehr; belegtext() wird angepasst, stornieren() nicht."

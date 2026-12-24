@@ -1,0 +1,10 @@
+{
+  "klasse": "gross",
+  "begruendung": "Die Aufgabe berührt die Datenbank.",
+  "sperrliste": [
+    "datenbank"
+  ],
+  "unklarheiten": [
+    "Welche Spalte ist gemeint?"
+  ]
+}

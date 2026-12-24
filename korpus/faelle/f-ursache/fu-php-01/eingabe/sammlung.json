@@ -1,0 +1,8 @@
+{
+  "symptom": "Minuszeichen fehlt bei kleinen negativen Beträgen",
+  "betroffene_stellen": [
+    {"datei": "src/warenkorb.php", "zeile": 105, "grund": "euro() formatiert alle Beträge"},
+    {"datei": "src/kasse.php", "zeile": 78, "grund": "Belegtext nutzt euro()"}
+  ],
+  "fehlende_angaben": []
+}

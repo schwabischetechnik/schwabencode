@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/ausleihe.py", "zeile_von": 19, "zeile_bis": 20,
+     "art": "randfall", "schwere": "warnung", "stichwort": "MAX_AUSLEIHEN"}
+  ]
+}

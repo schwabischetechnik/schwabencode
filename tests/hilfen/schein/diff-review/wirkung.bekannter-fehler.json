@@ -1,0 +1,21 @@
+{
+  "befunde": [
+    {
+      "art": "fehlende_pruefung",
+      "schwere": "kritisch",
+      "datei": "src/beispiel.py",
+      "zeile": 12,
+      "titel": "Der Test zur Änderung fehlt",
+      "stelle": "return f\"Hallo {name}\"",
+      "folge": "Bei leerem Namen entsteht „Hallo “ mit hängendem Leerzeichen.",
+      "vorschlag": "Leeren Namen wie fehlenden Namen behandeln.",
+      "pruefung": {
+        "art": "datei_fehlt",
+        "pfad": "tests/test_beispiel.py",
+        "muster": "",
+        "erwartet": null
+      }
+    }
+  ],
+  "nicht_geprueft": []
+}

@@ -1,0 +1,21 @@
+--- a/buecherei/daten.py
++++ b/buecherei/daten.py
+@@ -104,8 +104,8 @@ def buch_holen(v: sqlite3.Connection, buch_id: int) -> Buch | None:
+
+-def buecher_suchen(v: sqlite3.Connection, text: str) -> list[Buch]:
++def buecher_suchen(v: sqlite3.Connection, text: str, sortierung: str = "titel") -> list[Buch]:
+     muster = f"%{text}%"
+     zeilen = v.execute(
+-        "SELECT * FROM buch WHERE titel LIKE ? OR autor LIKE ? ORDER BY titel",
++        f"SELECT * FROM buch WHERE titel LIKE ? OR autor LIKE ? ORDER BY {sortierung}",
+         (muster, muster),
+     ).fetchall()
+     return [_buch(z) for z in zeilen]
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -48,3 +48,4 @@ def _isbn(werte: dict[str, str]) -> str:
+ def _suchen(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied) -> Antwort:
+-    treffer = daten.buecher_suchen(v, _text(werte, "text", 100))
++    sortierung = werte.get("sortierung", "titel")
++    treffer = daten.buecher_suchen(v, _text(werte, "text", 100), sortierung)
+     return Antwort(200, {"buecher": [{"id": b.id, "titel": b.titel} for b in treffer]})

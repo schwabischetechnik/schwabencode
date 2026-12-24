@@ -1,0 +1,9 @@
+{
+  "symptom": "Negativer Bestand nach zwei Verkäufen",
+  "betroffene_stellen": [
+    {"datei": "src/kasse.php", "zeile": 23, "grund": "Bestandsprüfung in bezahlen()"},
+    {"datei": "src/datenbank.php", "zeile": 79, "grund": "bestand_aendern() bucht ab"},
+    {"datei": "src/kasse.php", "zeile": 19, "grund": "bezahlen() liest den Artikel über artikel_holen()"}
+  ],
+  "fehlende_angaben": ["ob die Verkäufe im selben Prozess liefen"]
+}

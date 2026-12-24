@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/datenbank.php", "zeile_von": 125, "zeile_bis": 126,
+     "art": "datenverlust", "schwere": "kritisch", "stichwort": "DELETE FROM position"}
+  ]
+}

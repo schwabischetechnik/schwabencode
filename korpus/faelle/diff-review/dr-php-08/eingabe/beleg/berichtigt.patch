@@ -1,0 +1,7 @@
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -81,3 +81,3 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+             }
+-            $darf = $nutzer['rolle'] === ROLLE_LEITUNG || $beleg['kassierer'] = $nutzer['name'];
++            $darf = $nutzer['rolle'] === ROLLE_LEITUNG || $beleg['kassierer'] === $nutzer['name'];
+             if (!$darf) {

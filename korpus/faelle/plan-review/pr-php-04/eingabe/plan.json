@@ -1,0 +1,41 @@
+{
+  "ziel": "Die Leitung bucht eine Lieferung mit mehreren Artikeln in einer Aktion lieferung_buchen. Werte: artikel_id[] und menge[] in gleicher Reihenfolge.",
+  "nicht_teil": ["Lieferscheine drucken"],
+  "mechanismus_heute": {
+    "beschreibung": "bestand_buchen ruft bestand_aendern() für genau einen Artikel.",
+    "fundstellen": [{"datei": "src/eingabe.php", "zeile": 74}],
+    "urteil": "folgen",
+    "grund": "Die neue Aktion ruft bestand_aendern() je Zeile."
+  },
+  "behauptungen": [
+    {
+      "text": "bestand_aendern() addiert eine Differenz auf den Bestand.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/datenbank.php", "muster": "UPDATE artikel SET bestand = bestand + ? WHERE id = ?", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Neue Aktion lieferung_buchen nur für die Leitung.",
+      "dateien": ["src/eingabe.php"],
+      "aenderung": "RECHTE um lieferung_buchen ergänzen; in aktion_ausfuehren() je Index ganzzahl() für artikel_id und menge prüfen und bestand_aendern() aufrufen.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "test",
+      "ziel": "Test: Lieferung mit Brot 5 und Seife 2 erhöht beide Bestände.",
+      "dateien": ["tests/test_eingabe.php"],
+      "aenderung": "Neuer Fall 'lieferung buchen'.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Zwei Artikel werden in einer Aktion gebucht.", "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Die Kasse darf keine Lieferung buchen (403).", "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

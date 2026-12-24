@@ -1,0 +1,4 @@
+{% load i18n %}<div id="einrichtung-kopf"{% if oob %} hx-swap-oob="true"{% endif %}>
+  <h1>{% translate "Einrichtung" %}: {{ projekt.name }} <span class="kennung">{{ projekt.kurz }}</span></h1>
+  <p>{% if projekt.eingerichtet_am %}{% translate "Eingerichtet am" %} {{ projekt.eingerichtet_am|date:"d.m.Y H:i" }}{% else %}<span class="zustand zustand-offen">{% translate "Nicht eingerichtet" %}</span>{% endif %}</p>
+</div>

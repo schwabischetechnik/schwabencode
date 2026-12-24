@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/kasse.php", "zeile_von": 42, "zeile_bis": 42,
+     "art": "randfall", "schwere": "warnung", "stichwort": "STORNOFRIST_SEKUNDEN"}
+  ]
+}

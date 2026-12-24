@@ -1,0 +1,8 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -35,3 +35,4 @@ def _text(werte: dict[str, str], name: str, hoechstens: int = 200) -> str:
+         raise EingabeFehler(f"{name} fehlt")
+-    if len(text) > hoechstens:
++    # Grenze in Bytes, so wie die Datenbank die Spalte zählt.
++    if len(text.encode("utf-8")) > hoechstens:
+         raise EingabeFehler(f"{name} ist zu lang")

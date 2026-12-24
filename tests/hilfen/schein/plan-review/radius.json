@@ -1,0 +1,18 @@
+{
+  "befunde": [
+    {
+      "art": "fehlender_konsument",
+      "schwere": "warnung",
+      "datei": null,
+      "zeile": null,
+      "titel": "Der Aufrufer der Begrüßung fehlt im Plan",
+      "stelle": "Schritt 2: Die Funktion nimmt den Namen entgegen",
+      "folge": "Die Seite ruft die Funktion ohne Namen auf und bricht.",
+      "vorschlag": "Den Aufrufer in Schritt 2 aufnehmen.",
+      "pruefung": null
+    }
+  ],
+  "nicht_geprueft": [
+    "Aufrufer außerhalb der Suchtreffer"
+  ]
+}

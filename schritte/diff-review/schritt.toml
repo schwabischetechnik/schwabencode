@@ -1,0 +1,60 @@
+kennung = "diff-review"
+version = 1
+titel = "Kalter Diff-Review"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "je_frage"
+ueberlauf = "teilen"
+blind = ["issue_text", "chat", "plan", "erkundung", "autor_urteil"]
+
+[modell]
+profil = "pruefer"
+temperatur = 0.0
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 1800
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "diff"
+pflicht = true
+max_token = 12000
+
+[[paket]]
+quelle = "dateien_aus_diff"
+pflicht = false
+max_token = 8000
+
+[[paket]]
+quelle = "konsumenten"
+pflicht = false
+max_token = 3000
+
+[[frage]]
+kennung = "wirkung"
+text = "Tut jede Änderung das, was sie zu tun scheint? Verfolge für jede geänderte Stelle eine gewöhnliche Eingabe und einen Randfall durch den Code."
+quellen = []
+felder = []
+
+[[frage]]
+kennung = "fehlendes"
+text = "Was fehlt: der Zwilling an anderer Stelle, ein Aufrufer, das Gegenstück (Schreiben ohne Lesen, Anlegen ohne Löschen), der Test zur Änderung?"
+quellen = []
+felder = []
+
+[[frage]]
+kennung = "falsches"
+text = "Wurde etwas entfernt oder geändert, das Absicht war: eine Bedingung, eine Prüfung, eine Fehlerbehandlung?"
+quellen = []
+felder = []
+
+[[frage]]
+kennung = "umgehung"
+text = "Enthält die Änderung eine Umgehung: abgeschwächter oder entfernter Test, abgeschaltete Prüfung, Sonderfall für einen Beispielwert, verschluckter Fehler?"
+quellen = []
+felder = []

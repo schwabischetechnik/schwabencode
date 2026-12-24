@@ -1,0 +1,8 @@
+id = "dr-php-02"
+pruefart = "diff-review"
+projekt = "kasse-php"
+kategorie = "randfall"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "entfernen() löscht die Position nur noch bei negativem Rest; wer genau die ganze Menge entfernt, behält eine Position mit Menge 0."

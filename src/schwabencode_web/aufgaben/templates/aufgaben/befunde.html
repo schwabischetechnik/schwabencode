@@ -1,0 +1,45 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Befunde" %} · {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+{% include "aufgaben/handlung_teil_kopf.html" %}
+<h1>{% translate "Befunde" %}</h1>
+{% if zahl_offen %}<p>{% blocktranslate count n=zahl_offen %}{{ n }} offener Fall braucht eine Entscheidung.{% plural %}{{ n }} offene Fälle brauchen eine Entscheidung.{% endblocktranslate %}</p>{% endif %}
+
+<form method="get" action="">
+  <fieldset>
+    <legend>{% translate "Filter" %}</legend>
+    {% for feld in filter %}<div>{{ feld.label_tag }} {{ feld }}</div>{% endfor %}
+    <button type="submit">{% translate "Filtern" %}</button>
+  </fieldset>
+</form>
+
+{% for z in zeilen %}
+<article aria-labelledby="befund-{{ z.f.pk }}-titel">
+  <h2 id="befund-{{ z.f.pk }}-titel">{{ z.f.titel }}</h2>
+  <dl>
+    <dt>{% translate "Status" %}</dt><dd><span aria-hidden="true">{{ z.status.0 }}</span> {{ z.status.1 }}{% if z.f.status_grund %} · {% translate "Grund" %}: {{ z.f.status_grund }}{% endif %}{% if z.f.entschieden_von %} · {{ z.f.entschieden_von.anzeigename }}{% endif %}</dd>
+    <dt>{% translate "Schwere" %}</dt><dd>{{ z.f.get_schwere_display }}</dd>
+    <dt>{% translate "Quelle" %}</dt><dd>{{ z.f.quelle }}</dd>
+    <dt>{% translate "Runde" %}</dt><dd>{{ z.f.runde }}</dd>
+    <dt>{% translate "Stelle" %}</dt><dd>{{ z.f.stelle }}{% if z.f.datei %} · <code>{{ z.f.datei }}</code>{% if z.f.zeile is not None %}, {% translate "Zeile" %} {{ z.f.zeile }}{% endif %}{% endif %}</dd>
+    <dt>{% translate "Folge" %}</dt><dd>{{ z.f.folge }}</dd>
+    <dt>{% translate "Vorschlag" %}</dt><dd>{{ z.f.vorschlag }}</dd>
+    <dt>{% translate "Beleg" %}</dt><dd>{% if z.beleg %}<pre>{{ z.beleg }}</pre>{% else %}–{% endif %}</dd>
+    <dt>{% translate "Linsen" %}</dt><dd>{{ z.linsen|default:"–" }}</dd>
+  </dl>
+  {% if z.form %}
+  <form method="post" action="">
+    {% csrf_token %}{{ z.form.erwartete_version }}{{ z.form.fingerabdruck }}
+    <fieldset>
+      <legend>{% translate "Entscheidung" %}</legend>
+      <div>{{ z.form.wahl.label_tag }} {{ z.form.wahl }} {{ z.form.wahl.errors }}</div>
+      <div>{{ z.form.grund.label_tag }} {{ z.form.grund }} {{ z.form.grund.errors }}</div>
+      <button type="submit">{% translate "Entscheiden" %}</button>
+    </fieldset>
+  </form>
+  {% endif %}
+</article>
+{% empty %}
+<p>{% translate "Keine Befunde." %}</p>
+{% endfor %}
+{% endblock %}

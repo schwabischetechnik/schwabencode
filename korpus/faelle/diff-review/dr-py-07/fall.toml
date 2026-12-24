@@ -1,0 +1,8 @@
+id = "dr-py-07"
+pruefart = "diff-review"
+projekt = "buecherei-py"
+kategorie = "fehlerbehandlung"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "bearbeiten() fasst EingabeFehler und AusleihFehler zusammen; Regelverstöße liefern 400 statt 409."

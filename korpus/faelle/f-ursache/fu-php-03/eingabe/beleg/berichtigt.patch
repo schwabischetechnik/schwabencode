@@ -1,0 +1,7 @@
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -23,3 +23,3 @@ final class Warenkorb
+         if (isset($artikel['bestand']) && (int) $artikel['bestand'] <= 0) {
+-            return;
++            throw new InvalidArgumentException('Artikel nicht vorrätig');
+         }

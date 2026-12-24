@@ -1,0 +1,20 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -39,3 +39,3 @@ function bezahlen(PDO $pdo, Warenkorb $korb, string $kassierer, string $zeitpunkt
+
+-function stornieren(PDO $pdo, int $beleg_id, string $zeitpunkt): void
++function stornieren(PDO $pdo, int $beleg_id, string $zeitpunkt, bool $nachtraeglich = false): void
+ {
+@@ -49,3 +49,3 @@ function stornieren(PDO $pdo, int $beleg_id, string $zeitpunkt): void
+     $alter = strtotime($zeitpunkt) - strtotime($beleg['erstellt_am']);
+-    if ($alter > STORNOFRIST_SEKUNDEN) {
++    if ($alter > STORNOFRIST_SEKUNDEN && !$nachtraeglich) {
+         throw new KassenFehler('Stornofrist abgelaufen');
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -84,3 +84,4 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+             }
+-            stornieren($pdo, (int) $beleg['id'], $zeitpunkt);
++            $nachtraeglich = ($werte['nachtraeglich'] ?? '') === '1';
++            stornieren($pdo, (int) $beleg['id'], $zeitpunkt, $nachtraeglich);
+             return [200, []];

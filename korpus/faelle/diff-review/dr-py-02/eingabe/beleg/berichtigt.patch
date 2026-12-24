@@ -1,0 +1,8 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -102,4 +102,4 @@ def _verlaengern(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mit
+ def _konto(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied) -> Antwort:
+-    mitglied_id = _ganzzahl(werte, "mitglied_id") if "mitglied_id" in werte else nutzer.id
++    mitglied_id = _ganzzahl(werte, "mitglied_id") if werte.get("mitglied_id") else nutzer.id
+     if nutzer.rolle != PERSONAL and mitglied_id != nutzer.id:
+         return Antwort(403, {"fehler": "Nur das eigene Konto"})

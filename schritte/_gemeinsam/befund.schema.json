@@ -1,0 +1,112 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "art",
+    "schwere",
+    "datei",
+    "zeile",
+    "titel",
+    "stelle",
+    "folge",
+    "vorschlag",
+    "pruefung"
+  ],
+  "properties": {
+    "art": {
+      "enum": [
+        "falsche_behauptung",
+        "fehlender_konsument",
+        "fehlendes_kriterium",
+        "nicht_pruefbar",
+        "luecke_fehlerfall",
+        "beispielwert_in_logik",
+        "umgehung",
+        "sonstiges",
+        "logikfehler",
+        "randfall",
+        "fehlende_pruefung",
+        "fehlerbehandlung",
+        "fehlender_test",
+        "abgeschwaechter_test",
+        "toter_code",
+        "doppelung",
+        "ineffizienz",
+        "injektion",
+        "fehlende_berechtigung",
+        "geheimnis",
+        "datenverlust",
+        "schema_abweichung",
+        "fehlender_index",
+        "slop"
+      ]
+    },
+    "schwere": {
+      "enum": [
+        "kritisch",
+        "warnung"
+      ]
+    },
+    "datei": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "zeile": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "titel": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "stelle": {
+      "type": "string"
+    },
+    "folge": {
+      "type": "string"
+    },
+    "vorschlag": {
+      "type": "string"
+    },
+    "pruefung": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "art",
+        "pfad",
+        "muster",
+        "erwartet"
+      ],
+      "properties": {
+        "art": {
+          "enum": [
+            "datei_vorhanden",
+            "datei_fehlt",
+            "muster_vorhanden",
+            "muster_fehlt",
+            "anzahl_treffer"
+          ]
+        },
+        "pfad": {
+          "type": "string"
+        },
+        "muster": {
+          "type": "string"
+        },
+        "erwartet": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

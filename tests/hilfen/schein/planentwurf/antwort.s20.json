@@ -1,0 +1,89 @@
+{
+  "ziel": "Der Rechner kann teilen.",
+  "nicht_teil": [
+    "Teilen durch null"
+  ],
+  "mechanismus_heute": {
+    "beschreibung": "Die Rechenfunktionen stehen in rechner/__init__.py, ihre Tests in tests/test_rechner.py.",
+    "fundstellen": [
+      {
+        "datei": "rechner/__init__.py",
+        "zeile": 4
+      }
+    ],
+    "urteil": "folgen",
+    "grund": "Eine weitere Funktion neben den drei vorhandenen."
+  },
+  "behauptungen": [
+    {
+      "text": "Die Datei rechner/__init__.py ist im Projekt vorhanden.",
+      "pruefung": {
+        "art": "datei_vorhanden",
+        "pfad": "rechner/__init__.py",
+        "muster": "",
+        "erwartet": null
+      }
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "nachstelltest",
+      "ziel": "Test für das Teilen schreiben",
+      "dateien": [
+        "tests/test_rechner.py"
+      ],
+      "aenderung": "Neuer Test: teilen(6, 3) ist 2.",
+      "beweis": {
+        "befehl": "test",
+        "argumente": [
+          "tests/test_rechner.py"
+        ],
+        "erwartet": "rot"
+      }
+    },
+    {
+      "nr": 2,
+      "art": "aenderung",
+      "ziel": "Teilen ergänzen",
+      "dateien": [
+        "rechner/__init__.py"
+      ],
+      "aenderung": "Neue Funktion teilen(a, b).",
+      "beweis": {
+        "befehl": "test",
+        "argumente": [
+          "tests/test_rechner.py"
+        ],
+        "erwartet": "gruen"
+      }
+    }
+  ],
+  "akzeptanzkriterien": [
+    {
+      "nr": 1,
+      "text": "teilen(6, 3) ergibt 2.",
+      "beweis": {
+        "befehl": "test",
+        "argumente": [
+          "tests/test_rechner.py"
+        ],
+        "erwartet": "gruen"
+      }
+    },
+    {
+      "nr": 2,
+      "text": "Der Code besteht lint.",
+      "beweis": {
+        "befehl": "lint",
+        "argumente": [],
+        "erwartet": "gruen"
+      }
+    }
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [
+    "Teilen durch null wirft eine Ausnahme."
+  ],
+  "sperrliste": []
+}

@@ -1,0 +1,9 @@
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -23,4 +23,4 @@ function ganzzahl(array $werte, string $name): int
+     $text = trim((string) ($werte[$name] ?? ''));
+-    if (!preg_match('/^-?[0-9]{1,9}$/', $text)) {
+-        throw new EingabeFehler($name . ' muss eine Ganzzahl sein');
++    if (!preg_match('/^[0-9]{1,9}$/', $text)) {
++        throw new EingabeFehler($name . ' muss eine positive Ganzzahl sein');
+     }

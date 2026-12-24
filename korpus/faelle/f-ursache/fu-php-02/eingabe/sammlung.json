@@ -1,0 +1,8 @@
+{
+  "symptom": "Fehlermeldung beim Bezahlen ohne Grund",
+  "betroffene_stellen": [
+    {"datei": "src/kasse.php", "zeile": 24, "grund": "Meldung „Bestand reicht nicht“ entsteht hier"},
+    {"datei": "src/kasse.php", "zeile": 34, "grund": "Ausnahmebehandlung der Buchung"}
+  ],
+  "fehlende_angaben": ["vollständige Ausnahme mit Ursache"]
+}

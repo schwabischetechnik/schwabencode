@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/eingabe.php", "zeile_von": 100, "zeile_bis": 101,
+     "art": "injektion", "schwere": "kritisch", "stichwort": "kassierer"}
+  ]
+}

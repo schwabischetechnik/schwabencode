@@ -1,0 +1,13 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Einrichtung" %} {{ projekt.name }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+{% include "projekte/_kopf.html" %}
+{% if nur_ueber_rollen %}<p class="hinweis">{% translate "Sichtbarkeit wird nur über Rollen gesteuert" %}</p>{% endif %}
+{% include "projekte/_stammdaten.html" %}
+{% include "projekte/_verbindungen.html" %}
+{% include "projekte/_arbeitsort.html" %}
+{% include "projekte/_umgebungen.html" %}
+{% include "projekte/_rollen.html" %}
+{% include "projekte/_profile.html" %}
+{% include "projekte/_einrichten.html" %}
+{% endblock %}

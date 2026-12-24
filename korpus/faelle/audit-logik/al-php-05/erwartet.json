@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/datenbank.php", "zeile_von": 134, "zeile_bis": 134,
+     "art": "beispielwert_in_logik", "schwere": "warnung", "stichwort": "2026-03-02"}
+  ]
+}

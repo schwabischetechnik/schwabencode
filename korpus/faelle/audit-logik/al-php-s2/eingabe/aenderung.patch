@@ -1,0 +1,25 @@
+diff --git a/src/warenkorb.php b/src/warenkorb.php
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -31,3 +31,4 @@ final class Warenkorb
+             'menge' => $bisher + $menge,
+-            'einzelpreis_cent' => (int) $artikel['preis_cent'],
++            // Der Preis gilt ab dem ersten Scan, wie am Regal ausgezeichnet.
++            'einzelpreis_cent' => $this->positionen[$id]['einzelpreis_cent'] ?? (int) $artikel['preis_cent'],
+             'mwst_satz' => (int) $artikel['mwst_satz'],
+diff --git a/tests/test_preis_scan.php b/tests/test_preis_scan.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_preis_scan.php
+@@ -0,0 +1,11 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'preis gilt ab erstem scan' => function (): void {
++        $korb = new Warenkorb();
++        $korb->hinzufuegen(['id' => 1, 'name' => 'Brot', 'preis_cent' => 250, 'mwst_satz' => 7]);
++        $korb->hinzufuegen(['id' => 1, 'name' => 'Brot', 'preis_cent' => 275, 'mwst_satz' => 7]);
++        gleich(500, $korb->summe_cent());
++    },
++];

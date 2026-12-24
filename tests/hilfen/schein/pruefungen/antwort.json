@@ -1,0 +1,27 @@
+{
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "pruefungen": [
+    {
+      "name": "tests",
+      "art": "befehl",
+      "sperrend": true,
+      "bestanden": true,
+      "exit_code": 0,
+      "ausgabe": "1 passed",
+      "treffer": []
+    },
+    {
+      "name": "kandidaten",
+      "art": "muster",
+      "sperrend": false,
+      "bestanden": true,
+      "exit_code": null,
+      "ausgabe": "",
+      "treffer": []
+    }
+  ],
+  "sperrliste": [],
+  "bestanden": true,
+  "diff_zeilen": null,
+  "db_bezug": null
+}

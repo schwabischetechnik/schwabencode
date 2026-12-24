@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "begriffe",
+    "treffer",
+    "mechanismus_heute",
+    "urteil",
+    "suchumfang"
+  ],
+  "properties": {
+    "begriffe": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 3,
+      "maxItems": 12
+    },
+    "treffer": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "datei",
+          "zeile",
+          "signatur",
+          "passung"
+        ],
+        "properties": {
+          "datei": {
+            "type": "string"
+          },
+          "zeile": {
+            "type": "integer"
+          },
+          "signatur": {
+            "type": "string"
+          },
+          "passung": {
+            "enum": [
+              "genau",
+              "fast",
+              "aehnlich"
+            ]
+          }
+        }
+      }
+    },
+    "mechanismus_heute": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "urteil": {
+      "enum": [
+        "existiert",
+        "erweiterbar",
+        "nichts_gefunden"
+      ]
+    },
+    "suchumfang": {
+      "type": "string"
+    }
+  }
+}

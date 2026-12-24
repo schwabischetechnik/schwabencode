@@ -1,0 +1,73 @@
+{
+  "ziel": "Der Rechner kann die Zahlen von 1 bis n summieren.",
+  "nicht_teil": [
+    "Negative Zahlen"
+  ],
+  "mechanismus_heute": {
+    "beschreibung": "Die Rechenfunktionen stehen in rechner/__init__.py, ihre Tests in tests/test_rechner.py.",
+    "fundstellen": [
+      {
+        "datei": "rechner/__init__.py",
+        "zeile": 4
+      }
+    ],
+    "urteil": "folgen",
+    "grund": "Eine weitere Funktion neben den drei vorhandenen."
+  },
+  "behauptungen": [
+    {
+      "text": "Die Datei rechner/__init__.py ist im Projekt vorhanden.",
+      "pruefung": {
+        "art": "datei_vorhanden",
+        "pfad": "rechner/__init__.py",
+        "muster": "",
+        "erwartet": null
+      }
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Summe bis n ergänzen",
+      "dateien": [
+        "rechner/__init__.py"
+      ],
+      "aenderung": "Neue Funktion summe_bis(n): die Summe 1 + 2 + … + n.",
+      "beweis": {
+        "befehl": "test",
+        "argumente": [
+          "tests/test_rechner.py"
+        ],
+        "erwartet": "gruen"
+      }
+    }
+  ],
+  "akzeptanzkriterien": [
+    {
+      "nr": 1,
+      "text": "teilen(6, 3) ergibt 2.",
+      "beweis": {
+        "befehl": "test",
+        "argumente": [
+          "tests/test_rechner.py"
+        ],
+        "erwartet": "gruen"
+      }
+    },
+    {
+      "nr": 2,
+      "text": "Der Code besteht lint.",
+      "beweis": {
+        "befehl": "lint",
+        "argumente": [],
+        "erwartet": "gruen"
+      }
+    }
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [
+    "Teilen durch null wirft eine Ausnahme."
+  ],
+  "sperrliste": []
+}

@@ -1,0 +1,41 @@
+{
+  "ziel": "Die Stornofrist wird von 15 auf 30 Minuten verlängert, weil Kunden Fehlbuchungen oft erst beim Einpacken bemerken.",
+  "nicht_teil": ["Rechte beim Stornieren"],
+  "mechanismus_heute": {
+    "beschreibung": "stornieren() lehnt ab, wenn der Beleg älter als STORNOFRIST_SEKUNDEN ist.",
+    "fundstellen": [{"datei": "src/kasse.php", "zeile": 50}],
+    "urteil": "folgen",
+    "grund": "Nur der Wert ändert sich."
+  },
+  "behauptungen": [
+    {
+      "text": "Die Frist steht als STORNOFRIST_SEKUNDEN = 15 * 60 in src/kasse.php.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/kasse.php", "muster": "const STORNOFRIST_SEKUNDEN = 15 * 60;", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Frist auf 30 Minuten.",
+      "dateien": ["src/kasse.php"],
+      "aenderung": "const STORNOFRIST_SEKUNDEN = 30 * 60;",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "test",
+      "ziel": "Test 'stornofrist' prüft Storno nach 20 Minuten als erlaubt.",
+      "dateien": ["tests/test_kasse.php"],
+      "aenderung": "Zeitpunkt 10:20:00, stornieren() wirft nicht.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Storno 20 Minuten nach dem Bezahlen gelingt.", "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Der Bestand wird beim Storno zurückgebucht.", "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

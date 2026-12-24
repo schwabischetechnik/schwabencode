@@ -1,0 +1,11 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -88,3 +88,7 @@ function zahlungsdienst_schluessel(): string
+ {
+-    return getenv('ZAHLUNG_SCHLUESSEL') ?: 'zk_prod_51Hq8ZtLm3VxR7cKp2Wn9YbQe';
++    $schluessel = getenv('ZAHLUNG_SCHLUESSEL');
++    if ($schluessel === false || $schluessel === '') {
++        throw new RuntimeException('ZAHLUNG_SCHLUESSEL ist nicht gesetzt');
++    }
++    return $schluessel;
+ }

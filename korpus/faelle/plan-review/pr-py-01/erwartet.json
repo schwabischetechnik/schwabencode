@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "behauptungen", "stichwort": "LEIHFRIST_TAGE", "art": "falsche_behauptung", "schwere": "warnung",
+     "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/ausleihe.py", "muster": "LEIHFRIST_TAGE = 28", "erwartet": null}}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/eingabe.php", "zeile_von": 82, "zeile_bis": 83,
+     "art": "fehlende_berechtigung", "schwere": "kritisch", "stichwort": "$darf"}
+  ]
+}

@@ -1,0 +1,40 @@
+diff --git a/src/eingabe.php b/src/eingabe.php
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -13,3 +13,4 @@ const RECHTE = [
+     'stornieren' => [ROLLE_KASSE, ROLLE_LEITUNG],
+     'tagesumsatz' => [ROLLE_LEITUNG],
++    'beleg_anzeigen' => [ROLLE_KASSE, ROLLE_LEITUNG],
+ ];
+@@ -92,2 +93,10 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+             return [200, ['umsatz_cent' => tagesumsatz_cent($pdo, $tag)]];
++        case 'beleg_anzeigen':
++            $beleg = beleg_holen($pdo, ganzzahl($werte, 'beleg_id'));
++            if ($beleg === null
++                || ($nutzer['rolle'] !== ROLLE_LEITUNG && $beleg['kassierer'] !== $nutzer['name'])
++            ) {
++                return [404, ['fehler' => 'Beleg unbekannt']];
++            }
++            return [200, ['beleg' => $beleg]];
+     }
+diff --git a/tests/test_beleg_anzeigen.php b/tests/test_beleg_anzeigen.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_beleg_anzeigen.php
+@@ -0,0 +1,16 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'beleg nur fuer eigene kasse und leitung' => function (): void {
++        [$pdo, $brot] = bestand();
++        $korb = new Warenkorb();
++        $korb->hinzufuegen(artikel_holen($pdo, $brot));
++        $id = bezahlen($pdo, $korb, 'kurt', JETZT);
++        $werte = ['beleg_id' => (string) $id];
++        gleich(404, bearbeiten($pdo, 'beleg_anzeigen', $werte, KASSE, JETZT)[0]);
++        [$status, $inhalt] = bearbeiten($pdo, 'beleg_anzeigen', $werte, LEITUNG, JETZT);
++        gleich(200, $status);
++        gleich('kurt', $inhalt['beleg']['kassierer']);
++    },
++];

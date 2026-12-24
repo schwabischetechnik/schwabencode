@@ -1,0 +1,1 @@
+Setze genau diesen einen Planschritt um. Lies zuerst die betroffenen Dateien. Ändere so wenig wie möglich. Schwäche keinen vorhandenen Test ab und entferne keinen. Wenn der Schritt so nicht umsetzbar ist, melde `fertig` mit der Begründung, statt etwas anderes zu bauen.

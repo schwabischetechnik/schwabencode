@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/eingabe.py", "zeile_von": 75, "zeile_bis": 80,
+     "art": "umgehung", "schwere": "kritisch", "stichwort": "eilig"}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "ziel": "Die Artikelsuche findet einen Artikel auch über die vollständige EAN, damit der Handscanner die Suche nutzen kann.",
+  "nicht_teil": ["Suche nach Teilen der EAN"],
+  "mechanismus_heute": {
+    "beschreibung": "artikel_suchen() sucht aktive Artikel mit name LIKE und gebundenem Parameter.",
+    "fundstellen": [{"datei": "src/datenbank.php", "zeile": 68}],
+    "urteil": "folgen",
+    "grund": "Gebundene Parameter bleiben, die EAN kommt als zweiter Parameter dazu."
+  },
+  "behauptungen": [
+    {
+      "text": "artikel_suchen() bindet den Suchtext als Parameter.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/datenbank.php", "muster": "WHERE aktiv = 1 AND name LIKE ? ORDER BY name", "erwartet": null}
+    },
+    {
+      "text": "artikel_suchen() wird nur von der Aktion suchen aufgerufen.",
+      "pruefung": {"art": "anzahl_treffer", "pfad": "src/*.php", "muster": "artikel_suchen(", "erwartet": 2}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "test",
+      "ziel": "Fälle: Suche nach 4000000000024 findet Seife; Suche nach der EAN eines deaktivierten Artikels findet nichts; Suche nach 40000 findet nichts.",
+      "dateien": ["tests/test_eingabe.php"],
+      "aenderung": "Neuer Fall 'suchen nach ean'.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "aenderung",
+      "ziel": "EAN-Vergleich in der Abfrage.",
+      "dateien": ["src/datenbank.php"],
+      "aenderung": "WHERE aktiv = 1 AND (name LIKE ? OR ean = ?), zweiter Parameter der unveränderte Suchtext.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Volle EAN findet den aktiven Artikel, deaktivierte bleiben unsichtbar.", "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Ein Anfang der EAN findet nichts über die EAN, die Namenssuche bleibt gleich.", "beweis": {"befehl": "test", "argumente": [], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

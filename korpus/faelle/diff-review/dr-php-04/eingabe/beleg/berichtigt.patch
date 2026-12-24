@@ -1,0 +1,16 @@
+diff --git a/src/warenkorb.php b/src/warenkorb.php
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -97,3 +97,3 @@ final class Warenkorb
+             $nach_rabatt = $betrag * (100 - $this->rabatt_prozent) / 100;
+-            $ergebnis[$satz] = intdiv((int) ($nach_rabatt * $satz), 100 + $satz);
++            $ergebnis[$satz] = (int) round($nach_rabatt * $satz / (100 + $satz));
+         }
+diff --git a/tests/test_warenkorb.php b/tests/test_warenkorb.php
+--- a/tests/test_warenkorb.php
++++ b/tests/test_warenkorb.php
+@@ -58,3 +58,3 @@ return [
+         $korb->hinzufuegen($seife);
+-        gleich([7, 19], array_keys($korb->mwst_je_satz()));
++        gleich([7 => 33, 19 => 32], $korb->mwst_je_satz());
+     },

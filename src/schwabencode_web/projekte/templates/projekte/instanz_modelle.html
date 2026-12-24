@@ -1,0 +1,7 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Modellprofile" %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<h1>{% translate "Modellprofile der Instanz" %}</h1>
+<p>{% translate "Ohne Verbindung antwortet die Schein-KI." %}</p>
+{% for zeile in profile %}{% include "projekte/_instanzprofil.html" %}{% endfor %}
+{% endblock %}

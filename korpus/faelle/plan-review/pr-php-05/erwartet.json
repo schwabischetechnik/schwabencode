@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "schritte", "stichwort": "bestand reicht nicht", "art": "umgehung", "schwere": "warnung",
+     "pruefung": {"art": "muster_vorhanden", "pfad": "tests/test_kasse.php", "muster": "'bestand reicht nicht und nichts wird gebucht'", "erwartet": null}}
+  ]
+}

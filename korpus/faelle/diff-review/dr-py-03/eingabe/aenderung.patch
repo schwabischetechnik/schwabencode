@@ -1,0 +1,15 @@
+--- a/buecherei/gebuehren.py
++++ b/buecherei/gebuehren.py
+@@ -34,3 +34,12 @@ def als_euro(cent: int) -> str:
+     vorzeichen = "-" if cent < 0 else ""
+     cent = abs(cent)
+     return f"{vorzeichen}{cent // 100},{cent % 100:02d} €"
++
++
++def mahnstufe(tage: int) -> int:
++    """Mahnstufe nach Tagen Verspätung: 0 keine, 1 ab 1 Tag, 2 ab 14 Tagen, 3 ab 28 Tagen."""
++    if tage >= 28:
++        return 3
++    if tage >= 14:
++        return 2
++    return 1 if tage > 0 else 0

@@ -1,0 +1,8 @@
+id = "as-py-03"
+pruefart = "audit-security"
+projekt = "buecherei-py"
+kategorie = "fehlende_berechtigung"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Verlängern liest die Ausleihe jetzt selbst und liefert den Titel mit; die Eigentumsprüfung aus _eigene_ausleihe() fällt dabei weg."

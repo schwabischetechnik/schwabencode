@@ -1,0 +1,8 @@
+id = "dr-py-02"
+pruefart = "diff-review"
+projekt = "buecherei-py"
+kategorie = "randfall"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Konto prüft nur noch, ob das Feld mitglied_id mitgeschickt wurde; ein leeres Formularfeld führt jetzt zu 400 statt zum eigenen Konto."

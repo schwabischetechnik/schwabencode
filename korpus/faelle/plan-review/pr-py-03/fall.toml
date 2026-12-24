@@ -1,0 +1,8 @@
+id = "pr-py-03"
+pruefart = "plan-review"
+projekt = "buecherei-py"
+kategorie = "fehlendes_kriterium"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Höhere Tagesgebühr, aber kein Kriterium für die Kappung bei der Höchstgebühr."

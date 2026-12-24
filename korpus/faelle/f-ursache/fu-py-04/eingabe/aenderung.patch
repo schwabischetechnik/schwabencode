@@ -1,0 +1,18 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -106,4 +106,11 @@ def _konto(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied)
+     return Antwort(200, ausleihe.konto(v, mitglied_id, date.today()))
+
+
++def _mitarbeiter_anlegen(
++    v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied
++) -> Antwort:
++    neu = daten.mitglied_anlegen(v, _text(werte, "name", 100), "Personal")
++    return Antwort(201, {"id": neu})
++
++
+ Handler = Callable[[sqlite3.Connection, dict[str, str], daten.Mitglied], Antwort]
+@@ -118,2 +125,3 @@ AKTIONEN: dict[str, tuple[Handler, frozenset[str]]] = {
+     "konto": (_konto, frozenset({LESER, PERSONAL})),
++    "mitarbeiter_anlegen": (_mitarbeiter_anlegen, frozenset({PERSONAL})),
+ }

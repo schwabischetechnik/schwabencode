@@ -1,0 +1,58 @@
+kennung = "f-validieren"
+version = 1
+titel = "Fehler: Wege prüfen"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "je_frage"
+ueberlauf = "kuerzen"
+blind = []
+
+[modell]
+profil = "schreiber"
+temperatur = 0.2
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 1800
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "ursache"
+pflicht = true
+max_token = 3000
+
+[[paket]]
+quelle = "wege"
+pflicht = true
+max_token = 3000
+
+[[paket]]
+quelle = "konsumenten"
+pflicht = true
+max_token = 3000
+
+[[paket]]
+quelle = "dateien_aus_plan"
+pflicht = false
+max_token = 8000
+
+[[paket]]
+quelle = "projektbeschreibung"
+pflicht = false
+max_token = 3000
+
+[[frage]]
+kennung = "minimal"
+text = "Prüfe den Weg `minimal`."
+quellen = []
+felder = []
+
+[[frage]]
+kennung = "strukturell"
+text = "Prüfe den Weg `strukturell`."
+quellen = []
+felder = []

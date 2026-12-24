@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/eingabe.py", "zeile_von": 103, "zeile_bis": 103,
+     "art": "randfall", "schwere": "warnung", "stichwort": "mitglied_id"}
+  ]
+}

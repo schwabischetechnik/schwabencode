@@ -1,0 +1,45 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% blocktranslate %}{{ titel }} annehmen{% endblocktranslate %} · {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+{% include "aufgaben/handlung_teil_kopf.html" %}
+<h1>{% blocktranslate %}{{ titel }} annehmen{% endblocktranslate %}</h1>
+<p>{% translate "Das Ergebnis liegt vor. Prüfe es, bevor die Kette weitergeht." %}</p>
+
+<section aria-labelledby="ergebnis-titel">
+  <h2 id="ergebnis-titel">{% translate "Ergebnis" %} · {% translate "Lauf" %} {{ lauf.nummer }}</h2>
+  <form method="post" action="{% url 'annahme' projekt.kurz aufgabe.pk lauf.nummer %}">
+    {% csrf_token %}{{ form.erwartete_version }}
+    {{ form.non_field_errors }}
+    {% for feld in felder %}
+      <div>{{ feld.label_tag }} {{ feld }} {{ feld.errors }}</div>
+    {% endfor %}
+    {% if unteraufgaben %}
+    <fieldset>
+      <legend>{% translate "Unteraufgaben" %}</legend>
+      <p>{% translate "Bei einer einzelnen Aufgabe bleibt die Liste leer. Ein Epic enthält 2 bis 12 Unteraufgaben. Leere Zeilen fallen weg." %}</p>
+      {% for titel_feld, beschreibung_feld in unteraufgaben %}
+        <div>{{ titel_feld.label_tag }} {{ titel_feld }} {{ titel_feld.errors }}</div>
+        <div>{{ beschreibung_feld.label_tag }} {{ beschreibung_feld }} {{ beschreibung_feld.errors }}</div>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+    {% for feld in felder_danach %}
+      <div>{{ feld.label_tag }} {{ feld }} {{ feld.errors }}</div>
+    {% endfor %}
+    {% if not felder %}<pre>{{ ergebnis }}</pre>{% endif %}
+    <button type="submit">{% translate "Annehmen" %}</button>
+  </form>
+  {% if felder %}<details><summary>{% translate "Ergebnis wie geliefert" %}</summary><pre>{{ ergebnis }}</pre></details>{% endif %}
+</section>
+
+{% if zurueckweisbar %}
+<section aria-labelledby="zurueck-titel">
+  <h2 id="zurueck-titel">{% translate "Zur Nacharbeit geben" %}</h2>
+  <form method="post" action="{% url 'annahme_zurueckweisen' projekt.kurz aufgabe.pk lauf.nummer %}">
+    {% csrf_token %}{{ grund_form.erwartete_version }}
+    <div><label for="{{ grund_form.grund.id_for_label }}">{% translate "Grund der Zurückweisung" %}</label> {{ grund_form.grund }} {{ grund_form.grund.errors }}</div>
+    <button type="submit">{% translate "Zurückweisen" %}</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

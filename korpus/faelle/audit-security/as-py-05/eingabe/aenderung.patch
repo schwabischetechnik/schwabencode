@@ -1,0 +1,10 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -64,5 +64,7 @@ def _buch_loeschen(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.M
+     buch_id = _ganzzahl(werte, "buch_id")
+     if daten.verliehene_exemplare(v, buch_id) > 0:
+         return Antwort(409, {"fehler": "Buch ist verliehen"})
++    with v:
++        v.execute("DELETE FROM ausleihe WHERE buch_id = ?", (buch_id,))
+     daten.buch_loeschen(v, buch_id)
+     return Antwort(204)

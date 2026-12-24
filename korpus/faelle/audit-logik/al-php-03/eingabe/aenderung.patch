@@ -1,0 +1,14 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -23,3 +23,3 @@ function bezahlen(PDO $pdo, Warenkorb $korb, string $kassierer, string $zeitpunkt
+             if ((int) $artikel['bestand'] < $p['menge']) {
+-                throw new KassenFehler('Bestand reicht nicht: ' . $p['name']);
++                throw new KassenFehler('Bestand reicht nicht für ' . $p['name']);
+             }
+@@ -33,5 +33,5 @@ function bezahlen(PDO $pdo, Warenkorb $korb, string $kassierer, string $zeitpunkt
+         return $beleg_id;
+-    } catch (Throwable $fehler) {
++    } catch (KassenFehler $fehler) {
+         $pdo->rollBack();
+         throw $fehler;
+     }

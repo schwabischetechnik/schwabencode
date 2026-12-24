@@ -1,0 +1,59 @@
+kennung = "befund-linse"
+version = 1
+titel = "Linsenprüfung eines Befunds"
+ausfuehrer = ["ki"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "je_frage"
+ueberlauf = "teilen"
+blind = ["issue_text", "chat", "plan", "erkundung", "autor_urteil"]
+
+[modell]
+profil = "pruefer"
+temperatur = 0.0
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 1800
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "befund"
+pflicht = true
+max_token = 2000
+
+[[paket]]
+quelle = "dateien_aus_diff"
+pflicht = false
+max_token = 8000
+
+[[paket]]
+quelle = "absichtsbelege"
+pflicht = false
+max_token = 3000
+
+[[paket]]
+quelle = "konsumenten"
+pflicht = false
+max_token = 3000
+
+[[frage]]
+kennung = "ausfuehrung"
+text = "Verfolge die im Befund genannte Eingabe Zeile für Zeile durch den gezeigten Code. Tritt die beschriebene Folge ein?"
+quellen = [{ quelle = "befund", pflicht = true }, { quelle = "dateien_aus_diff" }]
+felder = []
+
+[[frage]]
+kennung = "absicht"
+text = "Gibt es im gezeigten Material einen Beleg, dass dieses Verhalten gewollt ist: ein Test, der es festschreibt, ein Kommentar mit Begründung, eine Commit-Nachricht?"
+quellen = [{ quelle = "befund", pflicht = true }, { quelle = "absichtsbelege", pflicht = true }]
+felder = []
+
+[[frage]]
+kennung = "umgebung"
+text = "Gibt es an anderer Stelle eine Sicherung, die verhindert, dass die Folge eintritt: eine Prüfung beim Aufrufer, eine Einschränkung in der Datenbank, eine Vorbedingung?"
+quellen = [{ quelle = "befund", pflicht = true }, { quelle = "konsumenten", pflicht = true }]
+felder = []

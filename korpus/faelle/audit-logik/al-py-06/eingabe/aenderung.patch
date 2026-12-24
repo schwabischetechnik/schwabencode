@@ -1,0 +1,25 @@
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -74,2 +74,12 @@ def konto(v: sqlite3.Connection, mitglied_id: int, heute: date) -> dict[str, int]:
+         "drohend_cent": gebuehren.offene_gebuehren_cent(offene, heute),
+     }
++
++
++def uebertragen(v: sqlite3.Connection, ausleihe_id: int, mitglied_id: int, heute: date) -> None:
++    """Übergibt eine offene Ausleihe an ein anderes Mitglied, etwa innerhalb einer Familie."""
++    ausleihe = daten.ausleihe_holen(v, ausleihe_id)
++    if ausleihe is None or ausleihe.zurueck_am is not None:
++        raise AusleihFehler("Ausleihe nicht offen")
++    if daten.mitglied_holen(v, mitglied_id) is None:
++        raise AusleihFehler("Mitglied unbekannt")
++    daten.ausleihe_uebertragen(v, ausleihe_id, mitglied_id)
+--- a/buecherei/daten.py
++++ b/buecherei/daten.py
+@@ -195,2 +195,7 @@ def gebuehren_summe(v: sqlite3.Connection, mitglied_id: int) -> int:
+     ).fetchone()
+     return int(zeile[0])
++
++
++def ausleihe_uebertragen(v: sqlite3.Connection, ausleihe_id: int, mitglied_id: int) -> None:
++    with v:
++        v.execute("UPDATE ausleihe SET mitglied_id = ? WHERE id = ?", (mitglied_id, ausleihe_id))

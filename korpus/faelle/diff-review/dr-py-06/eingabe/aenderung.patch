@@ -1,0 +1,8 @@
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -72,4 +72,4 @@ def konto(v: sqlite3.Connection, mitglied_id: int, heute: date) -> dict[str, int
+         "offen": len(offene),
+         "festgesetzt_cent": daten.gebuehren_summe(v, mitglied_id),
+-        "drohend_cent": gebuehren.offene_gebuehren_cent(offene, heute),
++        "drohend_cent": sum(max(0, (heute - a.faellig_am).days) * 50 for a in offene),
+     }

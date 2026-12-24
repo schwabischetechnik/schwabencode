@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "entscheidung",
+    "weg",
+    "grund",
+    "plan"
+  ],
+  "properties": {
+    "entscheidung": {
+      "enum": [
+        "freigeben",
+        "zurueckweisen"
+      ]
+    },
+    "weg": {
+      "enum": [
+        "minimal",
+        "strukturell"
+      ]
+    },
+    "grund": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "$einbinden": "plan"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

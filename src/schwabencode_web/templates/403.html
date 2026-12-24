@@ -1,0 +1,6 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Kein Recht" %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<h1>{% translate "Kein Recht" %}</h1>
+<p class="hinweis" role="alert">{% translate "Für diese Seite oder Aktion fehlt dir das Recht." %} {{ exception }}</p>
+{% endblock %}

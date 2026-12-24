@@ -1,0 +1,1 @@
+Leere oder vorgetäuschte Rückgaben. Platzhalter und Beispieldaten im Produktivpfad. Verschluckte Fehler. Kommentare, die nur den Code wiederholen oder auf die Entstehung verweisen. Unnötige Abstraktion für einen einzigen Fall. Fest eingebaute Sonderfälle für Beispielwerte. Abgeschwächte oder entfernte Tests.

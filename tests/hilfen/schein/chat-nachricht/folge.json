@@ -1,0 +1,32 @@
+[
+  {
+    "ueberlegung": "Ich sehe zuerst in der Projektbeschreibung nach.",
+    "werkzeug": "lesen",
+    "argumente": {
+      "pfad": "README.md",
+      "ab_zeile": 1,
+      "zeilen": 50,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Ich habe genug gesehen und frage nach dem Ziel.",
+    "werkzeug": "antworten",
+    "argumente": {
+      "pfad": null,
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": "Woran erkennst du, dass die Begrüßung jetzt richtig ist?"
+    }
+  }
+]

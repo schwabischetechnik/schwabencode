@@ -1,0 +1,11 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -91,7 +91,3 @@ def _zurueckgeben(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mi
+     gefunden = _eigene_ausleihe(v, werte, nutzer)
+-    try:
+-        gebuehr = ausleihe.zurueckgeben(v, gefunden.id, date.today())
+-    except ausleihe.AusleihFehler:
+-        # Doppelte Rückgabe am Tresen: das Buch liegt schon da, nichts zu tun.
+-        gebuehr = 0
++    gebuehr = ausleihe.zurueckgeben(v, gefunden.id, date.today())
+     return Antwort(200, {"gebuehr_cent": gebuehr})

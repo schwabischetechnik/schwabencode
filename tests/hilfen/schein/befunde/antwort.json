@@ -1,0 +1,22 @@
+{
+  "befunde": [
+    {
+      "fingerabdruck": "a1b2c3d4e5f60718",
+      "status": "belegt",
+      "linsen": [
+        {
+          "linse": "ausfuehrung",
+          "urteil": "tritt_ein",
+          "beleg": {
+            "datei": "src/beispiel.py",
+            "zeile": 12,
+            "zitat": "return f\"Hallo {name}\""
+          }
+        }
+      ],
+      "beleg": null
+    }
+  ],
+  "belegt": 1,
+  "offen": 0
+}

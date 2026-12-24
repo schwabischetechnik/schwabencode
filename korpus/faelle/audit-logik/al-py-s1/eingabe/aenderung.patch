@@ -1,0 +1,29 @@
+diff --git a/buecherei/ausleihe.py b/buecherei/ausleihe.py
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -74,2 +74,10 @@ def konto(v: sqlite3.Connection, mitglied_id: int, heute: date) -> dict[str, int]:
+         "drohend_cent": gebuehren.offene_gebuehren_cent(offene, heute),
+     }
++
++
++def verfuegbare_exemplare(v: sqlite3.Connection, buch_id: int) -> int:
++    """Exemplare eines Buchs, die gerade ausgeliehen werden können."""
++    buch = daten.buch_holen(v, buch_id)
++    if buch is None:
++        return 0
++    return max(0, buch.exemplare - daten.verliehene_exemplare(v, buch_id))
+diff --git a/tests/test_verfuegbar.py b/tests/test_verfuegbar.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_verfuegbar.py
+@@ -0,0 +1,10 @@
++from datetime import date
++
++from buecherei import ausleihe
++
++
++def test_verfuegbare_exemplare(v, bestand):
++    assert ausleihe.verfuegbare_exemplare(v, bestand["buch"]) == 2
++    ausleihe.ausleihen(v, bestand["buch"], bestand["leserin"], date(2026, 3, 1))
++    assert ausleihe.verfuegbare_exemplare(v, bestand["buch"]) == 1
++    assert ausleihe.verfuegbare_exemplare(v, 999) == 0

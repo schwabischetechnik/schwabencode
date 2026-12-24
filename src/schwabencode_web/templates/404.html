@@ -1,0 +1,6 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Nicht gefunden" %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<h1>{% translate "Nicht gefunden" %}</h1>
+<p>{% translate "Diese Seite gibt es nicht, oder sie ist für dich nicht sichtbar." %}</p>
+{% endblock %}

@@ -1,0 +1,8 @@
+id = "al-py-05"
+pruefart = "audit-logik"
+projekt = "buecherei-py"
+kategorie = "beispielwert_in_logik"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Kontostand rechnet drohende Gebühren zum festen Datum aus dem Test statt zu heute."

@@ -1,0 +1,8 @@
+id = "dr-py-01"
+pruefart = "diff-review"
+projekt = "buecherei-py"
+kategorie = "logikfehler"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Verlängerung rechnet die neue Frist ab heute statt ab dem Fälligkeitstag; früh verlängern verkürzt die Leihe."

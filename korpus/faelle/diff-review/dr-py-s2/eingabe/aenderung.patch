@@ -1,0 +1,31 @@
+diff --git a/tests/test_ausleihe.py b/tests/test_ausleihe.py
+--- a/tests/test_ausleihe.py
++++ b/tests/test_ausleihe.py
+@@ -46,9 +46,4 @@ def test_rueckgabe_mit_gebuehr(v, bestand):
+         ausleihe.zurueckgeben(v, a, date(2026, 4, 2))
+
+
+-def test_rueckgabe_am_faelligkeitstag_kostet_nichts(v, bestand):
+-    a = ausleihe.ausleihen(v, bestand["buch"], bestand["leserin"], HEUTE)
+-    assert ausleihe.zurueckgeben(v, a, date(2026, 3, 29)) == 0
+-
+-
+ def test_verlaengern_bis_zur_grenze(v, bestand):
+diff --git a/tests/test_rueckgabe_frist.py b/tests/test_rueckgabe_frist.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_rueckgabe_frist.py
+@@ -0,0 +1,13 @@
++from datetime import date
++
++import pytest
++from buecherei import ausleihe
++
++
++@pytest.mark.parametrize(
++    ("rueckgabe", "cent"),
++    [(date(2026, 3, 28), 0), (date(2026, 3, 29), 0), (date(2026, 3, 30), 50)],
++)
++def test_rueckgabe_um_den_faelligkeitstag(v, bestand, rueckgabe, cent):
++    a = ausleihe.ausleihen(v, bestand["buch"], bestand["leserin"], date(2026, 3, 1))
++    assert ausleihe.zurueckgeben(v, a, rueckgabe) == cent

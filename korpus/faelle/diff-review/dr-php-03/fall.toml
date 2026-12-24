@@ -1,0 +1,8 @@
+id = "dr-php-03"
+pruefart = "diff-review"
+projekt = "kasse-php"
+kategorie = "fehlender_test"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Neue Funktion belegnummer() mit Datums- und Nummernformat kommt ohne Test."

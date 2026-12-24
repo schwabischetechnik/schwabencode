@@ -1,0 +1,8 @@
+{
+  "symptom": "Rabatt 19 statt 20 Cent bei 10 % auf 199 Cent",
+  "betroffene_stellen": [
+    {"datei": "src/warenkorb.php", "zeile": 84, "grund": "summe_cent() zieht den Rabatt ab"},
+    {"datei": "src/warenkorb.php", "zeile": 98, "grund": "Mehrwertsteuer wird mit round() gerechnet"}
+  ],
+  "fehlende_angaben": ["Rundungsregel der Kasse"]
+}

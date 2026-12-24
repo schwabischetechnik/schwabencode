@@ -1,0 +1,13 @@
+{
+  "treffer": [
+    {
+      "datei": "rechner/__init__.py",
+      "zeile": 4,
+      "signatur": "def addieren(a: int, b: int) -> int",
+      "passung": "genau"
+    }
+  ],
+  "mechanismus_heute": "Jede Rechenart steht in einer eigenen Funktion.",
+  "urteil": "erweiterbar",
+  "suchumfang": "Begriffe aus der Aufgabe, je höchstens 15 Treffer im Hauptzweig."
+}

@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "zusammenfassung",
+    "geaenderte_dateien",
+    "beweis_ausgabe",
+    "commit"
+  ],
+  "properties": {
+    "zusammenfassung": {
+      "type": "string"
+    },
+    "geaenderte_dateien": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "beweis_ausgabe": {
+      "type": "string"
+    },
+    "commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

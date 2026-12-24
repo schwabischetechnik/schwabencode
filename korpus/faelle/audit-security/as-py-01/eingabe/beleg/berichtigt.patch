@@ -1,0 +1,9 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -48,4 +48,6 @@ def _isbn(werte: dict[str, str]) -> str:
+ def _suchen(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied) -> Antwort:
+     sortierung = werte.get("sortierung", "titel")
++    if sortierung not in ("titel", "autor"):
++        raise EingabeFehler("sortierung ist unbekannt")
+     treffer = daten.buecher_suchen(v, _text(werte, "text", 100), sortierung)
+     return Antwort(200, {"buecher": [{"id": b.id, "titel": b.titel} for b in treffer]})

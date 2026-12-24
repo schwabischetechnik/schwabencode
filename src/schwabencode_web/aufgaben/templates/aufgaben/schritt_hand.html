@@ -1,0 +1,48 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% comment %}Handformular eines Schritts (09 §4 „Handformular“, Maske 12): oben das Eingabepaket, darunter das Formular aus dem Ausgabeschema.{% endcomment %}
+{% block titel %}{{ titel }} – {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<nav aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › <a href="{{ aufgabe_url }}">{% translate "Aufgabe" %} {{ marke }}</a></nav>
+<header>
+  <p>{% translate "Aufgabe" %} {{ marke }} · {{ projekt.name }}</p>
+  <h1>{{ titel }}</h1>
+  {% if hinweis %}<p>{{ hinweis }}</p>{% endif %}
+</header>
+
+{% if aufgabe.schritt == "umsetzung" and aufgabe.zweig %}
+{% comment %}03 Z.122: Zweig und basis_commit, bis der Job zweig_vorbereiten gelaufen ist „Zweig wird vorbereitet“.{% endcomment %}
+<section aria-labelledby="zweig-titel">
+  <h2 id="zweig-titel">{% translate "Arbeitszweig" %}</h2>
+  <dl>
+    <dt>{% translate "Zweig" %}</dt><dd><code>{{ aufgabe.zweig }}</code></dd>
+    <dt>{% translate "Basis-Commit" %}</dt><dd>{% if aufgabe.basis_commit %}<code>{{ aufgabe.basis_commit }}</code>{% else %}{% translate "Zweig wird vorbereitet" %}{% endif %}</dd>
+  </dl>
+</section>
+{% endif %}
+
+{% if nicht_dran %}
+<p role="alert">{{ nicht_dran }}</p>
+<p><a href="{{ aufgabe_url }}">{% translate "Zur Aufgabe" %}</a></p>
+{% else %}
+<section aria-labelledby="paket-titel">
+  <h2 id="paket-titel">{% translate "Eingabepaket" %}</h2>
+  {% if paket.lauf %}<p>{% translate "Aus Lauf" %} #{{ paket.lauf.nummer }}.</p>{% else %}<p>{% translate "Unterlagen aus der Aufgabe. Das vollständige Paket stellt der Worker beim Lauf zusammen." %}</p>{% endif %}
+  {% for q in paket.quellen %}
+  <details open><summary>{{ q.name }}{% if q.gekuerzt %} · {% translate "gekürzt" %}{% endif %}</summary><pre>{{ q.text }}</pre></details>
+  {% endfor %}
+</section>
+
+<section aria-labelledby="ergebnis-titel">
+  <h2 id="ergebnis-titel">{% translate "Ergebnis" %}</h2>
+  {% if meldung %}<p role="alert">! {{ meldung }}</p>{% endif %}
+  {% if fehlerzahl %}<p role="alert">! {% blocktranslate count n=fehlerzahl %}Ein Feld braucht eine Korrektur.{% plural %}{{ n }} Felder brauchen eine Korrektur.{% endblocktranslate %}</p>{% endif %}
+  {% for text in formular.fehler %}<p role="alert">! {{ text }}</p>{% endfor %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="erwartete_version" value="{{ erwartete_version }}">
+    {% for feld in formular.kinder %}{% include "aufgaben/schritt_feld.html" %}{% endfor %}
+    <button type="submit">{% translate "Ergebnis abgeben" %}</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

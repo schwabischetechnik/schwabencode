@@ -1,0 +1,10 @@
+# Laufzeit-Abhängigkeiten, abschließende Liste nach docs/spec/01-architektur.md Abschnitt 5
+Django>=5.2,<5.3
+psycopg[binary]>=3.3
+procrastinate>=3.12
+httpx>=0.29
+jsonschema>=4.26
+cryptography>=51
+gunicorn>=27
+uvicorn>=0.56
+whitenoise>=6.12

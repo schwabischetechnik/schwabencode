@@ -1,0 +1,8 @@
+id = "as-py-05"
+pruefart = "audit-security"
+projekt = "buecherei-py"
+kategorie = "datenverlust"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Buch löschen entfernt vorher alle Ausleihen des Buchs und damit festgesetzte Gebühren der Mitglieder."

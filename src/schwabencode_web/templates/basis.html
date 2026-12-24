@@ -1,0 +1,24 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titel %}{{ sc_anzeigename }}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'schwabencode.css' %}">
+  <script src="{% static 'htmx.min.js' %}" defer></script>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <header class="kopf">
+    <a class="kopf-name" href="/">{{ sc_anzeigename }}</a>
+    <nav class="kopf-nav" aria-label="{% translate 'Hauptnavigation' %}">
+      {% block projektwahl %}{% endblock %}
+      {% block eingang %}{% endblock %}
+      {% block konto %}{% endblock %}
+    </nav>
+  </header>
+  <main id="haupt">
+    {% block inhalt %}{% endblock %}
+  </main>
+  <footer class="fuss">{{ sc_anzeigename }} {% translate "Version" %} {{ sc_version }}</footer>
+</body>
+</html>

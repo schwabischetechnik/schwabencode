@@ -1,0 +1,8 @@
+id = "dr-php-07"
+pruefart = "diff-review"
+projekt = "kasse-php"
+kategorie = "fehlerbehandlung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Preis ändern meldet immer Erfolg; ein unbekannter Artikel ergibt 200 statt 404."

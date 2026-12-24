@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/ausleihe.py", "zeile_von": 83, "zeile_bis": 85,
+     "art": "fehlende_pruefung", "schwere": "warnung", "stichwort": "gesperrt"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "umgebung": "live",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "vorpruefungen": [
+    {
+      "name": "v1_merge_commit",
+      "bestanden": true,
+      "sperrend": true,
+      "text": "Der Merge-Commit liegt im Hauptzweig."
+    }
+  ],
+  "deploy_exit": 0,
+  "smoke_exit": 0,
+  "bestanden": true
+}

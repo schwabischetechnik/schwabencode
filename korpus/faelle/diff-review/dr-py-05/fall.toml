@@ -1,0 +1,8 @@
+id = "dr-py-05"
+pruefart = "diff-review"
+projekt = "buecherei-py"
+kategorie = "umgehung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Eilausleihe per Formularfeld legt die Ausleihe direkt an und überspringt Sperre, Höchstzahl, Gebühren und freie Exemplare."

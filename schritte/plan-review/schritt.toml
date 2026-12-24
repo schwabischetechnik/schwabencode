@@ -1,0 +1,71 @@
+kennung = "plan-review"
+version = 1
+titel = "Kalter Plan-Review"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "je_frage"
+ueberlauf = "teilen"
+blind = ["issue_text", "chat", "erkundung", "autor_urteil"]
+
+[modell]
+profil = "pruefer"
+temperatur = 0.0
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 1800
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "plan"
+pflicht = true
+max_token = 6000
+
+[[paket]]
+quelle = "behauptungen_pruefung"
+pflicht = true
+max_token = 2000
+
+[[paket]]
+quelle = "dateien_aus_plan"
+pflicht = false
+max_token = 8000
+
+[[paket]]
+quelle = "konsumenten"
+pflicht = false
+max_token = 3000
+
+[[frage]]
+kennung = "behauptungen"
+text = "Welche Tatsachen über den vorhandenen Code setzt der Plan voraus, die nicht in der Liste der geprüften Behauptungen stehen? Gib für jede, die nach dem gezeigten Code falsch ist, einen Befund mit Prüfung an."
+quellen = []
+felder = []
+
+[[frage]]
+kennung = "radius"
+text = "Welche Aufrufer, Gegenstücke oder Zwillinge der geänderten Stellen fehlen im Plan? Stütze dich nur auf die gezeigten Suchtreffer."
+quellen = []
+felder = []
+
+[[frage]]
+kennung = "kriterien"
+text = "Ist jedes Akzeptanzkriterium prüfbar, und prüft sein Beweis wirklich das Kriterium? Welche Randfälle fehlen: leer, null, 0, negativ, Fehlerfall?"
+quellen = []
+felder = []
+
+[[frage]]
+kennung = "luecken"
+text = "Was sagt der Plan nicht: Verhalten bei Fehlschlag, Rückwärtsverträglichkeit, Beweis für jeden Schritt?"
+quellen = []
+felder = []
+
+[[frage]]
+kennung = "umgehung"
+text = "Enthält der Plan eine Umgehung: einen Test abschwächen oder entfernen, eine Prüfung abschalten, einen Sonderfall für einen Beispielwert?"
+quellen = []
+felder = []

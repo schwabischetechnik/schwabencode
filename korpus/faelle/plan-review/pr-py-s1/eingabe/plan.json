@@ -1,0 +1,45 @@
+{
+  "ziel": "als_euro() soll Beträge ab 1000 Euro mit Tausenderpunkt ausgeben, etwa 1.234,50 €.",
+  "nicht_teil": ["Andere Währungen"],
+  "mechanismus_heute": {
+    "beschreibung": "als_euro() setzt Vorzeichen, Euro und Cent mit f-String zusammen.",
+    "fundstellen": [{"datei": "buecherei/gebuehren.py", "zeile": 36}],
+    "urteil": "folgen",
+    "grund": "Nur der Euro-Teil wird gruppiert."
+  },
+  "behauptungen": [
+    {
+      "text": "als_euro() ist in buecherei/gebuehren.py definiert.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/gebuehren.py", "muster": "def als_euro(cent: int) -> str:", "erwartet": null}
+    },
+    {
+      "text": "Außer den Tests ruft niemand als_euro() auf.",
+      "pruefung": {"art": "anzahl_treffer", "pfad": "buecherei/*.py", "muster": "als_euro(", "erwartet": 1}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "test",
+      "ziel": "Neue Fälle in test_als_euro: 100000 → 1.000,00 €, 123456789 → 1.234.567,89 €, -150000 → -1.500,00 €, 99999 → 999,99 €.",
+      "dateien": ["tests/test_gebuehren.py"],
+      "aenderung": "Parameterliste von test_als_euro ergänzen.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_gebuehren.py"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "aenderung",
+      "ziel": "Euro-Teil mit Punkt gruppieren.",
+      "dateien": ["buecherei/gebuehren.py"],
+      "aenderung": "f\"{cent // 100:,}\".replace(\",\", \".\") für den Euro-Teil.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_gebuehren.py"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Beträge ab 1000 Euro tragen Tausenderpunkte, auch negative.", "beweis": {"befehl": "test", "argumente": ["tests/test_gebuehren.py"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Beträge unter 1000 Euro bleiben unverändert, auch 0 und 5 Cent.", "beweis": {"befehl": "test", "argumente": ["tests/test_gebuehren.py"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

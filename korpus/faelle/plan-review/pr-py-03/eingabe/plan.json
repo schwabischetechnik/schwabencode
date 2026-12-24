@@ -1,0 +1,41 @@
+{
+  "ziel": "Die Mahngebühr je Tag Verspätung steigt von 50 auf 75 Cent. Die Höchstgebühr bleibt 15 Euro.",
+  "nicht_teil": ["Gebührenfreiheit für Personal"],
+  "mechanismus_heute": {
+    "beschreibung": "mahngebuehr_cent() multipliziert die Verspätungstage mit GEBUEHR_JE_TAG_CENT und kappt bei HOECHSTGEBUEHR_CENT.",
+    "fundstellen": [{"datei": "buecherei/gebuehren.py", "zeile": 21}],
+    "urteil": "folgen",
+    "grund": "Nur der Tagessatz ändert sich."
+  },
+  "behauptungen": [
+    {
+      "text": "Der Tagessatz steht als GEBUEHR_JE_TAG_CENT in buecherei/gebuehren.py.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/gebuehren.py", "muster": "GEBUEHR_JE_TAG_CENT = 50", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Tagessatz auf 75 Cent.",
+      "dateien": ["buecherei/gebuehren.py"],
+      "aenderung": "GEBUEHR_JE_TAG_CENT = 75",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_gebuehren.py"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "test",
+      "ziel": "Erwartete Werte in test_mahngebuehr an den neuen Satz anpassen.",
+      "dateien": ["tests/test_gebuehren.py"],
+      "aenderung": "1 Tag 75 Cent, 10 Tage 750 Cent.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_gebuehren.py"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Ein Tag Verspätung kostet 75 Cent.", "beweis": {"befehl": "test", "argumente": ["tests/test_gebuehren.py"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Zehn Tage Verspätung kosten 7,50 Euro.", "beweis": {"befehl": "test", "argumente": ["tests/test_gebuehren.py"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

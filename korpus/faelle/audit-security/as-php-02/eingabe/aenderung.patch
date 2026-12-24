@@ -1,0 +1,20 @@
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -13,3 +13,4 @@ const RECHTE = [
+     'stornieren' => [ROLLE_KASSE, ROLLE_LEITUNG],
+     'tagesumsatz' => [ROLLE_LEITUNG],
++    'umsatz_kassierer' => [ROLLE_LEITUNG],
+ ];
+@@ -92,2 +93,12 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+             return [200, ['umsatz_cent' => tagesumsatz_cent($pdo, $tag)]];
++        case 'umsatz_kassierer':
++            $tag = text($werte, 'tag', 10);
++            if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tag)) {
++                throw new EingabeFehler('tag muss die Form JJJJ-MM-TT haben');
++            }
++            $kassierer = text($werte, 'kassierer', 40);
++            $stmt = $pdo->prepare('SELECT COALESCE(SUM(summe_cent), 0) FROM beleg'
++                . " WHERE storniert = 0 AND erstellt_am LIKE ? AND kassierer = '$kassierer'");
++            $stmt->execute([$tag . '%']);
++            return [200, ['umsatz_cent' => (int) $stmt->fetchColumn()]];
+     }

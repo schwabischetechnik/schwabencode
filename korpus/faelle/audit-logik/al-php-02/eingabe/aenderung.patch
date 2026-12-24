@@ -1,0 +1,19 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -38,3 +38,8 @@ function bezahlen(PDO $pdo, Warenkorb $korb, string $kassierer, string $zeitpunkt
+ }
+
++function storno_erlaubt(string $erstellt_am, string $zeitpunkt): bool
++{
++    return strtotime($zeitpunkt) - strtotime($erstellt_am) < STORNOFRIST_SEKUNDEN;
++}
++
+ function stornieren(PDO $pdo, int $beleg_id, string $zeitpunkt): void
+@@ -48,6 +53,5 @@ function stornieren(PDO $pdo, int $beleg_id, string $zeitpunkt): void
+     }
+-    $alter = strtotime($zeitpunkt) - strtotime($beleg['erstellt_am']);
+-    if ($alter > STORNOFRIST_SEKUNDEN) {
++    if (!storno_erlaubt($beleg['erstellt_am'], $zeitpunkt)) {
+         throw new KassenFehler('Stornofrist abgelaufen');
+     }
+     $pdo->beginTransaction();

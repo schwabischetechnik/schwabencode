@@ -1,0 +1,10 @@
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -82,4 +82,5 @@ def uebertragen(v: sqlite3.Connection, ausleihe_id: int, mitglied_id: int, heute
+         raise AusleihFehler("Ausleihe nicht offen")
+-    if daten.mitglied_holen(v, mitglied_id) is None:
+-        raise AusleihFehler("Mitglied unbekannt")
++    neu = daten.mitglied_holen(v, mitglied_id)
++    if neu is None or neu.gesperrt:
++        raise AusleihFehler("Mitglied unbekannt oder gesperrt")
+     daten.ausleihe_uebertragen(v, ausleihe_id, mitglied_id)

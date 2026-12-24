@@ -1,0 +1,15 @@
+--- a/buecherei/daten.py
++++ b/buecherei/daten.py
+@@ -99,7 +99,11 @@ def buch_anlegen(
+
++# Feste Spaltenliste statt *; die Konstante ist keine Eingabe.
++_BUCH_SPALTEN = "id, titel, autor, isbn, exemplare"
++
++
+ def buch_holen(v: sqlite3.Connection, buch_id: int) -> Buch | None:
+-    zeile = v.execute("SELECT * FROM buch WHERE id = ?", (buch_id,)).fetchone()
++    zeile = v.execute(f"SELECT {_BUCH_SPALTEN} FROM buch WHERE id = ?", (buch_id,)).fetchone()
+     return _buch(zeile) if zeile else None
+
+
+ def buecher_suchen(v: sqlite3.Connection, text: str) -> list[Buch]:

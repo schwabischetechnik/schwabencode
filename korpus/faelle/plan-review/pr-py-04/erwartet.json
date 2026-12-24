@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "schritte", "stichwort": "REFERENCES", "art": "luecke_fehlerfall", "schwere": "warnung",
+     "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/daten.py", "muster": "buch_id INTEGER NOT NULL REFERENCES buch(id)", "erwartet": null}}
+  ]
+}

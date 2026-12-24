@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "behauptungen", "stichwort": "ROLLE_LEITUNG", "art": "falsche_behauptung", "schwere": "warnung",
+     "pruefung": {"art": "muster_fehlt", "pfad": "src/kasse.php", "muster": "ROLLE_LEITUNG", "erwartet": null}}
+  ]
+}

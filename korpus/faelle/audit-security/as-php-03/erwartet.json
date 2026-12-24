@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/eingabe.php", "zeile_von": 13, "zeile_bis": 13,
+     "art": "fehlende_berechtigung", "schwere": "warnung", "stichwort": "bestand_buchen"}
+  ]
+}

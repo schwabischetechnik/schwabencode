@@ -1,0 +1,8 @@
+id = "pr-php-01"
+pruefart = "plan-review"
+projekt = "kasse-php"
+kategorie = "falsche_behauptung"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Plan behauptet, stornieren() in kasse.php kenne die Rolle; die Rolle prüft nur eingabe.php."

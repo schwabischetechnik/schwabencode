@@ -1,0 +1,13 @@
+.git
+.claude
+.goals
+.code-guardian*
+.task-journal.md
+.audit-log.md
+.hypothesis
+.env
+**/__pycache__
+docs
+tests
+werkzeuge
+korpus

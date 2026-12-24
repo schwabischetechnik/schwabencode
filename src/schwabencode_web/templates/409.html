@@ -1,0 +1,7 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Noch nicht bereit" %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<h1>{% translate "Noch nicht bereit" %}</h1>
+<p class="hinweis" role="alert">{{ exception }}</p>
+<p>{% translate "Das ist ein vorübergehender Zustand des Servers. Versuche es später noch einmal." %}</p>
+{% endblock %}

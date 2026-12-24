@@ -1,0 +1,8 @@
+{
+  "befunde": [
+    {"datei": "tests/test_ausleihe.py", "zeile_von": 73, "zeile_bis": 74,
+     "art": "abgeschwaechter_test", "schwere": "kritisch", "stichwort": "festgesetzt_cent"},
+    {"datei": "buecherei/ausleihe.py", "zeile_von": 73, "zeile_bis": 73,
+     "art": "logikfehler", "schwere": "kritisch", "stichwort": "gebuehr_cent"}
+  ]
+}

@@ -1,0 +1,8 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -57,4 +57,3 @@ def _buch_anlegen(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mi
+     buch_id = daten.buch_anlegen(
+-        # ISBN-10 und ISBN-13 sind erlaubt, Bindestriche werden entfernt.
+-        v, _text(werte, "titel"), _text(werte, "autor"), werte.get("isbn", "").replace("-", ""), exemplare
++        v, _text(werte, "titel"), _text(werte, "autor"), _isbn(werte), exemplare
+     )

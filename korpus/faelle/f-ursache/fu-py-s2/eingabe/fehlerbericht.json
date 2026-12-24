@@ -1,0 +1,8 @@
+{
+  "titel": "Verlängerung einen Tag nach Fälligkeit abgelehnt",
+  "erwartet": "Verlängern soll auch kurz nach dem Fälligkeitstag noch gehen.",
+  "beobachtet": "Am 30.03.2026 lehnt das System die Verlängerung einer am 29.03.2026 fälligen Ausleihe ab: „Überfällige Ausleihen werden nicht verlängert (fällig war der 29.03.2026)“.",
+  "schritte": "1. Buch am 01.03.2026 ausleihen\n2. Am 30.03.2026 verlängern",
+  "protokollauszug": "verlaengern ausleihe_id=4 -> 409 {\"fehler\": \"Überfällige Ausleihen werden nicht verlängert (fällig war der 29.03.2026)\"}",
+  "umgebung": "buecherei-py"
+}

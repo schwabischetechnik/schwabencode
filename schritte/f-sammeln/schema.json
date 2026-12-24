@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "symptom",
+    "betroffene_stellen",
+    "fehlende_angaben"
+  ],
+  "properties": {
+    "symptom": {
+      "type": "string"
+    },
+    "betroffene_stellen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "datei",
+          "zeile",
+          "grund"
+        ],
+        "properties": {
+          "datei": {
+            "type": "string"
+          },
+          "zeile": {
+            "type": "integer"
+          },
+          "grund": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fehlende_angaben": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

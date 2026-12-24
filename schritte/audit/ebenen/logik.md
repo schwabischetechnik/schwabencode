@@ -1,0 +1,1 @@
+Randfälle leer, null, 0, negativ. Fehlende Rückgabe, Zählfehler um eins. Toter Code und ungenutzte Variablen. Lesen von Umgebungsvariablen außerhalb der Konfigurationsschicht. Fällt ein Bruch im Betrieb jemandem auf (Fehler verschluckt, kein Protokoll)? Beispielwerte in der Steuerlogik.

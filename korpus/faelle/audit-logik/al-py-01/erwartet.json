@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/gebuehren.py", "zeile_von": 20, "zeile_bis": 21,
+     "art": "logikfehler", "schwere": "warnung", "stichwort": "max"}
+  ]
+}

@@ -1,0 +1,8 @@
+id = "fu-py-01"
+pruefart = "f-ursache"
+projekt = "buecherei-py"
+kategorie = "logikfehler"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "verspaetung_tage() zählt einen Tag mehr; die Rückgabe am Fälligkeitstag kostet dadurch 50 Cent."

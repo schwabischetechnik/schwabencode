@@ -1,0 +1,53 @@
+{
+  "ziel": "Die Leitung sieht den Tagesumsatz aufgeteilt nach Kassierern, stornierte Belege ausgenommen.",
+  "nicht_teil": ["Umsatz über mehrere Tage"],
+  "mechanismus_heute": {
+    "beschreibung": "tagesumsatz_cent() summiert nicht stornierte Belege mit erstellt_am LIKE tag%. Die Aktion tagesumsatz prüft den Tag gegen JJJJ-MM-TT und ist nur für die Leitung freigegeben.",
+    "fundstellen": [{"datei": "src/datenbank.php", "zeile": 129}, {"datei": "src/eingabe.php", "zeile": 87}],
+    "urteil": "folgen",
+    "grund": "Gleiche Prüfung, gleiche Abfrageform, zusätzlich GROUP BY kassierer."
+  },
+  "behauptungen": [
+    {
+      "text": "Die Aktion tagesumsatz ist nur für die Leitung freigegeben.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/eingabe.php", "muster": "'tagesumsatz' => [ROLLE_LEITUNG],", "erwartet": null}
+    },
+    {
+      "text": "Der Tag wird vor der Abfrage gegen die Form JJJJ-MM-TT geprüft.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/eingabe.php", "muster": "preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $tag)", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Neue Funktion umsatz_je_kassierer(PDO $pdo, string $tag): array.",
+      "dateien": ["src/datenbank.php"],
+      "aenderung": "SELECT kassierer, SUM(summe_cent) FROM beleg WHERE storniert = 0 AND erstellt_am LIKE ? GROUP BY kassierer ORDER BY kassierer, Parameter $tag . '%'.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "aenderung",
+      "ziel": "Neue Aktion umsatz_je_kassierer mit denselben Rechten und derselben Tagesprüfung wie tagesumsatz.",
+      "dateien": ["src/eingabe.php"],
+      "aenderung": "RECHTE: 'umsatz_je_kassierer' => [ROLLE_LEITUNG]; Tagesprüfung in eine Funktion tag() ziehen und in beiden Aktionen nutzen.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 3,
+      "art": "test",
+      "ziel": "Fälle: zwei Kassierer, ein stornierter Beleg; Kasse erhält 403; Tag 2026-3-2 ergibt 400.",
+      "dateien": ["tests/test_eingabe.php"],
+      "aenderung": "Neuer Fall 'umsatz je kassierer'.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Summen je Kassierer ohne stornierte Belege.", "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Kasse erhält 403, ungültiger Tag 400, Tag ohne Belege eine leere Liste.", "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

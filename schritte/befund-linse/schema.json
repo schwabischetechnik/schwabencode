@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "urteil",
+    "beleg",
+    "begruendung"
+  ],
+  "properties": {
+    "urteil": {
+      "enum": [
+        "tritt_ein",
+        "tritt_nicht_ein",
+        "unklar",
+        "gewollt",
+        "kein_beleg",
+        "verhindert",
+        "nicht_verhindert"
+      ]
+    },
+    "beleg": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "datei",
+        "zeile",
+        "zitat"
+      ],
+      "properties": {
+        "datei": {
+          "type": "string"
+        },
+        "zeile": {
+          "type": "integer"
+        },
+        "zitat": {
+          "type": "string"
+        }
+      }
+    },
+    "begruendung": {
+      "type": "string"
+    }
+  }
+}

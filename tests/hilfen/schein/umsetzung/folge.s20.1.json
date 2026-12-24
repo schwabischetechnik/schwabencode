@@ -1,0 +1,79 @@
+[
+  {
+    "ueberlegung": "Ich lese die Tests.",
+    "werkzeug": "lesen",
+    "argumente": {
+      "pfad": "tests/test_rechner.py",
+      "ab_zeile": 1,
+      "zeilen": 80,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Ich importiere teilen.",
+    "werkzeug": "aendern",
+    "argumente": {
+      "pfad": "tests/test_rechner.py",
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": "from rechner import addieren, multiplizieren, subtrahieren",
+      "neu": "from rechner import addieren, multiplizieren, subtrahieren, teilen",
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Ich ergänze den Test.",
+    "werkzeug": "aendern",
+    "argumente": {
+      "pfad": "tests/test_rechner.py",
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": "    assert multiplizieren(2, 3) == 6\n",
+      "neu": "    assert multiplizieren(2, 3) == 6\n\n\ndef test_teilen() -> None:\n    assert teilen(6, 3) == 2\n",
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Ich führe den Beweis des Schritts aus.",
+    "werkzeug": "ausfuehren",
+    "argumente": {
+      "pfad": null,
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": "test",
+      "befehlsargumente": [
+        "tests/test_rechner.py"
+      ],
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Der neue Test ist rot, wie der Schritt es will.",
+    "werkzeug": "fertig",
+    "argumente": {
+      "pfad": null,
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": "Der Test für das Teilen steht und ist rot."
+    }
+  }
+]

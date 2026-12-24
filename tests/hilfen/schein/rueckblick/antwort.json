@@ -1,0 +1,15 @@
+{
+  "gehakt": [
+    {
+      "schritt": "plan-review",
+      "beobachtung": "Der Plan wurde zweimal zurückgewiesen."
+    }
+  ],
+  "vorschlaege": [
+    {
+      "schritt": "planentwurf",
+      "begruendung": "Beide Zurückweisungen betrafen fehlende Aufrufer.",
+      "aenderung": "Im Prompt ergänzen: Nenne zu jeder geänderten Funktion ihre Aufrufer."
+    }
+  ]
+}

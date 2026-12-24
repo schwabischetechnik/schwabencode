@@ -1,0 +1,8 @@
+id = "dr-php-s4"
+pruefart = "diff-review"
+projekt = "kasse-php"
+kategorie = "sauber"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Warenkorb bekommt leeren(); Positionen und Rabatt werden zurückgesetzt, mit Test."

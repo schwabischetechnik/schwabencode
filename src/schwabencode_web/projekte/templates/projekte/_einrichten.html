@@ -1,0 +1,46 @@
+{% load i18n %}<section id="einrichten" class="abschnitt"{% if einrichtung.laeuft %} hx-get="{% url 'einrichtung_stand' projekt.kurz %}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+  <h2>{% translate "Projekt einrichten" %}</h2>
+  <p>{% translate "Prüft Forgejo, Repository, Etiketten, git, projekt.toml und den Arbeitsort (04 §8). Erst wenn alles gelingt, gilt das Projekt als eingerichtet. Die Prüfung läuft im Hintergrund." %}</p>
+  {% if einrichten_fehler %}<p class="fehler" role="alert">{% translate "Die Einrichtung läuft bereits." %}</p>{% endif %}
+  {% if not einrichtung.laeuft %}
+  <form method="post" action="{% url 'einrichtung_einrichten' projekt.kurz %}" hx-post="{% url 'einrichtung_einrichten' projekt.kurz %}" hx-target="#einrichten" hx-swap="outerHTML">
+    {% csrf_token %}
+    <button type="submit">{% translate "Projekt einrichten" %}</button>
+  </form>
+  {% endif %}
+  {% if einrichtung %}
+  <h3>{% translate "Letzter Lauf" %}</h3>
+  <p role="status">
+    {% if einrichtung.laeuft %}{% translate "läuft" %}{% elif einrichtung.abgebrochen %}{% translate "abgebrochen, der Job lebt nicht mehr; bitte erneut starten" %}{% else %}{% translate "beendet" %}{% endif %}
+    – {% translate "gestartet" %} {{ einrichtung.lauf.gestartet_am|date:"d.m.Y H:i:s" }}{% if einrichtung.lauf.gestartet_von %} {% translate "von" %} {{ einrichtung.lauf.gestartet_von.username }}{% endif %}
+  </p>
+  {% if einrichtung.laeuft %}<p><a href="{% url 'einrichtung' projekt.kurz %}#einrichten">{% translate "Stand neu laden" %}</a></p>{% endif %}
+  <ol>
+  {% for z in einrichtung.zeilen %}
+    <li>{% if z.ok %}{% translate "bestanden" %}{% else %}{% translate "gescheitert" %}{% endif %}: {{ z.schritt }}{% if z.meldung %} – {{ z.meldung }}{% endif %}</li>
+  {% endfor %}
+  {% for o in einrichtung.offen %}
+    <li>{% if einrichtung.laeuft and forloop.first %}{% translate "läuft" %}{% else %}{% translate "ausstehend" %}{% endif %}: {{ o }}</li>
+  {% endfor %}
+  </ol>
+  {% if einrichtung.verborgen %}<p class="hinweis">{% translate "Einzelheiten nur mit Leserecht" %}</p>{% endif %}
+  {% if einrichtung.lauf.eingerichtet %}<p class="bestaetigung">{% translate "Das Projekt ist eingerichtet." %}</p>{% endif %}
+  {% if einrichtung.vorlage %}
+  <h3>{% translate "Vorlage für .schwabencode/projekt.toml" %}</h3>
+  <pre>{{ einrichtung.vorlage }}</pre>
+  {% endif %}
+  {% if einrichtung.repo_inhalte %}
+    {% if einrichtung.lauf.projektdatei %}
+    <h3>{% translate "Gelesene projekt.toml" %}</h3>
+    <pre>{{ einrichtung.lauf.projektdatei }}</pre>
+    {% endif %}
+    {% if einrichtung.lauf.schrittdateien %}
+    <h3>{% translate "Überschriebene Schrittdefinitionen" %}</h3>
+    {% for pfad, inhalt in einrichtung.lauf.schrittdateien.items %}
+    <h4><code>{{ pfad }}</code></h4>
+    <pre>{{ inhalt }}</pre>
+    {% endfor %}
+    {% endif %}
+  {% endif %}
+  {% endif %}
+</section>

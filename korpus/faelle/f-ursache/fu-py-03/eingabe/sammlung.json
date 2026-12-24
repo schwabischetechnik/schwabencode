@@ -1,0 +1,9 @@
+{
+  "symptom": "Verlängerung mit der Meldung „Keine weitere Verlängerung möglich“ abgelehnt, Zähler der Verlängerungen ist 0",
+  "betroffene_stellen": [
+    {"datei": "buecherei/ausleihe.py", "zeile": 59, "grund": "Grenze der Verlängerungen"},
+    {"datei": "buecherei/ausleihe.py", "zeile": 12, "grund": "SPERRGRENZE_CENT = 1000"},
+    {"datei": "buecherei/gebuehren.py", "zeile": 24, "grund": "offene_gebuehren_cent() über alle offenen Ausleihen"}
+  ],
+  "fehlende_angaben": ["Kontostand der Leserin am 18.04.2026"]
+}

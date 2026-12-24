@@ -1,0 +1,8 @@
+{
+  "symptom": "Verlängerung am Tag nach der Fälligkeit mit 409 abgelehnt",
+  "betroffene_stellen": [
+    {"datei": "buecherei/ausleihe.py", "zeile": 61, "grund": "Vergleich von heute mit dem Fälligkeitstag"},
+    {"datei": "buecherei/eingabe.py", "zeile": 98, "grund": "Aufruf von verlaengern() mit date.today()"}
+  ],
+  "fehlende_angaben": ["ob die Bücherei eine Kulanzfrist vorsieht"]
+}

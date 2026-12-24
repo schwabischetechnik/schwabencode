@@ -1,0 +1,8 @@
+id = "as-php-s1"
+pruefart = "audit-security"
+projekt = "kasse-php"
+kategorie = "sauber"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Neue Aktion beleg_anzeigen: die Kasse sieht nur eigene Belege, die Leitung alle."

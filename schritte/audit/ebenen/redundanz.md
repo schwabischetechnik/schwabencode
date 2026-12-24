@@ -1,0 +1,1 @@
+Für jeden Werkzeugtreffer (Klon, doppelte Adresse, doppelter Pfad): Ist es eine echte Dopplung, die an eine gemeinsame Stelle gehört? Gibt es die neue Funktion schon unter anderem Namen (siehe Suchtreffer)?

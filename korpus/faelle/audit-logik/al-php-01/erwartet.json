@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/warenkorb.php", "zeile_von": 112, "zeile_bis": 115,
+     "art": "logikfehler", "schwere": "warnung", "stichwort": "steuer_aus_brutto"}
+  ]
+}

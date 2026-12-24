@@ -1,0 +1,8 @@
+{
+  "titel": "Suche nach langem Titel mit Umlauten: „text ist zu lang“",
+  "erwartet": "Suchtexte bis 100 Zeichen werden angenommen.",
+  "beobachtet": "Ein Suchtext mit 60 Zeichen, darunter viele Umlaute, wird mit 400 abgelehnt; derselbe Text ohne Umlaute geht durch.",
+  "schritte": "1. Als Leserin anmelden\n2. Nach „Über die Größe des Übermaßes ...“ (60 Zeichen) suchen",
+  "protokollauszug": "suchen text=<60 Zeichen> -> 400 {\"fehler\": \"text ist zu lang\"}",
+  "umgebung": "buecherei-py, Oberfläche und Datenbank in UTF-8"
+}

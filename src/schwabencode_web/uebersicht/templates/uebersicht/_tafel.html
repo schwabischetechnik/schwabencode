@@ -1,0 +1,47 @@
+{% load i18n %}{% comment %}Kopfleiste und Spalten der Tafel (09 §4 „Übersicht“). htmx lädt diesen Teil alle 15 s neu.{% endcomment %}
+<div id="tafel" hx-get="{{ request.path }}" hx-trigger="every 15s" hx-swap="outerHTML">
+  <div class="tafel-kopfleiste">
+    {% for u in stand %}
+    <section aria-label="{{ u.name }}">
+      <p>{{ u.name }}</p>
+      {% if u.commit %}
+        <p><code>{{ u.commit }}</code>{% if u.smoke_gescheitert %} <strong><span aria-hidden="true">⚠</span> {% translate "Smoke-Test gescheitert" %}</strong>{% endif %}</p>
+        <p><small>{% if u.aufgabe %}<a href="{% url 'aufgabe' projekt.kurz u.aufgabe.pk %}">{{ u.marke }}</a> · {% endif %}{{ u.am|date:"d.m.Y H:i" }}</small></p>
+      {% else %}
+        <p><strong>{% translate "Kein Stand" %}</strong></p>
+      {% endif %}
+    </section>
+    {% endfor %}
+    <section aria-label="{% translate 'KI-Warteschlange' %}">
+      <p>{% translate "KI-Warteschlange" %}</p>
+      <p><strong>{% blocktranslate count n=schlange.laufend|length %}{{ n }} läuft{% plural %}{{ n }} laufen{% endblocktranslate %} · {% blocktranslate count n=schlange.wartend|length %}{{ n }} wartet{% plural %}{{ n }} warten{% endblocktranslate %}</strong></p>
+      {% if schlange.laufend or schlange.wartend %}
+      <ul>
+        {% for z in schlange.laufend %}<li>{% translate "Aktiv" %}: <a href="{% url 'aufgabe' projekt.kurz z.lauf.aufgabe_id %}">{{ z.marke }}</a></li>{% endfor %}
+        {% for z in schlange.wartend %}<li>{% translate "Platz" %} {{ z.platz }}: {{ z.marke }} ({{ z.titel }})</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+    <section aria-label="{% translate 'Offene Freigaben' %}">
+      <p>{% translate "Offene Freigaben" %}</p>
+      <p><strong>{% blocktranslate count n=freigaben|length %}{{ n }} Freigabe{% plural %}{{ n }} Freigaben{% endblocktranslate %}</strong></p>
+      {% if freigaben %}<ul>{% for f in freigaben %}<li><a href="{% url 'aufgabe' projekt.kurz f.aufgabe.pk %}">{{ f.marke }} · {{ f.titel }}</a></li>{% endfor %}</ul>{% endif %}
+    </section>
+  </div>
+
+  <h2>{% translate "Aufgaben nach Schritt" %}</h2>
+  <p>{% blocktranslate count n=anzahl %}{{ n }} Aufgabe{% plural %}{{ n }} Aufgaben{% endblocktranslate %} · {% translate "Aktualisierung alle 15 s" %}</p>
+  {% for spalte in spalten %}
+  <section>
+    <h3>{{ spalte.titel }}</h3>
+    <p>{% blocktranslate count n=spalte.anzahl %}{{ n }} Aufgabe{% plural %}{{ n }} Aufgaben{% endblocktranslate %}</p>
+    {% for k in spalte.sichtbar %}{% include "uebersicht/_karte.html" %}{% empty %}<p><small>{% translate "Noch keine Aufgabe in diesem Schritt." %}</small></p>{% endfor %}
+    {% if spalte.weitere %}
+    <details>
+      <summary>+{{ spalte.weitere|length }} {% translate "weitere" %}</summary>
+      {% for k in spalte.weitere %}{% include "uebersicht/_karte.html" %}{% endfor %}
+    </details>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>

@@ -1,0 +1,10 @@
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -59,4 +59,7 @@ def verlaengern(v: sqlite3.Connection, ausleihe_id: int, heute: date) -> date:
+     if ausleihe.verlaengert >= MAX_VERLAENGERUNGEN:
+         raise AusleihFehler("Keine weitere Verlängerung möglich")
++    offene = daten.offene_ausleihen(v, ausleihe.mitglied_id)
++    if gebuehren.offene_gebuehren_cent(offene, heute) >= SPERRGRENZE_CENT:
++        raise AusleihFehler("Keine weitere Verlängerung möglich")
+     if heute > ausleihe.faellig_am:
+         raise AusleihFehler("Überfällige Ausleihen werden nicht verlängert")

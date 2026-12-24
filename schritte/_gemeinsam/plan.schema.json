@@ -1,0 +1,319 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ziel",
+    "nicht_teil",
+    "mechanismus_heute",
+    "behauptungen",
+    "schritte",
+    "akzeptanzkriterien",
+    "offene_entscheidungen",
+    "risiken",
+    "sperrliste"
+  ],
+  "properties": {
+    "ziel": {
+      "type": "string"
+    },
+    "nicht_teil": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mechanismus_heute": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "beschreibung",
+        "fundstellen",
+        "urteil",
+        "grund"
+      ],
+      "properties": {
+        "beschreibung": {
+          "type": "string"
+        },
+        "fundstellen": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "datei",
+              "zeile"
+            ],
+            "properties": {
+              "datei": {
+                "type": "string"
+              },
+              "zeile": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "urteil": {
+          "enum": [
+            "folgen",
+            "abweichen"
+          ]
+        },
+        "grund": {
+          "type": "string"
+        }
+      }
+    },
+    "behauptungen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "pruefung"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "pruefung": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "art",
+              "pfad",
+              "muster",
+              "erwartet"
+            ],
+            "properties": {
+              "art": {
+                "enum": [
+                  "datei_vorhanden",
+                  "datei_fehlt",
+                  "muster_vorhanden",
+                  "muster_fehlt",
+                  "anzahl_treffer"
+                ]
+              },
+              "pfad": {
+                "type": "string"
+              },
+              "muster": {
+                "type": "string"
+              },
+              "erwartet": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "schritte": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nr",
+          "art",
+          "ziel",
+          "dateien",
+          "aenderung",
+          "beweis"
+        ],
+        "properties": {
+          "nr": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "art": {
+            "enum": [
+              "aenderung",
+              "test",
+              "nachstelltest"
+            ]
+          },
+          "ziel": {
+            "type": "string"
+          },
+          "dateien": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aenderung": {
+            "type": "string"
+          },
+          "beweis": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "befehl",
+              "argumente",
+              "erwartet"
+            ],
+            "properties": {
+              "befehl": {
+                "type": "string"
+              },
+              "argumente": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_./:=,@+-]{1,200}$"
+                }
+              },
+              "erwartet": {
+                "enum": [
+                  "gruen",
+                  "rot"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "akzeptanzkriterien": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nr",
+          "text",
+          "beweis"
+        ],
+        "properties": {
+          "nr": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "beweis": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "befehl",
+              "argumente",
+              "erwartet"
+            ],
+            "properties": {
+              "befehl": {
+                "type": "string"
+              },
+              "argumente": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_./:=,@+-]{1,200}$"
+                }
+              },
+              "erwartet": {
+                "enum": [
+                  "gruen",
+                  "rot"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "minItems": 2,
+      "maxItems": 8
+    },
+    "offene_entscheidungen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nr",
+          "frage",
+          "warum",
+          "optionen",
+          "empfehlung",
+          "begruendung"
+        ],
+        "properties": {
+          "nr": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "frage": {
+            "type": "string"
+          },
+          "warum": {
+            "type": "string"
+          },
+          "optionen": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "titel",
+                "folge"
+              ],
+              "properties": {
+                "titel": {
+                  "type": "string"
+                },
+                "folge": {
+                  "type": "string"
+                }
+              }
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "empfehlung": {
+            "type": "string"
+          },
+          "begruendung": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risiken": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sperrliste": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "datenbank",
+          "berechtigung",
+          "zahlung",
+          "deploy",
+          "abhaengigkeiten",
+          "geheimnisse",
+          "produktionsdaten",
+          "schwabencode",
+          "projekt",
+          "ausnahme"
+        ]
+      }
+    }
+  }
+}

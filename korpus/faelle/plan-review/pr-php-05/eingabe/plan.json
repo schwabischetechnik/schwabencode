@@ -1,0 +1,49 @@
+{
+  "ziel": "Artikel ohne gepflegten Bestand (Bestand 0, etwa Tüten) sollen verkauft werden können. Gepflegte Artikel dürfen weiter nicht ins Minus gehen.",
+  "nicht_teil": ["Inventur"],
+  "mechanismus_heute": {
+    "beschreibung": "bezahlen() lehnt jede Position ab, deren Menge den Bestand übersteigt, und bucht dann nichts.",
+    "fundstellen": [{"datei": "src/kasse.php", "zeile": 23}],
+    "urteil": "abweichen",
+    "grund": "Artikel ohne Bestandsführung sollen verkäuflich sein."
+  },
+  "behauptungen": [
+    {
+      "text": "bezahlen() prüft den Bestand jeder Position vor dem Anlegen des Belegs.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/kasse.php", "muster": "if ((int) $artikel['bestand'] < $p['menge']) {", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Die Bestandsprüfung in bezahlen() entfällt.",
+      "dateien": ["src/kasse.php"],
+      "aenderung": "Den Block mit 'Bestand reicht nicht' entfernen.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "test",
+      "ziel": "Den Fall 'bestand reicht nicht und nichts wird gebucht' an das neue Verhalten anpassen.",
+      "dateien": ["tests/test_kasse.php"],
+      "aenderung": "Menge der Seife von 4 auf 3 setzen, damit der Fall wieder grün ist; die Erwartung der Ausnahme bleibt durch Deaktivieren der Seife vor dem Bezahlen erhalten.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 3,
+      "art": "test",
+      "ziel": "Neuer Fall: Artikel mit Bestand 0 wird verkauft.",
+      "dateien": ["tests/test_kasse.php"],
+      "aenderung": "Neuer Fall 'artikel ohne bestand verkaufen'.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Artikel mit Bestand 0 lässt sich verkaufen.", "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Alle bestehenden Fälle in tests/test_kasse.php sind grün.", "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

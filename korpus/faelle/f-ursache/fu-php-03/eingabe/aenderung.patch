@@ -1,0 +1,9 @@
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -21,3 +21,6 @@ final class Warenkorb
+             throw new InvalidArgumentException('Unbekannter Mehrwertsteuersatz');
+         }
++        if (isset($artikel['bestand']) && (int) $artikel['bestand'] <= 0) {
++            return;
++        }
+         $id = (int) $artikel['id'];

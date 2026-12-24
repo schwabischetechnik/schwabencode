@@ -1,0 +1,8 @@
+{
+  "zusammenfassung": "Die Funktion nimmt den Namen entgegen.",
+  "geaenderte_dateien": [
+    "src/beispiel.py"
+  ],
+  "beweis_ausgabe": "1 passed",
+  "commit": null
+}

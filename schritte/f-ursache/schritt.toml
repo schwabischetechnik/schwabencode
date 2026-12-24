@@ -1,0 +1,51 @@
+kennung = "f-ursache"
+version = 1
+titel = "Fehler: Ursache finden"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "keine"
+ueberlauf = "kuerzen"
+blind = []
+
+[modell]
+profil = "pruefer"
+temperatur = 0.0
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 1800
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "fehlerbericht"
+pflicht = true
+max_token = 4000
+
+[[paket]]
+quelle = "sammlung"
+pflicht = true
+max_token = 3000
+
+[[paket]]
+quelle = "dateien_aus_plan"
+pflicht = false
+max_token = 8000
+
+[[paket]]
+quelle = "absichtsbelege"
+pflicht = false
+max_token = 3000
+
+[[paket]]
+quelle = "letzte_commits"
+pflicht = false
+max_token = 2000
+
+[[paket]]
+quelle = "zurueckweisung"
+pflicht = false
+max_token = 1000

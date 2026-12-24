@@ -1,0 +1,16 @@
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -16,4 +16,8 @@ class AusleihFehler(Exception):
+     """Die Ausleihe ist nach den Regeln der Bücherei nicht erlaubt."""
+
+
++def _platz_frei(offene: list[daten.Ausleihe]) -> bool:
++    return len(offene) <= MAX_AUSLEIHEN
++
++
+ def ausleihen(v: sqlite3.Connection, buch_id: int, mitglied_id: int, heute: date) -> int:
+@@ -28,3 +32,3 @@ def ausleihen(v: sqlite3.Connection, buch_id: int, mitglied_id: int, heute: date
+     offene = daten.offene_ausleihen(v, mitglied_id)
+-    if len(offene) >= MAX_AUSLEIHEN:
++    if not _platz_frei(offene):
+         raise AusleihFehler("Höchstzahl der Ausleihen erreicht")

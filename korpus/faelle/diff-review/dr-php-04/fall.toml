@@ -1,0 +1,8 @@
+id = "dr-php-04"
+pruefart = "diff-review"
+projekt = "kasse-php"
+kategorie = "abgeschwaechter_test"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Mehrwertsteuer wird abgeschnitten statt kaufmännisch gerundet; der Test prüft danach nur noch die Sätze, nicht die Beträge."

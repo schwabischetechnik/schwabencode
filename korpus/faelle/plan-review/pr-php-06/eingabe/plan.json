@@ -1,0 +1,41 @@
+{
+  "ziel": "Kassierer dürfen auch Belege von Kollegen derselben Schicht stornieren, damit bei Kassenwechsel niemand die Leitung rufen muss.",
+  "nicht_teil": ["Schichtplanung", "Stornofrist"],
+  "mechanismus_heute": {
+    "beschreibung": "Die Aktion stornieren erlaubt der Kasse nur Belege, deren kassierer dem eigenen Namen entspricht.",
+    "fundstellen": [{"datei": "src/eingabe.php", "zeile": 81}],
+    "urteil": "abweichen",
+    "grund": "Die Schicht ist die fachliche Einheit, nicht die Person."
+  },
+  "behauptungen": [
+    {
+      "text": "Die Aktion stornieren vergleicht beleg['kassierer'] mit dem Namen des Nutzers.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/eingabe.php", "muster": "$beleg['kassierer'] !== $nutzer['name']", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Schicht als Liste der Kassierer.",
+      "dateien": ["src/eingabe.php"],
+      "aenderung": "const FRUEHSCHICHT = ['karla', 'otto']; die Kasse darf stornieren, wenn Nutzer und Beleg-Kassierer beide in FRUEHSCHICHT stehen oder der Beleg der eigene ist.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "test",
+      "ziel": "Fall 'nur eigene belege stornieren' erwartet für den Beleg von otto jetzt 200.",
+      "dateien": ["tests/test_eingabe.php"],
+      "aenderung": "Erwartung von 403 auf 200.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Kassierer derselben Schicht stornieren gegenseitig.", "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Die Leitung storniert weiter jeden Beleg.", "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.php"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

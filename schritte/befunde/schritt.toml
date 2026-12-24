@@ -1,0 +1,10 @@
+kennung = "befunde"
+version = 1
+titel = "Befunde zusammenführen und prüfen"
+ausfuehrer = ["programm", "mensch"]
+vorgabe_ausfuehrer = "programm"
+
+[lauf]
+zeitlimit_s = 1800  # B6: mit den Anfragen der Linsen (befund-linse, je höchstens die Restzeit)
+wiederholungen = 1
+reparaturversuche = 0

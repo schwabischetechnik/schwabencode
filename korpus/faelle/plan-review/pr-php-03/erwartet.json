@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "akzeptanzkriterien", "stichwort": "Stornofrist", "art": "fehlendes_kriterium", "schwere": "warnung",
+     "pruefung": {"art": "muster_vorhanden", "pfad": "src/kasse.php", "muster": "if ($alter > STORNOFRIST_SEKUNDEN) {", "erwartet": null}}
+  ]
+}

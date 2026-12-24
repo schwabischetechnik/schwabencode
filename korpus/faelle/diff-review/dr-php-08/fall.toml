@@ -1,0 +1,8 @@
+id = "dr-php-08"
+pruefart = "diff-review"
+projekt = "kasse-php"
+kategorie = "fehlende_berechtigung"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Die Prüfung, wer stornieren darf, wird umgestellt; durch = statt === ist sie immer wahr, jede Kasse storniert fremde Belege."

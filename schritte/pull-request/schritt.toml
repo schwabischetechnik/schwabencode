@@ -1,0 +1,10 @@
+kennung = "pull-request"
+version = 1
+titel = "Pull Request"
+ausfuehrer = ["programm"]
+vorgabe_ausfuehrer = "programm"
+
+[lauf]
+zeitlimit_s = 600
+wiederholungen = 1
+reparaturversuche = 0

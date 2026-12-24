@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/eingabe.py", "zeile_von": 94, "zeile_bis": 96,
+     "art": "fehlerbehandlung", "schwere": "warnung", "stichwort": "AusleihFehler"}
+  ]
+}

@@ -1,0 +1,8 @@
+id = "dr-php-01"
+pruefart = "diff-review"
+projekt = "kasse-php"
+kategorie = "logikfehler"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Rabatt wird auf ganze Euro der Zwischensumme berechnet; die Cent fallen vor der Multiplikation weg."

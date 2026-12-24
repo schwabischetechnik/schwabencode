@@ -1,0 +1,40 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Mein Konto" %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<h1>{% translate "Mein Konto" %}</h1>
+<dl>
+  <dt>{% translate "Anzeigename" %}</dt><dd>{{ nutzer.anzeigename }}</dd>
+  <dt>{% translate "Anmeldename" %}</dt><dd>{{ nutzer.username }}</dd>
+  {% if nutzer.ist_instanz_admin %}<dt>{% translate "Instanz" %}</dt><dd>{% translate "Instanz-Admin" %}</dd>{% endif %}
+</dl>
+<h2>{% translate "Meine Rollen" %}</h2>
+<ul>
+{% for r in rollen %}
+  <li>{{ r.projekt.name }}: {{ r.get_rolle_display }}</li>
+{% empty %}
+  <li>{% translate "Keine Rollen in sichtbaren Projekten." %}</li>
+{% endfor %}
+</ul>
+<h2>{% translate "Kanäle" %}</h2>
+<p>{% translate "Zusätzlich zur Eingangsliste kann die Anwendung dich über diese Kanäle benachrichtigen." %}</p>
+<p role="note"><strong>{% translate "Hinweis:" %}</strong> {% translate "Speichern und „Testnachricht senden“ folgen mit den Kanälen (Baustufe B8)." %} {% translate "Bis dahin sind die Felder nur zur Ansicht." %}</p>
+{% for k in kanaele %}
+<section aria-labelledby="kanal-{{ forloop.counter }}">
+  <h3 id="kanal-{{ forloop.counter }}">{{ k.name }}</h3>
+  {% if not k.betreiber_aktiv %}
+    <p aria-disabled="true"><span aria-hidden="true">○</span> {% blocktranslate with name=k.name variable=k.variable %}{{ name }} ist inaktiv. Der Betreiber muss {{ variable }} setzen.{% endblocktranslate %}</p>
+  {% elif k.einstellung %}
+    <p>{% if k.einstellung.aktiv %}<span aria-hidden="true">✓</span> {% translate "aktiv" %}{% else %}<span aria-hidden="true">○</span> {% translate "inaktiv" %}{% endif %} · {% if k.ziel_gesetzt %}{% translate "Ziel gesetzt" %}{% else %}{% translate "Ziel leer" %}{% endif %}</p>
+  {% else %}
+    <p><span aria-hidden="true">○</span> {% translate "Nicht eingerichtet" %}</p>
+  {% endif %}
+  {% if k.form %}{% comment %}W5d (A638): nur Anzeige, Speichern und Testnachricht kommen mit B8.{% endcomment %}
+  <fieldset disabled>
+    <legend>{% blocktranslate with name=k.name %}Einstellung {{ name }}{% endblocktranslate %}</legend>
+    <div>{{ k.form.aktiv }} {{ k.form.aktiv.label_tag }}</div>
+    <div>{{ k.form.ziel.label_tag }} {{ k.form.ziel }}</div>
+  </fieldset>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

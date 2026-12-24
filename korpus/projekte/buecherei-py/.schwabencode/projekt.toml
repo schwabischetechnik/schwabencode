@@ -1,0 +1,7 @@
+[projekt]
+beschreibung = "Bücherei verwaltet Bücher, Mitglieder, Ausleihen und Mahngebühren. Python mit Standardbibliothek und SQLite, Tests mit pytest. Schichten: buecherei/daten.py (Daten), buecherei/ausleihe.py und buecherei/gebuehren.py (Fachlogik), buecherei/eingabe.py (Formular- und Rechteprüfung)."
+
+[befehle]
+einrichten = ""
+test = "python -m pytest -q"
+lint = ""

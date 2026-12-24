@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gehakt",
+    "vorschlaege"
+  ],
+  "properties": {
+    "gehakt": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schritt",
+          "beobachtung"
+        ],
+        "properties": {
+          "schritt": {
+            "type": "string"
+          },
+          "beobachtung": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "vorschlaege": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schritt",
+          "begruendung",
+          "aenderung"
+        ],
+        "properties": {
+          "schritt": {
+            "type": "string"
+          },
+          "begruendung": {
+            "type": "string"
+          },
+          "aenderung": {
+            "type": "string"
+          }
+        }
+      },
+      "maxItems": 3
+    }
+  }
+}

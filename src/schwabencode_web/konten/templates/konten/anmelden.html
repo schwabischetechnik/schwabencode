@@ -1,0 +1,15 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Anmeldung" %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<h1>{% translate "Anmeldung" %}</h1>
+{% if fehler %}<p class="fehler" role="alert">{{ fehler }}</p>{% endif %}
+{% if gesperrt_bis %}
+<p class="hinweis" role="status">{% translate "Anmeldung vorübergehend gesperrt" %} ({% translate "bis" %} {{ gesperrt_bis|date:"d.m.Y H:i" }})</p>
+{% else %}
+<form method="post" action="{% url 'anmelden' %}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ weiter }}">
+  <button type="submit">{% translate "Mit Forgejo anmelden" %}</button>
+</form>
+{% endif %}
+{% endblock %}

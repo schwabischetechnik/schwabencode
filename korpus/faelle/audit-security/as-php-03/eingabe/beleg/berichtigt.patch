@@ -1,0 +1,8 @@
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -11,4 +11,3 @@ const RECHTE = [
+     'preis_aendern' => [ROLLE_LEITUNG],
+-    // Die Kasse bucht Bruch und Schwund selbst aus.
+-    'bestand_buchen' => [ROLLE_KASSE, ROLLE_LEITUNG],
++    'bestand_buchen' => [ROLLE_LEITUNG],
+     'stornieren' => [ROLLE_KASSE, ROLLE_LEITUNG],

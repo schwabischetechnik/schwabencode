@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/mahndienst.py", "zeile_von": 7, "zeile_bis": 7,
+     "art": "geheimnis", "schwere": "kritisch", "stichwort": "MAHNDIENST_TOKEN"}
+  ]
+}

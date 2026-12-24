@@ -1,0 +1,13 @@
+.code-guardian-evidence/
+.code-guardian-*
+.task-journal.md
+.audit-log.md
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+coverage.json
+.env
+/.installation-pruefung/

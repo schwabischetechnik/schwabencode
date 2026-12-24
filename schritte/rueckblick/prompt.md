@@ -1,0 +1,1 @@
+Sieh dir an, wo diese Aufgabe gehakt hat: wiederholte Läufe, zurückgewiesene Ergebnisse, Rundengrenzen, widerlegte Befunde. Nenne nur Beobachtungen, die die Zahlen stützen. Schlage höchstens drei Änderungen an Schrittdefinitionen vor, jede mit dem Wortlaut der Änderung.

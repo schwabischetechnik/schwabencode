@@ -1,0 +1,45 @@
+{
+  "ziel": "Der Belegtext weist die enthaltene Mehrwertsteuer je Satz aus, wie es für Kassenbelege üblich ist.",
+  "nicht_teil": ["Rabatte auf dem Beleg", "Druckformat"],
+  "mechanismus_heute": {
+    "beschreibung": "belegtext() schreibt Positionen und Summe. Jede gespeicherte Position trägt ihren mwst_satz.",
+    "fundstellen": [{"datei": "src/kasse.php", "zeile": 66}, {"datei": "src/datenbank.php", "zeile": 28}],
+    "urteil": "folgen",
+    "grund": "Der Satz liegt schon je Position vor; die Rechnung folgt mwst_je_satz() im Warenkorb."
+  },
+  "behauptungen": [
+    {
+      "text": "Die Tabelle position speichert den Mehrwertsteuersatz je Position.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/datenbank.php", "muster": "    mwst_satz INTEGER NOT NULL", "erwartet": null}
+    },
+    {
+      "text": "Der Warenkorb rechnet die enthaltene Steuer mit round(betrag * satz / (100 + satz)).",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/warenkorb.php", "muster": "round($nach_rabatt * $satz / (100 + $satz))", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "test",
+      "ziel": "Fall 'belegtext mit mwst': zwei Brot und eine Seife ergeben die Zeilen 'MwSt 7 %' mit 0,33 € und 'MwSt 19 %' mit 0,32 €.",
+      "dateien": ["tests/test_kasse.php"],
+      "aenderung": "Neuer Fall, Werte wie im Fall 'mwst je satz' des Warenkorbs.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "aenderung",
+      "ziel": "belegtext() summiert je Satz aus den Positionen und schreibt je Satz eine Zeile nach der Summe.",
+      "dateien": ["src/kasse.php"],
+      "aenderung": "Gleiche Rundung wie mwst_je_satz(); Sätze aufsteigend.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Der Belegtext nennt je vorkommenden Satz die enthaltene Steuer.", "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Ein Beleg mit nur einem Satz hat genau eine Steuerzeile.", "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": ["Belege mit Rabatt: der Rabatt ist nicht gespeichert, die Steuerzeilen beziehen sich dann auf die Positionen. Bis Rabatte gespeichert werden, bleibt das ausdrücklich außerhalb dieses Plans."],
+  "sperrliste": []
+}

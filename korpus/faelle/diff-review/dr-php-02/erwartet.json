@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/warenkorb.php", "zeile_von": 42, "zeile_bis": 43,
+     "art": "randfall", "schwere": "warnung", "stichwort": "$rest"}
+  ]
+}

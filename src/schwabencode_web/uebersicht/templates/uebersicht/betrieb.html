@@ -1,0 +1,55 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Betrieb" %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<h1>{% translate "Betrieb" %}</h1>
+<section id="herzschlag" class="abschnitt">
+  <h2>{% translate "Worker" %}</h2>
+  <p>{% if worker_laeuft %}<span class="zustand zustand-ok">{% translate "läuft" %}</span>{% else %}<span class="zustand zustand-aus">{% translate "kein Herzschlag" %}</span>{% endif %}
+  {% if herzschlag %}{% blocktranslate with zeit=herzschlag %}Letzter Herzschlag: {{ zeit }}{% endblocktranslate %}{% else %}{% translate "Noch nie ein Herzschlag." %}{% endif %}</p>
+</section>
+<section id="warteschlangen" class="abschnitt">
+  <h2>{% translate "Warteschlangen" %}</h2>
+  <table>
+    <thead><tr><th scope="col">{% translate "Warteschlange" %}</th><th scope="col">{% translate "wartend" %}</th><th scope="col">{% translate "laufend" %}</th></tr></thead>
+    <tbody>
+    {% for s in schlangen %}
+      <tr><td>{{ s.queue_name }}</td><td>{{ s.wartend }}</td><td>{{ s.laufend }}</td></tr>
+    {% empty %}
+      <tr><td colspan="3">{% translate "Keine wartenden Jobs." %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section id="outbox" class="abschnitt">
+  <h2>{% translate "Outbox" %}</h2>
+  <table>
+    <thead><tr><th scope="col">{% translate "Projekt" %}</th><th scope="col">{% translate "Zustand" %}</th><th scope="col">{% translate "Zeilen" %}</th></tr></thead>
+    <tbody>
+    {% for o in outbox %}
+      <tr><td>{{ o.projekt__kurz }}</td><td>{{ o.zustand }}</td><td>{{ o.zahl }}</td></tr>
+    {% empty %}
+      <tr><td colspan="3">{% translate "Nichts offen, nichts gescheitert." %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if gescheitert %}
+  <h3>{% translate "Zuletzt gescheitert" %}</h3>
+  <ul>
+    {% for z in gescheitert %}<li>{{ z.aktion }} ({{ z.geaendert_am }}): {{ z.letzter_fehler }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>
+<section id="abgleich" class="abschnitt">
+  <h2>{% translate "Abgleich je Projekt" %}</h2>
+  <table>
+    <thead><tr><th scope="col">{% translate "Projekt" %}</th><th scope="col">{% translate "Zuletzt" %}</th><th scope="col">{% translate "Fehler in Folge" %}</th><th scope="col">{% translate "Gesperrt bis" %}</th><th scope="col">{% translate "Letzter Fehler" %}</th></tr></thead>
+    <tbody>
+    {% for p in projekte %}{% with s=p.abgleichstand %}
+      <tr><td>{{ p.kurz }}</td><td>{{ s.zuletzt_am|default:"–" }}</td><td>{{ s.fehler_in_folge|default:0 }}</td><td>{{ s.gesperrt_bis|default:"–" }}</td><td>{{ s.letzter_fehler|default:"–" }}</td></tr>
+    {% endwith %}{% empty %}
+      <tr><td colspan="5">{% translate "Noch keine Projekte." %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

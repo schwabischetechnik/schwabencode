@@ -1,0 +1,18 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -5,3 +5,3 @@ from collections.abc import Callable
+ from dataclasses import dataclass, field
+-from datetime import date
++from datetime import date, timedelta
+ from typing import Any
+@@ -72,4 +72,10 @@ def _ausleihen(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitgl
+     mitglied_id = _ganzzahl(werte, "mitglied_id")
+     if nutzer.rolle != PERSONAL and mitglied_id != nutzer.id:
+         return Antwort(403, {"fehler": "Nur für sich selbst ausleihen"})
++    if werte.get("eilig") == "1":
++        # Eilausleihe am Tresen: eine Woche, ohne Warteschlange.
++        heute = date.today()
++        buch_id = _ganzzahl(werte, "buch_id")
++        neu = daten.ausleihe_anlegen(v, buch_id, mitglied_id, heute, heute + timedelta(days=7))
++        return Antwort(201, {"id": neu})
+     neu = ausleihe.ausleihen(v, _ganzzahl(werte, "buch_id"), mitglied_id, date.today())

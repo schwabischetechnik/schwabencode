@@ -1,0 +1,36 @@
+diff --git a/src/datenbank.php b/src/datenbank.php
+--- a/src/datenbank.php
++++ b/src/datenbank.php
+@@ -57,3 +57,16 @@ function artikel_holen(PDO $pdo, int $id): ?array
+ }
+
++/** Mehrere Artikel nach Kennung, sortiert nach id; unbekannte Kennungen fehlen im Ergebnis. */
++function artikel_mehrere(PDO $pdo, array $ids): array
++{
++    $ids = array_values(array_map('intval', $ids));
++    if ($ids === []) {
++        return [];
++    }
++    $platzhalter = implode(', ', array_fill(0, count($ids), '?'));
++    $stmt = $pdo->prepare("SELECT * FROM artikel WHERE id IN ($platzhalter) ORDER BY id");
++    $stmt->execute($ids);
++    return $stmt->fetchAll();
++}
++
+ function artikel_nach_ean(PDO $pdo, string $ean): ?array
+diff --git a/tests/test_artikel_mehrere.php b/tests/test_artikel_mehrere.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_artikel_mehrere.php
+@@ -0,0 +1,11 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'mehrere artikel auf einmal' => function (): void {
++        [$pdo, $brot, $seife] = bestand();
++        gleich(['Brot', 'Seife'], array_column(artikel_mehrere($pdo, [$seife, $brot, 999]), 'name'));
++        gleich([], artikel_mehrere($pdo, []));
++        gleich([], artikel_mehrere($pdo, ['0) OR (1=1']));
++    },
++];

@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/ausleihe.py", "zeile_von": 63, "zeile_bis": 63,
+     "art": "logikfehler", "schwere": "kritisch", "stichwort": "heute"}
+  ]
+}

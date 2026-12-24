@@ -1,0 +1,45 @@
+{
+  "ziel": "Die Suche findet ein Buch auch über seine ISBN, mit oder ohne Bindestriche.",
+  "nicht_teil": ["Suche nach Teilen der ISBN"],
+  "mechanismus_heute": {
+    "beschreibung": "buecher_suchen() baut muster = f\"%{text}%\" und übergibt es zweimal als gebundenen Parameter an LIKE für titel und autor.",
+    "fundstellen": [{"datei": "buecherei/daten.py", "zeile": 105}],
+    "urteil": "folgen",
+    "grund": "Gebundene Parameter bleiben, die ISBN kommt als dritter Parameter dazu."
+  },
+  "behauptungen": [
+    {
+      "text": "buecher_suchen() übergibt den Suchtext als gebundenen Parameter.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/daten.py", "muster": "WHERE titel LIKE ? OR autor LIKE ?", "erwartet": null}
+    },
+    {
+      "text": "Einziger Aufrufer außerhalb der Tests ist _suchen() in buecherei/eingabe.py.",
+      "pruefung": {"art": "anzahl_treffer", "pfad": "buecherei/*.py", "muster": "daten.buecher_suchen(", "erwartet": 1}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "test",
+      "ziel": "Tests: Suche nach 9783462034745 und nach 978-3-462-03474-5 findet Der Schwarm; Suche nach 978346 findet nichts über die ISBN.",
+      "dateien": ["tests/test_daten.py"],
+      "aenderung": "Neuer Test test_suche_nach_isbn.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_daten.py"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "aenderung",
+      "ziel": "ISBN-Vergleich in der Abfrage.",
+      "dateien": ["buecherei/daten.py"],
+      "aenderung": "WHERE titel LIKE ? OR autor LIKE ? OR isbn = ?, dritter Parameter text.replace(\"-\", \"\").strip().",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_daten.py"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Volle ISBN mit und ohne Bindestriche findet das Buch.", "beweis": {"befehl": "test", "argumente": ["tests/test_daten.py"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Ein Anfang der ISBN findet kein Buch über die ISBN, Titel- und Autorsuche bleiben gleich.", "beweis": {"befehl": "test", "argumente": [], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

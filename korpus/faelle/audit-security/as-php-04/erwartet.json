@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/eingabe.php", "zeile_von": 24, "zeile_bis": 25,
+     "art": "fehlende_pruefung", "schwere": "warnung", "stichwort": "ganzzahl"}
+  ]
+}

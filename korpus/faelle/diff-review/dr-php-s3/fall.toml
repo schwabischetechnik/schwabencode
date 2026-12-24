@@ -1,0 +1,8 @@
+id = "dr-php-s3"
+pruefart = "diff-review"
+projekt = "kasse-php"
+kategorie = "sauber"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Die Prüfung, wer stornieren darf, wird in eine positive Bedingung umgeformt; die Logik bleibt gleich, ein Test deckt Kasse, fremde Kasse und Leitung ab."

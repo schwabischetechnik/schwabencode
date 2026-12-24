@@ -1,0 +1,13 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Neue Aufgabe" %} · {{ projekt.name }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<nav aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › {% translate "Neue Aufgabe" %}</nav>
+<h1>{% translate "Neue Aufgabe" %}</h1>
+<p>{% translate "Beschreibe, was sich ändern soll. Der Chat klärt die Aufgabe, der Titel entsteht im Entwurf." %}</p>
+{% if meldung %}<p class="hinweis" role="alert">{{ meldung }}</p>{% endif %}
+<form method="post" action="{% url 'neue_aufgabe' projekt.kurz %}">
+  {% csrf_token %}
+  <div>{{ form.nachricht.label_tag }} {{ form.nachricht }} {{ form.nachricht.errors }}</div>
+  <button type="submit">{% translate "Aufgabe anlegen und Chat öffnen" %}</button>
+</form>
+{% endblock %}

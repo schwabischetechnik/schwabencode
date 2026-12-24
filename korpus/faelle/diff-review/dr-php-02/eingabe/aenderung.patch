@@ -1,0 +1,13 @@
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -41,8 +41,8 @@ final class Warenkorb
+         }
+-        $rest = $this->positionen[$artikel_id]['menge'] - $menge;
+-        if ($rest <= 0) {
++        $rest = max(0, $this->positionen[$artikel_id]['menge'] - $menge);
++        if ($rest < 0) {
+             unset($this->positionen[$artikel_id]);
+         } else {
+             $this->positionen[$artikel_id]['menge'] = $rest;
+         }
+     }

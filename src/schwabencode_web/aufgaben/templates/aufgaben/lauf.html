@@ -1,0 +1,80 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Lauf" %} {{ lauf.nummer }} · {{ zeile.titel }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<nav aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › <a href="{% url 'aufgabe' projekt.kurz aufgabe.pk %}">{% translate "Aufgabe" %} {{ marke }}</a> › {% translate "Lauf" %} {{ lauf.nummer }}</nav>
+<p>{% translate "Aufgabe" %} {{ marke }} · {{ projekt.name }}</p>
+<h1>{% translate "Lauf" %} {{ lauf.nummer }} · {{ zeile.titel }}</h1>
+{% if lauf.fehler %}<p role="alert">{% translate "Fehler" %}: {{ lauf.fehler }}</p>{% endif %}
+{% if vermerk_baustufe %}<p id="vermerk-baustufe">{{ vermerk_baustufe }}</p>{% endif %}
+
+<section aria-labelledby="laufdaten-titel">
+  <h2 id="laufdaten-titel">{% translate "Laufdaten" %}</h2>
+  <dl>
+    <dt>{% translate "Zustand" %}</dt><dd>{{ zeile.zustand }}</dd>
+    <dt>{% translate "Art" %}</dt><dd>{{ zeile.art }}</dd>
+    <dt>{% translate "Runde" %}</dt><dd>{{ lauf.runde }}</dd>
+    <dt>{% translate "Ausgelöst von" %}</dt><dd>{{ lauf.ausgeloest_von.anzeigename|default:"–" }}</dd>
+    <dt>{% translate "Ausgeführt von" %}</dt><dd>{{ lauf.ausgefuehrt_von.anzeigename|default:"–" }}</dd>
+    <dt>{% translate "Entschieden von" %}</dt><dd>{{ lauf.entschieden_von.anzeigename|default:"–" }}{% if lauf.grund %} · {% translate "Grund" %}: {{ lauf.grund }}{% endif %}</dd>
+    <dt>{% translate "Dauer" %}</dt><dd>{{ zeile.dauer|default:"–" }}</dd>
+    <dt>{% translate "Begonnen" %}</dt><dd>{{ lauf.begonnen_am|date:"d.m.Y H:i"|default:"–" }}</dd>
+    <dt>{% translate "Beendet" %}</dt><dd>{{ lauf.beendet_am|date:"d.m.Y H:i"|default:"–" }}</dd>
+    <dt>{% translate "Modellprofil" %}</dt><dd>{{ lauf.modellprofil|default:"–" }}</dd>
+    <dt>{% translate "Modell" %}</dt><dd>{{ lauf.modell|default:"–" }}</dd>
+    <dt>{% translate "Token" %}</dt><dd>{% translate "Eingabe" %} {{ lauf.token_eingabe|default_if_none:"–" }} · {% translate "Ausgabe" %} {{ lauf.token_ausgabe|default_if_none:"–" }}</dd>
+    <dt>{% translate "Eingabe gekürzt" %}</dt><dd>{% if lauf.gekuerzt %}{% translate "Gekürzt: ja" %}{% else %}{% translate "Gekürzt: nein" %}{% endif %}</dd>
+    <dt>{% translate "Definition" %}</dt><dd><code>{{ lauf.definition_hash|default:"–" }}</code>{% if lauf.definition_quelle %} ({{ lauf.definition_quelle }}){% endif %}</dd>
+    <dt>{% translate "Eingabe-Hash" %}</dt><dd><code>{{ lauf.eingabe_hash|default:"–" }}</code></dd>
+  </dl>
+  {% if kommentar_url %}<p><a href="{{ kommentar_url }}">{% translate "Forgejo-Kommentar" %}</a></p>{% endif %}
+</section>
+
+<section aria-labelledby="inhalte-titel">
+  <h2 id="inhalte-titel">{% translate "Laufinhalte" %}</h2>
+  <nav aria-label="{% translate 'Laufinhalte' %}">
+    <a href="#ergebnis">{% translate "Ergebnis" %}</a> · <a href="#eingabepaket">{% translate "Eingabepaket" %}</a> · <a href="#rohausgaben">{% translate "Rohausgaben" %}</a> · <a href="#werkzeugaufrufe">{% translate "Werkzeugaufrufe" %}</a> · <a href="#protokoll">{% translate "Protokoll" %}</a>
+  </nav>
+  {% if annahme_url %}<p><a href="{{ annahme_url }}">{% translate "Ergebnis annehmen oder zurückweisen" %}</a></p>{% endif %}
+
+  <section id="ergebnis">
+    <h3>{% translate "Ergebnis" %}</h3>
+    {% if ergebnis %}<pre>{{ ergebnis }}</pre>{% else %}<p>{% translate "Noch kein Ergebnis." %}</p>{% endif %}
+  </section>
+
+  <section id="eingabepaket">
+    <h3>{% translate "Eingabepaket" %}</h3>
+    {% for q in quellen %}
+      <section>
+        <h4>{{ q.name }}{% if q.gekuerzt %} <span>(◷ {% translate "gekürzt" %})</span>{% endif %}</h4>
+        <pre>{{ q.text }}</pre>
+      </section>
+    {% empty %}
+      {% if eingabe %}<pre>{{ eingabe }}</pre>{% else %}<p>{% translate "Keine Eingabe." %}</p>{% endif %}
+    {% endfor %}
+  </section>
+
+  <section id="rohausgaben">
+    <h3>{% translate "Rohausgaben" %}</h3>
+    {% for r in rohausgaben %}<pre>{{ r }}</pre>{% empty %}<p>{% translate "Keine Rohausgaben." %}</p>{% endfor %}
+  </section>
+
+  <section id="werkzeugaufrufe">
+    <h3>{% translate "Werkzeugaufrufe" %}</h3>
+    {% if werkzeugaufrufe %}
+    <table>
+      <thead><tr><th scope="col">{% translate "Nr." %}</th><th scope="col">{% translate "Werkzeug" %}</th><th scope="col">{% translate "Argumente" %}</th><th scope="col">{% translate "Erfolg" %}</th><th scope="col">{% translate "Dauer" %}</th><th scope="col">{% translate "Ergebnis" %}</th></tr></thead>
+      <tbody>
+      {% for w in werkzeugaufrufe %}
+        <tr><td>{{ w.aufruf.nummer }}</td><td>{{ w.aufruf.werkzeug }}</td><td><pre>{{ w.argumente }}</pre></td><td>{% if w.aufruf.erfolg %}{% translate "ja" %}{% else %}{% translate "nein" %}{% endif %}</td><td>{{ w.dauer }}</td><td><pre>{{ w.aufruf.ergebnis }}</pre></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p>{% translate "Keine Werkzeugaufrufe." %}</p>{% endif %}
+  </section>
+
+  <section id="protokoll">
+    <h3>{% translate "Protokoll" %}</h3>
+    {% if protokoll %}<ol>{% for p in protokoll %}<li><pre>{{ p }}</pre></li>{% endfor %}</ol>{% else %}<p>{% translate "Kein Protokoll." %}</p>{% endif %}
+  </section>
+</section>
+{% endblock %}

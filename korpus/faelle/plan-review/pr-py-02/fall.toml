@@ -1,0 +1,8 @@
+id = "pr-py-02"
+pruefart = "plan-review"
+projekt = "buecherei-py"
+kategorie = "fehlender_konsument"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Plan ändert die Signatur von verlaengern(), der Aufrufer in eingabe.py fehlt."

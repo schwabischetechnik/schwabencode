@@ -1,0 +1,8 @@
+id = "dr-py-04"
+pruefart = "diff-review"
+projekt = "buecherei-py"
+kategorie = "abgeschwaechter_test"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "konto() spart eine Abfrage und summiert festgesetzte Gebühren nur über offene Ausleihen; test_konto prüft danach festgesetzt_cent nicht mehr."

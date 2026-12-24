@@ -1,0 +1,7 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -125,3 +125,3 @@ AKTIONEN: dict[str, tuple[Handler, frozenset[str]]] = {
+     "konto": (_konto, frozenset({LESER, PERSONAL})),
+-    "mitglied_sperren": (_mitglied_sperren, frozenset({LESER, PERSONAL})),
++    "mitglied_sperren": (_mitglied_sperren, frozenset({PERSONAL})),
+ }

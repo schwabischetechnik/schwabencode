@@ -1,0 +1,8 @@
+id = "as-py-04"
+pruefart = "audit-security"
+projekt = "buecherei-py"
+kategorie = "fehlende_pruefung"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Buch anlegen übernimmt die ISBN ungeprüft aus dem Formular, auch leer."

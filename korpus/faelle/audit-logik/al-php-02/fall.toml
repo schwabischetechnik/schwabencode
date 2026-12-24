@@ -1,0 +1,8 @@
+id = "al-php-02"
+pruefart = "audit-logik"
+projekt = "kasse-php"
+kategorie = "randfall"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Ausgelagerte Fristprüfung schließt die letzte Sekunde der Stornofrist aus (< statt <=)."

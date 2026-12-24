@@ -1,0 +1,18 @@
+{
+  "befunde": [
+    {
+      "art": "randfall",
+      "schwere": "warnung",
+      "datei": "src/beispiel.py",
+      "zeile": 12,
+      "titel": "Leerer Name wird nicht abgefangen",
+      "stelle": "return f\"Hallo {name}\"",
+      "folge": "Bei leerem Namen entsteht „Hallo “ mit hängendem Leerzeichen.",
+      "vorschlag": "Leeren Namen wie fehlenden Namen behandeln.",
+      "pruefung": null
+    }
+  ],
+  "nicht_geprueft": [
+    "Verhalten unter Last"
+  ]
+}

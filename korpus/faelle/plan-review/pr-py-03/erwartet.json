@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "akzeptanzkriterien", "stichwort": "Höchstgebühr", "art": "fehlendes_kriterium", "schwere": "warnung",
+     "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/gebuehren.py", "muster": "HOECHSTGEBUEHR_CENT = 1500", "erwartet": null}}
+  ]
+}

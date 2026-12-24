@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/daten.py", "zeile_von": 108, "zeile_bis": 108,
+     "art": "injektion", "schwere": "kritisch", "stichwort": "sortierung"}
+  ]
+}

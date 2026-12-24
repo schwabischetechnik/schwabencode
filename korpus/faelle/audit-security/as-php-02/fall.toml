@@ -1,0 +1,8 @@
+id = "as-php-02"
+pruefart = "audit-security"
+projekt = "kasse-php"
+kategorie = "injektion"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Umsatz je Kassierer: der Tag ist gebunden und geprüft, der Kassierer wird per Interpolation eingesetzt."

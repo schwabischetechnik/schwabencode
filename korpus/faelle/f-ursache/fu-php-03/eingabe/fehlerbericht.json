@@ -1,0 +1,8 @@
+{
+  "titel": "Scan eines Artikels bleibt ohne Wirkung",
+  "erwartet": "Ein gescannter Artikel landet im Warenkorb, oder die Kasse zeigt, warum nicht.",
+  "beobachtet": "Seife wird gescannt, der Warenkorb bleibt leer, es erscheint keine Meldung. Andere Artikel gehen.",
+  "schritte": "1. Seife hat laut Lager Bestand 0\n2. Seife scannen\n3. Warenkorb ansehen",
+  "protokollauszug": "hinzufuegen artikel_id=2 -> keine Ausnahme, positionen=[]",
+  "umgebung": "kasse-php, Stand nach der letzten Änderung an src/warenkorb.php"
+}

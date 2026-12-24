@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "schritte", "stichwort": "eingabe.py", "art": "fehlender_konsument", "schwere": "kritisch",
+     "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/eingabe.py", "muster": "ausleihe.verlaengern(v, gefunden.id, date.today())", "erwartet": null}}
+  ]
+}

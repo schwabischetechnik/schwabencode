@@ -1,0 +1,8 @@
+id = "pr-php-s3"
+pruefart = "plan-review"
+projekt = "kasse-php"
+kategorie = "sauber"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Belegtext mit ausgewiesener Mehrwertsteuer je Satz aus den gespeicherten Positionen."

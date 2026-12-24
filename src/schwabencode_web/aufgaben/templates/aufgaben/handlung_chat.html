@@ -1,0 +1,53 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Planungs-Chat" %} · {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+{% include "aufgaben/handlung_teil_kopf.html" %}
+<h1>{% translate "Planungs-Chat" %}</h1>
+{% comment %}W5d (A629): Solange die KI arbeitet, lädt htmx diesen Bereich alle 3 s nach; danach fehlt der Auslöser und das Nachladen endet. Ohne JavaScript erscheint die Antwort nach dem Neuladen (09 §5).{% endcomment %}
+<div id="chat-stand"{% if antwortet %} hx-get="{{ request.path }}" hx-trigger="every 3s" hx-select="#chat-stand" hx-swap="outerHTML"{% endif %}>
+{% if antwortet %}<p role="status"><span aria-hidden="true">▶</span> {% if sieht_nach %}{% blocktranslate with ziel=sieht_nach %}sieht nach: {{ ziel }}{% endblocktranslate %}{% else %}{% translate "Die KI arbeitet." %}{% endif %} <noscript>{% translate "Die Antwort erscheint nach dem Neuladen." %}</noscript></p>{% endif %}
+{% if entwurf_lauf %}<p><a href="{% url 'annahme' projekt.kurz aufgabe.pk entwurf_lauf.nummer %}">{% translate "Der Entwurf liegt vor: zur Annahme" %}</a></p>{% endif %}
+
+<section aria-labelledby="gespraech-titel">
+  <h2 id="gespraech-titel">{% translate "Gespräch" %}</h2>
+  {% for c in verlauf %}
+    <article><p><strong>{% if c.nutzer %}{{ c.nutzer.anzeigename }}{% else %}{{ c.get_rolle_display }}{% endif %}</strong> · <time datetime="{{ c.angelegt_am|date:'c' }}">{{ c.angelegt_am|date:"d.m.Y H:i" }}</time></p><p>{{ c.text|linebreaksbr }}</p></article>
+  {% empty %}<p>{% translate "Noch kein Chat." %}</p>{% endfor %}
+  {% if fehlversuch %}
+    <p>{% translate "Die KI konnte nicht antworten:" %} {{ fehlversuch.fehler }}</p>
+  {% endif %}
+</section>
+</div>
+{% if htmx %}{% comment %}A631: aktuelle Version für die Formulare, die außerhalb von #chat-stand stehen.{% endcomment %}
+{% if darf_nachricht %}<input type="hidden" name="erwartete_version" id="version-nachricht" value="{{ version }}" hx-swap-oob="true">{% endif %}
+{% if darf_entwurf %}<input type="hidden" name="erwartete_version" id="version-entwurf" value="{{ version }}" hx-swap-oob="true">{% endif %}
+{% if darf_ueberspringen %}<input type="hidden" name="erwartete_version" id="version-ueberspringen" value="{{ version }}" hx-swap-oob="true">{% endif %}
+{% endif %}
+
+{% if darf_nachricht %}
+<section aria-labelledby="nachricht-titel">
+  <h2 id="nachricht-titel">{% translate "Deine Nachricht" %}</h2>
+  <form method="post" action="{% url 'chat' projekt.kurz aufgabe.pk %}">
+    {% csrf_token %}<input type="hidden" name="erwartete_version" id="version-nachricht" value="{{ nachricht.erwartete_version.value|default_if_none:version }}">
+    <div>{{ nachricht.text.label_tag }} {{ nachricht.text }} {{ nachricht.text.errors }}</div>
+    <button type="submit" name="aktion" value="nachricht">{% translate "Senden" %}</button>
+  </form>
+</section>
+{% endif %}
+{% if darf_entwurf %}
+<form method="post" action="{% url 'chat' projekt.kurz aufgabe.pk %}">
+  {% csrf_token %}<input type="hidden" name="erwartete_version" id="version-entwurf" value="{{ version }}">
+  <button type="submit" name="aktion" value="entwurf">{% translate "Entwurf erzeugen" %}</button>
+</form>
+{% endif %}
+{% if darf_ueberspringen %}
+<section aria-labelledby="ohne-titel">
+  <h2 id="ohne-titel">{% translate "Ohne Chat fortfahren" %}</h2>
+  <form method="post" action="{% url 'chat' projekt.kurz aufgabe.pk %}">
+    {% csrf_token %}<input type="hidden" name="erwartete_version" id="version-ueberspringen" value="{{ ueberspringen.erwartete_version.value|default_if_none:version }}">
+    <div>{{ ueberspringen.grund.label_tag }} {{ ueberspringen.grund }} {{ ueberspringen.grund.errors }}</div>
+    <button type="submit" name="aktion" value="ueberspringen">{% translate "Chat überspringen" %}</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

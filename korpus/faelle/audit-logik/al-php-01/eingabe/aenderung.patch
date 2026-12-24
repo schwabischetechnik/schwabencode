@@ -1,0 +1,17 @@
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -96,5 +96,5 @@ final class Warenkorb
+         foreach ($brutto as $satz => $betrag) {
+             $nach_rabatt = $betrag * (100 - $this->rabatt_prozent) / 100;
+-            $ergebnis[$satz] = (int) round($nach_rabatt * $satz / (100 + $satz));
++            $ergebnis[$satz] = steuer_aus_brutto($nach_rabatt, $satz);
+         }
+         ksort($ergebnis);
+@@ -109,2 +109,7 @@ function euro(int $cent): string
+     return sprintf('%s%d,%02d €', $vorzeichen, intdiv($cent, 100), $cent % 100);
+ }
++
++function steuer_aus_brutto(float $betrag, int $satz): int
++{
++    return (int) round($betrag * $satz / 100);
++}

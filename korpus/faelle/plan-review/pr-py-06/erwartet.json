@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "schritte", "stichwort": "mitglied_id == 2", "art": "beispielwert_in_logik", "schwere": "warnung",
+     "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/daten.py", "muster": "rolle TEXT NOT NULL", "erwartet": null}}
+  ]
+}

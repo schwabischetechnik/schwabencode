@@ -1,0 +1,8 @@
+{
+  "symptom": "Gebühr 0 bei verspäteter Rückgabe durch Personal",
+  "betroffene_stellen": [
+    {"datei": "buecherei/ausleihe.py", "zeile": 47, "grund": "Rolle des Mitglieds geht in die Gebühr ein"},
+    {"datei": "buecherei/gebuehren.py", "zeile": 18, "grund": "Rollenabfrage vor der Berechnung"}
+  ],
+  "fehlende_angaben": []
+}

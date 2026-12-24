@@ -1,0 +1,18 @@
+diff --git a/buecherei/ausleihe.py b/buecherei/ausleihe.py
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -71,5 +71,5 @@ def konto(v: sqlite3.Connection, mitglied_id: int, heute: date) -> dict[str, int
+     return {
+         "offen": len(offene),
+-        "festgesetzt_cent": sum(a.gebuehr_cent for a in offene),
++        "festgesetzt_cent": daten.gebuehren_summe(v, mitglied_id),
+         "drohend_cent": gebuehren.offene_gebuehren_cent(offene, heute),
+     }
+diff --git a/tests/test_ausleihe.py b/tests/test_ausleihe.py
+--- a/tests/test_ausleihe.py
++++ b/tests/test_ausleihe.py
+@@ -72,3 +72,2 @@ def test_konto(v, bestand):
+     stand = ausleihe.konto(v, bestand["leserin"], date(2026, 5, 1))
+-    assert stand["offen"] == 1
+-    assert stand["drohend_cent"] == 100
++    assert stand == {"offen": 1, "festgesetzt_cent": 100, "drohend_cent": 100}

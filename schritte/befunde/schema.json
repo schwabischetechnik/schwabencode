@@ -1,0 +1,125 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "befunde",
+    "belegt",
+    "offen"
+  ],
+  "properties": {
+    "befunde": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fingerabdruck",
+          "status",
+          "linsen",
+          "beleg"
+        ],
+        "properties": {
+          "fingerabdruck": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "belegt",
+              "widerlegt",
+              "gewollt",
+              "unentschieden",
+              "vermutet",
+              "angenommen"
+            ]
+          },
+          "linsen": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "linse",
+                "urteil",
+                "beleg"
+              ],
+              "properties": {
+                "linse": {
+                  "enum": [
+                    "ausfuehrung",
+                    "absicht",
+                    "umgebung"
+                  ]
+                },
+                "urteil": {
+                  "type": "string"
+                },
+                "beleg": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "required": [
+                    "datei",
+                    "zeile",
+                    "zitat"
+                  ],
+                  "properties": {
+                    "datei": {
+                      "type": "string"
+                    },
+                    "zeile": {
+                      "type": "integer"
+                    },
+                    "zitat": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "beleg": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "aussage",
+              "ergebnis",
+              "anzahl",
+              "treffer"
+            ],
+            "properties": {
+              "aussage": {
+                "type": "string"
+              },
+              "ergebnis": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "anzahl": {
+                "type": "integer"
+              },
+              "treffer": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "belegt": {
+      "type": "integer"
+    },
+    "offen": {
+      "type": "integer"
+    }
+  }
+}

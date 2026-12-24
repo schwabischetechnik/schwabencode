@@ -1,0 +1,48 @@
+kennung = "erkundung"
+version = 1
+titel = "Erkundung des Bestands"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "je_frage"
+ueberlauf = "kuerzen"
+blind = []
+
+[modell]
+profil = "klein"
+temperatur = 0.0
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 600
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "issue_text"
+pflicht = true
+max_token = 4000
+
+[[paket]]
+quelle = "projektbeschreibung"
+pflicht = false
+max_token = 3000
+
+[[paket]]
+quelle = "treffer_suche"
+pflicht = false
+max_token = 6000
+
+[[frage]]
+kennung = "begriffe"
+text = "Nenne drei bis zwölf Suchbegriffe zur Aufgabe: Namen, Synonyme, englische und deutsche Schreibweise."
+quellen = [{ quelle = "issue_text", pflicht = true }, { quelle = "projektbeschreibung" }]
+felder = ["begriffe"]
+
+[[frage]]
+kennung = "bewertung"
+text = "Was gibt es zu dieser Aufgabe im Projekt schon? Stütze dich nur auf die gezeigten Suchtreffer."
+quellen = [{ quelle = "issue_text", pflicht = true }, { quelle = "treffer_suche", pflicht = true }]
+felder = ["treffer", "mechanismus_heute", "urteil", "suchumfang"]

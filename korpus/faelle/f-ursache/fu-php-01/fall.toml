@@ -1,0 +1,8 @@
+id = "fu-php-01"
+pruefart = "f-ursache"
+projekt = "kasse-php"
+kategorie = "randfall"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "euro() verliert das Vorzeichen bei Beträgen zwischen -0,99 € und 0, weil intdiv() dort 0 ergibt."

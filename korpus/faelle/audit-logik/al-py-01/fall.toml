@@ -1,0 +1,8 @@
+id = "al-py-01"
+pruefart = "audit-logik"
+projekt = "buecherei-py"
+kategorie = "logikfehler"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Umbau der Gebührenrechnung kappt mit max statt min: jede Verspätung kostet mindestens die Höchstgebühr."

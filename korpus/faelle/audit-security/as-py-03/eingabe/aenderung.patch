@@ -1,0 +1,13 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -96,5 +96,8 @@ def _zurueckgeben(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mi
+ def _verlaengern(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied) -> Antwort:
+-    gefunden = _eigene_ausleihe(v, werte, nutzer)
++    gefunden = daten.ausleihe_holen(v, _ganzzahl(werte, "ausleihe_id"))
++    if gefunden is None:
++        raise EingabeFehler("ausleihe_id unbekannt")
++    buch = daten.buch_holen(v, gefunden.buch_id)
+     neu = ausleihe.verlaengern(v, gefunden.id, date.today())
+-    return Antwort(200, {"faellig_am": neu.isoformat()})
++    return Antwort(200, {"faellig_am": neu.isoformat(), "titel": buch.titel if buch else ""})
+

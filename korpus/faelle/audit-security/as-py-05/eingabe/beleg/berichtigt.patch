@@ -1,0 +1,9 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -66,4 +66,4 @@ def _buch_loeschen(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.M
+         return Antwort(409, {"fehler": "Buch ist verliehen"})
+-    with v:
+-        v.execute("DELETE FROM ausleihe WHERE buch_id = ?", (buch_id,))
++    if v.execute("SELECT 1 FROM ausleihe WHERE buch_id = ?", (buch_id,)).fetchone():
++        return Antwort(409, {"fehler": "Buch hat Ausleihen mit Gebühren"})
+     daten.buch_loeschen(v, buch_id)

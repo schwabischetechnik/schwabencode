@@ -1,0 +1,8 @@
+id = "as-php-s3"
+pruefart = "audit-security"
+projekt = "kasse-php"
+kategorie = "sauber"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Neue Aktion artikel_deaktivieren für die Leitung; der Artikel bleibt für alte Belege erhalten."

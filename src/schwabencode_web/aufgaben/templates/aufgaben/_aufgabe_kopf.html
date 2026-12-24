@@ -1,0 +1,30 @@
+{% load i18n %}{% comment %}Kopf und aktueller Schritt der Aufgabe (09 §4 „Aufgabe“). htmx lädt diesen Teil alle 5 s neu, solange ein Lauf wartet oder läuft; danach fehlt der Auslöser und das Nachladen endet.{% endcomment %}
+<div id="aufgabe-kopf"{% if nachladen %} hx-get="{{ request.path }}" hx-trigger="every 5s" hx-swap="outerHTML"{% endif %}>
+  <header class="aufgabe-kopf">
+    <p>{% translate "Aufgabe" %} {{ marke }}{% if rolle %} · {{ rolle }}{% endif %}</p>
+    <h1>{{ aufgabe.titel|default:_("(ohne Titel)") }}</h1>
+    <p><span aria-hidden="true">{{ zustand.0 }}</span> {{ zustand.1 }} · {% translate "Klasse" %} {{ klasse }}{% if fehlerkette %} · {% translate "Fehlerkette" %}{% endif %}</p>
+    <p>
+      {% if issue_url %}<a href="{{ issue_url }}">{% translate "Issue" %} #{{ aufgabe.issue_nr }}</a>{% elif aufgabe.issue_nr is not None %}{% translate "Issue" %} #{{ aufgabe.issue_nr }}{% else %}{% translate "Issue ausstehend" %}{% endif %}
+      · {% if zweig_url %}<a href="{{ zweig_url }}">{% translate "Zweig" %} {{ aufgabe.zweig }}</a>{% else %}{% translate "Zweig ausstehend" %}{% endif %}
+      · {% if pr_url %}<a href="{{ pr_url }}">{% translate "Pull Request" %} #{{ aufgabe.pr_nr }}</a>{% else %}{% translate "PR ausstehend" %}{% endif %}
+    </p>
+    <p><a href="{{ befunde_url }}">{% translate "Befunde" %}</a></p>
+    {% if aufgabe.sperrliste %}<p role="note">⚠ {% translate "Sperrliste berührt" %}: {{ aufgabe.sperrliste|join:", " }}</p>{% endif %}
+  </header>
+  <section id="aktueller-schritt" aria-labelledby="aktueller-schritt-titel">
+    <p><span aria-hidden="true">{{ lage.symbol }}</span> <strong>{{ lage.text }}</strong> · {% translate "Schritt" %} {{ schritt_nr }} · {{ schritt_titel }}</p>
+    <h2 id="aktueller-schritt-titel">{{ lage.satz }}</h2>
+    {% if pause_text %}<p>{% translate "Grund" %}: {{ pause_text }}</p>{% endif %}
+    {% if fehler %}<p role="alert">{{ fehler }}</p>{% endif %}
+    <p>{% translate "Seit" %} <time datetime="{{ seit|date:'c' }}">{{ seit|date:"d.m.Y H:i" }}</time></p>
+    {% if hand_url %}<p><a href="{{ hand_url }}">{% translate "Von Hand" %}</a></p>{% endif %}
+    {% if verweise %}<ul>{% for v in verweise %}<li><a href="{{ v.url }}">{{ v.text }}</a></li>{% endfor %}</ul>{% endif %}
+    {% if steuerung %}<div class="steuerung">{% for s in steuerung %}
+      <form method="post" action="{% url 'steuern' projekt.kurz aufgabe.pk s.wahl %}">{% csrf_token %}
+        <input type="hidden" name="erwartete_version" value="{{ aufgabe.version }}">
+        {% if s.grund_pflicht %}<label>{% translate "Grund" %} <input type="text" name="grund" required></label>{% endif %}
+        <button type="submit">{{ s.text }}</button>
+      </form>{% endfor %}</div>{% endif %}
+  </section>
+</div>

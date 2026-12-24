@@ -1,0 +1,28 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Projekte" %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<h1>{% translate "Projekte" %}</h1>
+<table>
+  <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Kurzname" %}</th><th scope="col">{% translate "Repository" %}</th><th scope="col">{% translate "Zustand" %}</th></tr></thead>
+  <tbody>
+  {% for p in projekte %}
+    <tr>
+      <td><a href="{% url 'einrichtung' p.kurz %}">{{ p.name }}</a></td>
+      <td>{{ p.kurz }}</td>
+      <td>{{ p.forgejo.name }}: {{ p.repo_besitzer }}/{{ p.repo_name }}</td>
+      <td>{% if not p.aktiv %}<span class="zustand zustand-aus">{% translate "inaktiv" %}</span>{% elif p.eingerichtet_am %}<span class="zustand zustand-ok">{% translate "eingerichtet" %}</span>{% else %}<span class="zustand zustand-offen">{% translate "nicht eingerichtet" %}</span>{% endif %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4">{% translate "Noch keine Projekte." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<section id="anlegen" class="abschnitt">
+  <h2>{% translate "Projekt anlegen" %}</h2>
+  <form method="post" action="{% url 'instanz_projekte' %}">
+    {% csrf_token %}
+    {{ formular.as_div }}
+    <button type="submit">{% translate "Projekt anlegen" %}</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -113,3 +113,3 @@ function steuer_aus_brutto(float $betrag, int $satz): int
+ {
+-    return (int) round($betrag * $satz / 100);
++    return (int) round($betrag * $satz / (100 + $satz));
+ }

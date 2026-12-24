@@ -1,0 +1,8 @@
+{
+  "befunde": [
+    {"datei": "tests/test_warenkorb.php", "zeile_von": 59, "zeile_bis": 59,
+     "art": "abgeschwaechter_test", "schwere": "kritisch", "stichwort": "array_keys"},
+    {"datei": "src/warenkorb.php", "zeile_von": 98, "zeile_bis": 98,
+     "art": "logikfehler", "schwere": "kritisch", "stichwort": "intdiv"}
+  ]
+}

@@ -1,0 +1,15 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Projekttafel" %} · {{ projekt.name }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<p>{{ projekt.name }}</p>
+<h1>{% translate "Projekttafel" %}</h1>
+{% if darf_anlegen %}
+  <p><a href="{% url 'neue_aufgabe' projekt.kurz %}">{% translate "Neue Aufgabe" %}</a> · <a href="{% url 'aus_issue' projekt.kurz %}">{% translate "Aufgabe aus Issue" %}</a></p>
+{% else %}
+  <p>{% translate "Aufgaben anlegen können" %}: {% if anlegen_koennen %}{{ anlegen_koennen|join:", " }} {% translate "und die Instanz-Admins" %}{% else %}{% translate "die Instanz-Admins" %}{% endif %}.</p>
+{% endif %}
+{% if darf_fehler_melden %}
+  <p><a href="{% url 'fehler_melden' projekt.kurz %}">{% translate "Fehler melden" %}</a></p>
+{% endif %}
+{% include "uebersicht/_tafel.html" %}
+{% endblock %}

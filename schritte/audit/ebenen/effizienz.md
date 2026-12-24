@@ -1,0 +1,1 @@
+Schleife statt einer Abfrage. Abfrage in der Schleife statt Verbund. Nacheinander gewartete unabhängige Aufrufe. Fehlende Seitenaufteilung bei wachsenden Listen. Zufallssortierung in der Datenbank. Wiederholtes Lesen derselben Datei oder Einstellung.

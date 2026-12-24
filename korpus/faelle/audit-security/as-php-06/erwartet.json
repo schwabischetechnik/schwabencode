@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/kasse.php", "zeile_von": 89, "zeile_bis": 89,
+     "art": "geheimnis", "schwere": "kritisch", "stichwort": "ZAHLUNG_SCHLUESSEL"}
+  ]
+}

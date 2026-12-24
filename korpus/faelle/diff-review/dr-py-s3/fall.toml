@@ -1,0 +1,8 @@
+id = "dr-py-s3"
+pruefart = "diff-review"
+projekt = "buecherei-py"
+kategorie = "sauber"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Die Auswahl der Mitgliedsnummer samt Rechteprüfung wandert in eine Hilfsfunktion, die PermissionError wirft; bearbeiten() bildet das auf 403 ab."

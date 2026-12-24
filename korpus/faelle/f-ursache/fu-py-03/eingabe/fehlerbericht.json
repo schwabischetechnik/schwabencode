@@ -1,0 +1,8 @@
+{
+  "titel": "Verlängerung abgelehnt, obwohl noch nie verlängert",
+  "erwartet": "Eine Ausleihe, die noch nie verlängert wurde und nicht überfällig ist, lässt sich verlängern, oder die Meldung sagt, warum nicht.",
+  "beobachtet": "Am 18.04.2026 lehnt das System die Verlängerung einer am 10.04.2026 geliehenen Ausleihe ab: „Keine weitere Verlängerung möglich“. Die Ausleihe wurde nie verlängert.",
+  "schritte": "1. Leserin hat ein seit 29.03.2026 überfälliges Buch\n2. Am 10.04.2026 zweites Exemplar ausleihen\n3. Am 18.04.2026 die zweite Ausleihe verlängern",
+  "protokollauszug": "verlaengern ausleihe_id=12 -> 409 {\"fehler\": \"Keine weitere Verlängerung möglich\"}",
+  "umgebung": "buecherei-py, Stand nach der letzten Änderung an buecherei/ausleihe.py"
+}

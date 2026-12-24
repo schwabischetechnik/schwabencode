@@ -1,0 +1,7 @@
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -76,3 +76,4 @@ final class Warenkorb
+
++    /** Rabatt in Cent, abgerundet: Bruchteile eines Cents bleiben beim Händler. */
+     public function rabatt_cent(): int
+     {

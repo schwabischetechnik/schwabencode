@@ -1,0 +1,31 @@
+kennung = "chat-entwurf"
+version = 1
+titel = "Planungs-Chat: Entwurf der Aufgabe"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "keine"
+ueberlauf = "kuerzen"
+blind = []
+
+[modell]
+profil = "schreiber"
+temperatur = 0.2
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 600
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "chat"
+pflicht = true
+max_token = 8000
+
+[[paket]]
+quelle = "projektbeschreibung"
+pflicht = false
+max_token = 3000

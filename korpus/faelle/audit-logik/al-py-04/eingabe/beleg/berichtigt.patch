@@ -1,0 +1,9 @@
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -49,5 +49,5 @@ def zurueckgeben(v: sqlite3.Connection, ausleihe_id: int, heute: date) -> int:
+     daten.ausleihe_abschliessen(v, ausleihe_id, heute, gebuehr)
+-    return gebuehr
+     if daten.gebuehren_summe(v, ausleihe.mitglied_id) >= SPERRGRENZE_CENT:
+         daten.mitglied_sperren(v, ausleihe.mitglied_id, True)
++    return gebuehr
+

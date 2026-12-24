@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/kasse.php", "zeile_von": 34, "zeile_bis": 36,
+     "art": "fehlerbehandlung", "schwere": "warnung", "stichwort": "rollBack"}
+  ]
+}

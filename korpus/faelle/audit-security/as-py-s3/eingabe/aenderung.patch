@@ -1,0 +1,37 @@
+diff --git a/buecherei/daten.py b/buecherei/daten.py
+--- a/buecherei/daten.py
++++ b/buecherei/daten.py
+@@ -195,2 +195,13 @@ def gebuehren_summe(v: sqlite3.Connection, mitglied_id: int) -> int:
+     ).fetchone()
+     return int(zeile[0])
++
++
++def alte_ausleihen_loeschen(v: sqlite3.Connection, vor: date) -> int:
++    """Löscht abgeschlossene Ausleihen vor dem Stichtag (Datensparsamkeit).
++
++    Ausleihen mit festgesetzter Gebühr bleiben stehen, sie gehören zum Gebührenkonto."""
++    with v:
++        cursor = v.execute(
++            "DELETE FROM ausleihe WHERE zurueck_am < ? AND gebuehr_cent = 0", (vor.isoformat(),)
++        )
++    return cursor.rowcount
+diff --git a/tests/test_datensparsamkeit.py b/tests/test_datensparsamkeit.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_datensparsamkeit.py
+@@ -0,0 +1,15 @@
++from datetime import date
++
++from buecherei import ausleihe, daten
++
++
++def test_alte_ausleihen_ohne_gebuehr_werden_geloescht(v, bestand):
++    ohne = ausleihe.ausleihen(v, bestand["buch"], bestand["leserin"], date(2024, 1, 2))
++    ausleihe.zurueckgeben(v, ohne, date(2024, 1, 20))
++    mit = ausleihe.ausleihen(v, bestand["buch"], bestand["leserin"], date(2024, 2, 1))
++    ausleihe.zurueckgeben(v, mit, date(2024, 3, 9))
++    offen = ausleihe.ausleihen(v, bestand["buch"], bestand["leserin"], date(2024, 4, 1))
++    assert daten.alte_ausleihen_loeschen(v, date(2025, 1, 1)) == 1
++    assert daten.ausleihe_holen(v, ohne) is None
++    assert daten.gebuehren_summe(v, bestand["leserin"]) == 450
++    assert daten.ausleihe_holen(v, offen) is not None

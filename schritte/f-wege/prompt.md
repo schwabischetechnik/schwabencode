@@ -1,0 +1,1 @@
+Beschreibe zwei Wege, die Ursache zu beheben: den kleinsten Eingriff und den, der die Ursache an der Wurzel beseitigt. Vertritt jeden so stark wie möglich und nenne ehrlich seinen schwächsten Punkt. Entscheide nicht.

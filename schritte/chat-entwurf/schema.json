@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "art",
+    "titel",
+    "beschreibung",
+    "unteraufgaben",
+    "offene_punkte"
+  ],
+  "properties": {
+    "art": {
+      "enum": [
+        "aufgabe",
+        "epic"
+      ]
+    },
+    "titel": {
+      "type": "string"
+    },
+    "beschreibung": {
+      "type": "string"
+    },
+    "unteraufgaben": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "titel",
+          "beschreibung"
+        ],
+        "properties": {
+          "titel": {
+            "type": "string"
+          },
+          "beschreibung": {
+            "type": "string"
+          }
+        }
+      },
+      "maxItems": 12
+    },
+    "offene_punkte": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

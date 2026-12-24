@@ -1,0 +1,12 @@
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -11,3 +11,4 @@ MAX_VERLAENGERUNGEN = 2
+ MAX_AUSLEIHEN = 5
+ SPERRGRENZE_CENT = 1000
++MAHNLAUF_STICHTAG = date(2026, 5, 1)
+
+@@ -73,3 +74,3 @@ def konto(v: sqlite3.Connection, mitglied_id: int, heute: date) -> dict[str, int]:
+         "festgesetzt_cent": daten.gebuehren_summe(v, mitglied_id),
+-        "drohend_cent": gebuehren.offene_gebuehren_cent(offene, heute),
++        "drohend_cent": gebuehren.offene_gebuehren_cent(offene, MAHNLAUF_STICHTAG),
+     }

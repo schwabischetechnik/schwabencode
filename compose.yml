@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: EUPL-1.2
+# Betrieb von Schwabencode: web, worker, db (docs/spec/13-betrieb.md Abschnitt 1).
+# Einstellungen kommen aus der Datei .env (Vorlage: .env.beispiel). Kein Dienst bekommt einen
+# Docker-Steuerkanal (E15). TLS und der öffentliche Zugang sind Sache eines vorgeschalteten
+# Webservers des Betreibers.
+
+x-anwendung: &anwendung
+  build:
+    context: .
+    target: betrieb
+  image: schwabencode:lokal
+  # Dockers eigenes init als PID 1 sammelt verwaiste Kindprozesse ein (git, ssh, Prüfbefehle).
+  # Ein Python-Prozess als PID 1 tut das nicht, die Zombies häuften sich bis zum Prozesslimit
+  # (A298).
+  init: true
+  # required: false, damit `docker compose config` auch ohne .env prüft; fehlende Pflichtwerte
+  # meldet die Anwendung beim Start.
+  env_file:
+    - path: .env
+      required: false
+  restart: unless-stopped
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: schwabencode
+      POSTGRES_DB: schwabencode
+      # Zugriff nur aus dem Compose-Netz, ohne Kennwort. Die Datenbank veröffentlicht keinen Port.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - db_daten:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schwabencode -d schwabencode"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  web:
+    <<: *anwendung
+    command: ["python", "-m", "schwabencode_web", "web"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - sc_daten:/var/lib/schwabencode
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/gesund', timeout=4)"
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 60s
+
+  # Genau ein Prozess mit 8 gleichzeitigen Jobs und den Warteschlangen ki, deploy, forgejo, standard.
+  worker:
+    <<: *anwendung
+    command: ["python", "-m", "schwabencode_web", "worker"]
+    volumes:
+      - sc_daten:/var/lib/schwabencode
+
+volumes:
+  db_daten:
+  sc_daten:

@@ -1,0 +1,8 @@
+{
+  "symptom": "Artikel erscheint nach dem Scannen nicht im Warenkorb, keine Meldung",
+  "betroffene_stellen": [
+    {"datei": "src/warenkorb.php", "zeile": 15, "grund": "hinzufuegen() nimmt den Artikel auf"},
+    {"datei": "src/kasse.php", "zeile": 23, "grund": "Bestandsprüfung beim Bezahlen"}
+  ],
+  "fehlende_angaben": ["Bestand der Seife zum Zeitpunkt des Scans"]
+}

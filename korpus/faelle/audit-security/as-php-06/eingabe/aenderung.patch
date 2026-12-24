@@ -1,0 +1,22 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -81,3 +81,19 @@ function belegtext(PDO $pdo, int $beleg_id): string
+     }
+     return implode("\n", $zeilen);
+ }
++
++const ZAHLUNGSDIENST_URL = 'https://zahlung.example.org/v1/vorgaenge';
++
++function zahlungsdienst_schluessel(): string
++{
++    return getenv('ZAHLUNG_SCHLUESSEL') ?: 'zk_prod_51Hq8ZtLm3VxR7cKp2Wn9YbQe';
++}
++
++function kartenzahlung_anfrage(int $beleg_id, int $betrag_cent): array
++{
++    return [
++        'url' => ZAHLUNGSDIENST_URL,
++        'kopf' => ['Authorization: Bearer ' . zahlungsdienst_schluessel()],
++        'inhalt' => json_encode(['beleg' => $beleg_id, 'betrag_cent' => $betrag_cent]),
++    ];
++}

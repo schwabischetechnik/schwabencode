@@ -1,0 +1,62 @@
+[
+  {
+    "ueberlegung": "Ich lese den Rechner.",
+    "werkzeug": "lesen",
+    "argumente": {
+      "pfad": "rechner/__init__.py",
+      "ab_zeile": 1,
+      "zeilen": 80,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Ich schließe n in die Summe ein.",
+    "werkzeug": "aendern",
+    "argumente": {
+      "pfad": "rechner/__init__.py",
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": "    return sum(range(1, n))\n",
+      "neu": "    return sum(range(1, n + 1))\n",
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Ich führe den Beweis aus.",
+    "werkzeug": "ausfuehren",
+    "argumente": {
+      "pfad": null,
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": "test",
+      "befehlsargumente": [],
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Der Beweis ist grün.",
+    "werkzeug": "fertig",
+    "argumente": {
+      "pfad": null,
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": "Zählfehler behoben."
+    }
+  }
+]

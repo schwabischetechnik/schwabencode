@@ -1,0 +1,46 @@
+kennung = "plankorrektur"
+version = 1
+titel = "Plankorrektur"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "keine"
+ueberlauf = "kuerzen"
+blind = []
+
+[modell]
+profil = "schreiber"
+temperatur = 0.2
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 1800
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "plan"
+pflicht = true
+max_token = 6000
+
+[[paket]]
+quelle = "befunde_belegt"
+pflicht = true
+max_token = 4000
+
+[[paket]]
+quelle = "entscheidungen"
+pflicht = true
+max_token = 2000
+
+[[paket]]
+quelle = "zurueckweisung"
+pflicht = true
+max_token = 1000
+
+[[paket]]
+quelle = "dateien_aus_plan"
+pflicht = false
+max_token = 8000

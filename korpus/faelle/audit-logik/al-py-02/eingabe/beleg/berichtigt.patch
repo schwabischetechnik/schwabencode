@@ -1,0 +1,7 @@
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -19,3 +19,3 @@ class AusleihFehler(Exception):
+ def _platz_frei(offene: list[daten.Ausleihe]) -> bool:
+-    return len(offene) <= MAX_AUSLEIHEN
++    return len(offene) < MAX_AUSLEIHEN
+

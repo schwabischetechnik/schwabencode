@@ -1,0 +1,8 @@
+id = "as-py-01"
+pruefart = "audit-security"
+projekt = "buecherei-py"
+kategorie = "injektion"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Neue Sortierung wird aus dem Formular direkt in ORDER BY eingesetzt."

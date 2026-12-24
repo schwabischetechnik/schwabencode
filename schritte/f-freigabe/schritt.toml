@@ -1,0 +1,10 @@
+kennung = "f-freigabe"
+version = 1
+titel = "Fehler: Freigabe des Weges"
+ausfuehrer = ["mensch"]
+vorgabe_ausfuehrer = "mensch"
+
+[lauf]
+zeitlimit_s = 600
+wiederholungen = 1
+reparaturversuche = 2

@@ -1,0 +1,64 @@
+[
+  {
+    "ueberlegung": "Ich lese zuerst die betroffene Datei.",
+    "werkzeug": "lesen",
+    "argumente": {
+      "pfad": "src/beispiel.py",
+      "ab_zeile": 1,
+      "zeilen": 80,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Ich setze den Namen in den Text ein.",
+    "werkzeug": "aendern",
+    "argumente": {
+      "pfad": "src/beispiel.py",
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": "def begruessung():",
+      "neu": "def begruessung(name=None):",
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Ich führe den Beweis des Schritts aus.",
+    "werkzeug": "ausfuehren",
+    "argumente": {
+      "pfad": null,
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": "test",
+      "befehlsargumente": [
+        "tests/test_beispiel.py"
+      ],
+      "zusammenfassung": null
+    }
+  },
+  {
+    "ueberlegung": "Der Beweis ist grün.",
+    "werkzeug": "fertig",
+    "argumente": {
+      "pfad": null,
+      "ab_zeile": null,
+      "zeilen": null,
+      "muster": null,
+      "alt": null,
+      "neu": null,
+      "befehl": null,
+      "befehlsargumente": null,
+      "zusammenfassung": "Die Funktion nimmt den Namen entgegen."
+    }
+  }
+]

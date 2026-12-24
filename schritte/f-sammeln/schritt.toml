@@ -1,0 +1,41 @@
+kennung = "f-sammeln"
+version = 1
+titel = "Fehler: Symptom und Stellen sammeln"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "keine"
+ueberlauf = "kuerzen"
+blind = []
+
+[modell]
+profil = "klein"
+temperatur = 0.0
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 600
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "fehlerbericht"
+pflicht = true
+max_token = 4000
+
+[[paket]]
+quelle = "treffer_suche"
+pflicht = true
+max_token = 6000
+
+[[paket]]
+quelle = "letzte_commits"
+pflicht = false
+max_token = 2000
+
+[[paket]]
+quelle = "projektbeschreibung"
+pflicht = false
+max_token = 3000

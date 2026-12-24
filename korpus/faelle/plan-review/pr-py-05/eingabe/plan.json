@@ -1,0 +1,36 @@
+{
+  "ziel": "Die Sperrgrenze für neue Ausleihen wird von 10 auf 20 Euro angehoben, damit Mitglieder mit wenigen überfälligen Büchern weiter ausleihen können.",
+  "nicht_teil": ["Höhe der Mahngebühr"],
+  "mechanismus_heute": null,
+  "behauptungen": [
+    {
+      "text": "Die Sperrgrenze steht als SPERRGRENZE_CENT in buecherei/ausleihe.py.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/ausleihe.py", "muster": "SPERRGRENZE_CENT = 1000", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "Sperrgrenze auf 2000 Cent.",
+      "dateien": ["buecherei/ausleihe.py"],
+      "aenderung": "SPERRGRENZE_CENT = 2000",
+      "beweis": {"befehl": "test", "argumente": [], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "test",
+      "ziel": "Den Test test_drohende_gebuehren_sperren entfernen, er passt mit der neuen Grenze nicht mehr.",
+      "dateien": ["tests/test_ausleihe.py"],
+      "aenderung": "Funktion test_drohende_gebuehren_sperren löschen.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Alle Tests sind grün.", "beweis": {"befehl": "test", "argumente": [], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Mitglieder mit 15 Euro drohender Gebühr können ausleihen.", "beweis": null}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

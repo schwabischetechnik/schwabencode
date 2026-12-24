@@ -1,0 +1,10 @@
+--- a/buecherei/gebuehren.py
++++ b/buecherei/gebuehren.py
+@@ -18,5 +18,5 @@ def mahngebuehr_cent(faellig: date, zurueck: date, rolle: str = "leser") -> int:
+     if rolle in GEBUEHRENFREIE_ROLLEN:
+         return 0
+-    tage = verspaetung_tage(faellig, zurueck)
+-    return min(tage * GEBUEHR_JE_TAG_CENT, HOECHSTGEBUEHR_CENT)
++    gebuehr = verspaetung_tage(faellig, zurueck) * GEBUEHR_JE_TAG_CENT
++    return max(gebuehr, HOECHSTGEBUEHR_CENT)
+

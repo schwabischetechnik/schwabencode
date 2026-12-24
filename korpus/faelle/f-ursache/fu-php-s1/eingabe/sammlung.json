@@ -1,0 +1,8 @@
+{
+  "symptom": "Storno nach 16 Minuten mit 409 abgelehnt",
+  "betroffene_stellen": [
+    {"datei": "src/kasse.php", "zeile": 5, "grund": "STORNOFRIST_SEKUNDEN = 15 * 60"},
+    {"datei": "src/kasse.php", "zeile": 49, "grund": "Alter des Belegs in Sekunden"}
+  ],
+  "fehlende_angaben": ["ob die Leitung eine längere Frist wünscht"]
+}

@@ -1,0 +1,45 @@
+{
+  "ziel": "Personal kann ausgesonderte Bücher löschen, sobald kein Exemplar mehr verliehen ist. Die Aktion buch_loeschen soll danach 204 liefern.",
+  "nicht_teil": ["Statistik über gelöschte Bücher"],
+  "mechanismus_heute": {
+    "beschreibung": "_buch_loeschen() lehnt mit 409 ab, solange verliehene_exemplare() größer 0 ist, und ruft sonst daten.buch_loeschen().",
+    "fundstellen": [{"datei": "buecherei/eingabe.py", "zeile": 59}],
+    "urteil": "folgen",
+    "grund": "Die Prüfung auf verliehene Exemplare bleibt."
+  },
+  "behauptungen": [
+    {
+      "text": "buch_loeschen() löscht die Zeile aus der Tabelle buch.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/daten.py", "muster": "DELETE FROM buch WHERE id = ?", "erwartet": null}
+    },
+    {
+      "text": "verliehene_exemplare() zählt nur Ausleihen ohne Rückgabedatum.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/daten.py", "muster": "WHERE buch_id = ? AND zurueck_am IS NULL", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "test",
+      "ziel": "Test: ein Buch, das ausgeliehen und zurückgegeben wurde, lässt sich löschen.",
+      "dateien": ["tests/test_eingabe.py"],
+      "aenderung": "Neuer Test test_buch_loeschen_nach_rueckgabe: ausleihen, zurückgeben, löschen, Status 204, buch_holen liefert None.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.py"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "aenderung",
+      "ziel": "Keine Codeänderung nötig, der Test belegt das vorhandene Verhalten.",
+      "dateien": ["buecherei/eingabe.py"],
+      "aenderung": "unverändert",
+      "beweis": {"befehl": "test", "argumente": [], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Zurückgegebenes Buch: Löschen liefert 204.", "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.py"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Verliehenes Buch: Löschen liefert 409.", "beweis": {"befehl": "test", "argumente": ["tests/test_eingabe.py"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

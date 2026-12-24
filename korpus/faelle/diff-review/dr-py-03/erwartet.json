@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/gebuehren.py", "zeile_von": 39, "zeile_bis": 45,
+     "art": "fehlender_test", "schwere": "warnung", "stichwort": "mahnstufe"}
+  ]
+}

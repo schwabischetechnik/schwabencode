@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/warenkorb.php", "zeile_von": 79, "zeile_bis": 80,
+     "art": "logikfehler", "schwere": "kritisch", "stichwort": "intdiv"}
+  ]
+}

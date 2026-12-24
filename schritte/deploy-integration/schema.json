@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "umgebung",
+    "commit",
+    "vorpruefungen",
+    "deploy_exit",
+    "smoke_exit",
+    "bestanden"
+  ],
+  "properties": {
+    "umgebung": {
+      "type": "string"
+    },
+    "commit": {
+      "type": "string"
+    },
+    "vorpruefungen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "bestanden",
+          "sperrend",
+          "text"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "bestanden": {
+            "type": "boolean"
+          },
+          "sperrend": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "deploy_exit": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "smoke_exit": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "bestanden": {
+      "type": "boolean"
+    }
+  }
+}

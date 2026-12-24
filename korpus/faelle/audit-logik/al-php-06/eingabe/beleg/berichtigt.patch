@@ -1,0 +1,9 @@
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -54,3 +54,6 @@ final class Warenkorb
+         }
++        if ($menge < 1 || $menge > HOECHSTMENGE) {
++            throw new InvalidArgumentException('Menge außerhalb des erlaubten Bereichs');
++        }
+         $this->positionen[$artikel_id]['menge'] = $menge;
+     }

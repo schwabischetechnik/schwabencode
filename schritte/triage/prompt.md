@@ -1,0 +1,1 @@
+Ordne die Aufgabe ein. `trivial`: eine vorhandene Datei, höchstens 20 Zeilen, eindeutig, umkehrbar. `normal`: mehrere Dateien oder gemeinsam genutzter Code. `gross`: Daten, Berechtigungen, Zahlung, Auslieferung, Abhängigkeiten, Geheimnisse oder eine unklare Anforderung. Im Zweifel die höhere Klasse.

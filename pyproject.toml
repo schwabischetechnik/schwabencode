@@ -1,0 +1,58 @@
+[project]
+name = "schwabencode"
+version = "1.1.0"
+description = "Schwabencode: der Code-Guardian-Ablauf als eigenständige Anwendung mit lokaler KI"
+requires-python = ">=3.13"
+license = { text = "EUPL-1.2" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+# Ohne --strict-markers fiele ein Tippfehler in einer Marke nicht auf. Das Testprojekt (12 §3) hat
+# eigene Tests für seine Sandbox; die eigene Suite sammelt sie nicht ein.
+addopts = "--strict-markers -p no:cacheprovider --ignore=tests/hilfen/testprojekt"
+# Testeinstellungen setzen die Pflichtvariablen aus 01 §7 mit Zufallsschlüsseln (A414).
+DJANGO_SETTINGS_MODULE = "tests.hilfen.web_einstellungen"
+markers = [
+    "db: braucht PostgreSQL (Dienst db aus compose.test.yml)",
+    "e2e: braucht alle Dienste aus compose.test.yml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = [".claude", ".goals", "docs", ".code-guardian-evidence"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Von makemigrations erzeugt: lange Hilfetexte aus Django (AbstractUser) bleiben wörtlich.
+"src/schwabencode_web/*/migrations/*.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+mypy_path = "src"
+explicit_package_bases = true
+plugins = ["mypy_django_plugin.main"]
+
+[tool.django-stubs]
+django_settings_module = "tests.hilfen.web_einstellungen"
+
+# A24: types-jsonschema ist verworfen (Entscheidung des Eigentümers, 08.12.2026). Nur dieses eine
+# Modul bleibt ohne Typen; der Kern läuft weiter unter --strict.
+[[tool.mypy.overrides]]
+module = "jsonschema.*"
+ignore_missing_imports = true
+
+[tool.coverage.run]
+branch = true
+source = ["schwabencode_kern"]
+
+[tool.coverage.report]
+fail_under = 85
+
+# Kommandozeile für Messung und Korpus (docs/spec/11). Im Abbild ruft ein Startskript dasselbe auf
+# (Dockerfile, Stufe basis), weil das Paket dort nicht installiert wird.
+[project.scripts]
+schwabencode = "schwabencode_kern.cli:main"

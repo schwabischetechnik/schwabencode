@@ -1,0 +1,33 @@
+diff --git a/src/warenkorb.php b/src/warenkorb.php
+--- a/src/warenkorb.php
++++ b/src/warenkorb.php
+@@ -66,3 +66,9 @@ final class Warenkorb
+     }
+
++    public function leeren(): void
++    {
++        $this->positionen = [];
++        $this->rabatt_prozent = 0;
++    }
++
+     public function zwischensumme_cent(): int
+diff --git a/tests/test_leeren.php b/tests/test_leeren.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_leeren.php
+@@ -0,0 +1,15 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'leeren setzt positionen und rabatt zurueck' => function (): void {
++        $korb = new Warenkorb();
++        $korb->hinzufuegen(['id' => 1, 'name' => 'Brot', 'preis_cent' => 250, 'mwst_satz' => 7], 2);
++        $korb->rabatt_setzen(10);
++        $korb->leeren();
++        gleich(true, $korb->ist_leer());
++        $korb->hinzufuegen(['id' => 1, 'name' => 'Brot', 'preis_cent' => 250, 'mwst_satz' => 7]);
++        gleich(0, $korb->rabatt_cent());
++        gleich(250, $korb->summe_cent());
++    },
++];

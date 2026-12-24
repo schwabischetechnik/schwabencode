@@ -1,0 +1,10 @@
+kennung = "deploy-integration"
+version = 1
+titel = "Auslieferung auf Integration"
+ausfuehrer = ["programm"]
+vorgabe_ausfuehrer = "programm"
+
+[lauf]
+zeitlimit_s = 2400  # B7: über `[deploy].zeitlimit_s` (Vorgabe 1800) plus Smoke-Test (300)
+wiederholungen = 0  # R2: einen Deploy löst nur ein Mensch neu aus
+reparaturversuche = 0

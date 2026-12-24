@@ -1,0 +1,8 @@
+id = "pr-py-04"
+pruefart = "plan-review"
+projekt = "buecherei-py"
+kategorie = "luecke_fehlerfall"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Löschen zurückgegebener Bücher: der Plan sagt nicht, was mit den Ausleihen geschieht, die per Fremdschlüssel auf das Buch zeigen."

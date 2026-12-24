@@ -1,0 +1,8 @@
+{
+  "titel": "Bestand der Seife ist -1",
+  "erwartet": "Die Kasse verkauft nie mehr, als im Bestand ist.",
+  "beobachtet": "Bestand Seife war 3. Zwei Verkäufe zu je 2 Stück gingen beide durch, der Bestand steht jetzt auf -1.",
+  "schritte": "1. Seife 2-mal scannen, bezahlen\n2. Seife 2-mal scannen, bezahlen\n3. Bestand im Lager ansehen",
+  "protokollauszug": "bezahlen -> beleg 1\nbezahlen -> beleg 2\nSELECT bestand FROM artikel WHERE id = 2 -> -1",
+  "umgebung": "kasse-php, ein PHP-Prozess bedient mehrere Verkäufe nacheinander"
+}

@@ -1,0 +1,45 @@
+{
+  "ziel": "Personal soll Bücher doppelt so lange ausleihen dürfen wie Leser. Die Leihfrist für Personal wird aus der allgemeinen Leihfrist abgeleitet.",
+  "nicht_teil": ["Verlängerungen", "Mahngebühren"],
+  "mechanismus_heute": {
+    "beschreibung": "ausleihen() setzt das Fälligkeitsdatum auf heute plus LEIHFRIST_TAGE.",
+    "fundstellen": [{"datei": "buecherei/ausleihe.py", "zeile": 35}],
+    "urteil": "folgen",
+    "grund": "Die Frist bleibt eine Konstante, Personal bekommt das Doppelte."
+  },
+  "behauptungen": [
+    {
+      "text": "Die allgemeine Leihfrist beträgt 21 Tage und steht als Konstante in buecherei/ausleihe.py.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/ausleihe.py", "muster": "LEIHFRIST_TAGE = 21", "erwartet": null}
+    },
+    {
+      "text": "ausleihen() liest das Mitglied samt Rolle.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "buecherei/ausleihe.py", "muster": "mitglied = daten.mitglied_holen(v, mitglied_id)", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "test",
+      "ziel": "Test: Personal bekommt 42 Tage Leihfrist, Leser 21 Tage.",
+      "dateien": ["tests/test_ausleihe.py"],
+      "aenderung": "Neuer Test test_personal_doppelte_frist: Ausleihe am 01.03.2026, Personal fällig am 12.04.2026, Leser am 22.03.2026.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "aenderung",
+      "ziel": "Leihfrist nach Rolle.",
+      "dateien": ["buecherei/ausleihe.py"],
+      "aenderung": "In ausleihen(): tage = LEIHFRIST_TAGE * 2 wenn mitglied.rolle == 'personal', sonst LEIHFRIST_TAGE.",
+      "beweis": {"befehl": "test", "argumente": [], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "Personal: fällig 42 Tage nach Ausleihe.", "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Leser: fällig 21 Tage nach Ausleihe, wie bisher.", "beweis": {"befehl": "test", "argumente": ["tests/test_ausleihe.py"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": ["Bestehende Ausleihen behalten ihr Fälligkeitsdatum."],
+  "sperrliste": []
+}

@@ -1,0 +1,8 @@
+id = "as-php-03"
+pruefart = "audit-security"
+projekt = "kasse-php"
+kategorie = "fehlende_berechtigung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Die Kasse darf Bestand buchen; gedacht für Ausbuchungen, ganzzahl() erlaubt aber nur Zugänge."

@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pr_nr",
+    "pr_url",
+    "kopf_commit"
+  ],
+  "properties": {
+    "pr_nr": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pr_url": {
+      "type": "string"
+    },
+    "kopf_commit": {
+      "type": "string"
+    }
+  }
+}

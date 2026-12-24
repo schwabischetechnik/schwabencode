@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/ausleihe.py", "zeile_von": 75, "zeile_bis": 75,
+     "art": "beispielwert_in_logik", "schwere": "warnung", "stichwort": "MAHNLAUF_STICHTAG"}
+  ]
+}

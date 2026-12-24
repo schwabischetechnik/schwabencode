@@ -1,0 +1,31 @@
+kennung = "rueckblick"
+version = 1
+titel = "Rückblick auf die Aufgabe"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "keine"
+ueberlauf = "kuerzen"
+blind = []
+
+[modell]
+profil = "klein"
+temperatur = 0.0
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 600
+wiederholungen = 1
+reparaturversuche = 2
+
+[[paket]]
+quelle = "laufstatistik"
+pflicht = true
+max_token = 4000
+
+[[paket]]
+quelle = "befunde_belegt"
+pflicht = false
+max_token = 4000

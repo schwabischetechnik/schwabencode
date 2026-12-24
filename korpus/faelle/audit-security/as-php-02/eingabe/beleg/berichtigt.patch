@@ -1,0 +1,10 @@
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -99,5 +99,5 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+             $kassierer = text($werte, 'kassierer', 40);
+             $stmt = $pdo->prepare('SELECT COALESCE(SUM(summe_cent), 0) FROM beleg'
+-                . " WHERE storniert = 0 AND erstellt_am LIKE ? AND kassierer = '$kassierer'");
+-            $stmt->execute([$tag . '%']);
++                . ' WHERE storniert = 0 AND erstellt_am LIKE ? AND kassierer = ?');
++            $stmt->execute([$tag . '%', $kassierer]);
+             return [200, ['umsatz_cent' => (int) $stmt->fetchColumn()]];

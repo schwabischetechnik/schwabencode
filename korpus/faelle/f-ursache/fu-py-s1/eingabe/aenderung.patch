@@ -1,0 +1,7 @@
+--- a/buecherei/gebuehren.py
++++ b/buecherei/gebuehren.py
+@@ -8,3 +8,4 @@ GEBUEHR_JE_TAG_CENT = 50
+ HOECHSTGEBUEHR_CENT = 1500
++# Benutzungsordnung § 7: Beschäftigte der Bücherei zahlen keine Mahngebühren.
+ GEBUEHRENFREIE_ROLLEN = frozenset({"personal"})
+

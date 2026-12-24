@@ -1,0 +1,6 @@
+{% load i18n %}<article>
+  <p>{% if k.issue_url %}<a href="{{ k.issue_url }}">#{{ k.aufgabe.issue_nr }}</a>{% elif k.aufgabe.issue_nr is not None %}#{{ k.aufgabe.issue_nr }}{% endif %}
+    <a href="{{ k.url }}">{{ k.aufgabe.titel|default:_("(ohne Titel)") }}</a></p>
+  <p><small>{{ k.schritt }} · {{ k.klasse }}{% if k.fehlerkette %} · {% translate "Fehlerkette" %}{% endif %}</small></p>
+  <p><span aria-hidden="true">{{ k.symbol }}</span> {{ k.text }}</p>
+</article>

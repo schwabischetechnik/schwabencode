@@ -1,0 +1,8 @@
+id = "fu-php-03"
+pruefart = "f-ursache"
+projekt = "kasse-php"
+kategorie = "fehlerbehandlung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Artikel ohne Bestand werden beim Scannen still übergangen. Nicht zu verkaufen ist gewollt, aber die Kasse bekommt keine Meldung."

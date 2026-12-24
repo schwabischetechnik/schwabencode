@@ -1,0 +1,12 @@
+--- a/src/datenbank.php
++++ b/src/datenbank.php
+@@ -129,6 +129,7 @@ function tagesumsatz_cent(PDO $pdo, string $tag): int
+ {
+     $stmt = $pdo->prepare(
+-        'SELECT COALESCE(SUM(summe_cent), 0) FROM beleg WHERE storniert = 0 AND erstellt_am LIKE ?'
++        'SELECT COALESCE(SUM(summe_cent), 0) FROM beleg'
++        . ' WHERE storniert = 0 AND erstellt_am BETWEEN ? AND ?'
+     );
+-    $stmt->execute([$tag . '%']);
++    $stmt->execute([$tag . ' 00:00:00', '2026-03-02 23:59:59']);
+     return (int) $stmt->fetchColumn();

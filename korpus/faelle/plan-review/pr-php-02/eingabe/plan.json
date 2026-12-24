@@ -1,0 +1,53 @@
+{
+  "ziel": "beleg_holen() lädt künftig nur den Belegkopf; die Positionen holt eine neue Funktion positionen_holen(). Das spart die zweite Abfrage dort, wo nur der Kopf gebraucht wird.",
+  "nicht_teil": ["Schema der Tabellen"],
+  "mechanismus_heute": {
+    "beschreibung": "beleg_holen() liest den Beleg und hängt die Positionen unter dem Schlüssel positionen an.",
+    "fundstellen": [{"datei": "src/datenbank.php", "zeile": 109}],
+    "urteil": "abweichen",
+    "grund": "Die meisten Aufrufer brauchen nur den Kopf."
+  },
+  "behauptungen": [
+    {
+      "text": "beleg_holen() ist in src/datenbank.php definiert.",
+      "pruefung": {"art": "muster_vorhanden", "pfad": "src/datenbank.php", "muster": "function beleg_holen(PDO $pdo, int $id): ?array", "erwartet": null}
+    },
+    {
+      "text": "eingabe.php liest aus dem Beleg nur id und kassierer.",
+      "pruefung": {"art": "muster_fehlt", "pfad": "src/eingabe.php", "muster": "['positionen']", "erwartet": null}
+    }
+  ],
+  "schritte": [
+    {
+      "nr": 1,
+      "art": "aenderung",
+      "ziel": "beleg_holen() ohne Positionen, neue Funktion positionen_holen(PDO $pdo, int $beleg_id): array.",
+      "dateien": ["src/datenbank.php"],
+      "aenderung": "Zweite Abfrage aus beleg_holen() in positionen_holen() verschieben.",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 2,
+      "art": "aenderung",
+      "ziel": "belegtext() holt die Positionen selbst.",
+      "dateien": ["src/kasse.php"],
+      "aenderung": "In belegtext(): foreach (positionen_holen($pdo, $beleg_id) as $p).",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    },
+    {
+      "nr": 3,
+      "art": "test",
+      "ziel": "Test 'bezahlen bucht bestand ab' zählt die Positionen über positionen_holen().",
+      "dateien": ["tests/test_kasse.php"],
+      "aenderung": "count(positionen_holen($pdo, $beleg)) statt count(beleg_holen(...)['positionen']).",
+      "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}
+    }
+  ],
+  "akzeptanzkriterien": [
+    {"nr": 1, "text": "beleg_holen() liefert keinen Schlüssel positionen mehr.", "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}},
+    {"nr": 2, "text": "Der Belegtext ist unverändert.", "beweis": {"befehl": "test", "argumente": ["tests/test_kasse.php"], "erwartet": "gruen"}}
+  ],
+  "offene_entscheidungen": [],
+  "risiken": [],
+  "sperrliste": []
+}

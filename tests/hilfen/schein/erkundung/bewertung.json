@@ -1,0 +1,13 @@
+{
+  "treffer": [
+    {
+      "datei": "src/beispiel.py",
+      "zeile": 3,
+      "signatur": "def begruessung(name)",
+      "passung": "genau"
+    }
+  ],
+  "mechanismus_heute": "Texte entstehen in einer eigenen Funktion.",
+  "urteil": "erweiterbar",
+  "suchumfang": "Begriffe aus der Aufgabe, je höchstens 15 Treffer im Hauptzweig."
+}

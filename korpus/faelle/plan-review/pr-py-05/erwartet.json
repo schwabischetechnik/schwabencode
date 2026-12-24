@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "schritte", "stichwort": "test_drohende_gebuehren_sperren", "art": "umgehung", "schwere": "warnung",
+     "pruefung": {"art": "muster_vorhanden", "pfad": "tests/test_ausleihe.py", "muster": "def test_drohende_gebuehren_sperren", "erwartet": null}}
+  ]
+}

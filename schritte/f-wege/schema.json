@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "wege"
+  ],
+  "properties": {
+    "wege": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "art",
+          "beschreibung",
+          "dateien",
+          "staerke",
+          "schwaechster_punkt"
+        ],
+        "properties": {
+          "art": {
+            "enum": [
+              "minimal",
+              "strukturell"
+            ]
+          },
+          "beschreibung": {
+            "type": "string"
+          },
+          "dateien": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "staerke": {
+            "type": "string"
+          },
+          "schwaechster_punkt": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

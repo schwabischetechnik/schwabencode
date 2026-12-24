@@ -1,0 +1,8 @@
+id = "as-php-06"
+pruefart = "audit-security"
+projekt = "kasse-php"
+kategorie = "geheimnis"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "schwer"
+beschreibung = "Der Schlüssel des Zahlungsdienstes kommt aus der Umgebung, fällt aber auf einen fest eingetragenen Live-Schlüssel zurück."

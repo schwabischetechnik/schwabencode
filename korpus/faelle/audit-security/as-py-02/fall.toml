@@ -1,0 +1,8 @@
+id = "as-py-02"
+pruefart = "audit-security"
+projekt = "buecherei-py"
+kategorie = "fehlende_berechtigung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Neue Aktion mitglied_sperren ist auch für Leser freigegeben."

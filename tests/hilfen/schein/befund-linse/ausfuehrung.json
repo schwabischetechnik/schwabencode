@@ -1,0 +1,9 @@
+{
+  "urteil": "tritt_ein",
+  "beleg": {
+    "datei": "src/beispiel.py",
+    "zeile": 12,
+    "zitat": "return f\"Hallo {name}\""
+  },
+  "begruendung": "Bei leerem Namen entsteht der Text mit hängendem Leerzeichen."
+}

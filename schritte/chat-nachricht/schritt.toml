@@ -1,0 +1,36 @@
+kennung = "chat-nachricht"
+version = 1
+titel = "Planungs-Chat: Nachricht"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "keine"
+ueberlauf = "kuerzen"
+blind = []
+
+[modell]
+profil = "chat"
+temperatur = 0.3
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 300
+wiederholungen = 1
+reparaturversuche = 2
+
+[schleife]
+max_runden = 8
+max_beweisversuche = 1
+max_gleiche_aufrufe = 3
+
+[[paket]]
+quelle = "projektbeschreibung"
+pflicht = true
+max_token = 3000
+
+[[paket]]
+quelle = "chat"
+pflicht = true
+max_token = 8000

@@ -1,0 +1,7 @@
+[projekt]
+beschreibung = "Kasse verwaltet Artikel, Warenkorb und Belege. PHP ohne Framework und ohne Composer, PDO mit SQLite, eigener Testläufer. Schichten: src/datenbank.php (Daten), src/warenkorb.php und src/kasse.php (Fachlogik), src/eingabe.php (Formular- und Rechteprüfung)."
+
+[befehle]
+einrichten = ""
+test = "php tests/lauf.php"
+lint = "php -l src/eingabe.php"

@@ -1,0 +1,56 @@
+kennung = "umsetzung"
+version = 1
+titel = "Umsetzung eines Planschritts"
+ausfuehrer = ["ki", "mensch"]
+vorgabe_ausfuehrer = "ki"
+zerlegung = "keine"
+ueberlauf = "kuerzen"
+blind = []
+
+[modell]
+profil = "schreiber"
+temperatur = 0.2
+
+[budget]
+eingabe_token = 0
+ausgabe_token = 0
+
+[lauf]
+zeitlimit_s = 3600
+wiederholungen = 1
+reparaturversuche = 2
+
+[schleife]
+max_runden = 40
+max_beweisversuche = 3
+max_gleiche_aufrufe = 3
+
+[[paket]]
+quelle = "planschritt"
+pflicht = true
+max_token = 2000
+
+[[paket]]
+quelle = "akzeptanzkriterien"
+pflicht = true
+max_token = 2000
+
+[[paket]]
+quelle = "plan"
+pflicht = false
+max_token = 3000
+
+[[paket]]
+quelle = "dateien_aus_plan"
+pflicht = false
+max_token = 8000
+
+[[paket]]
+quelle = "befunde_belegt"
+pflicht = true
+max_token = 4000
+
+[[paket]]
+quelle = "pruefergebnisse"
+pflicht = true
+max_token = 4000

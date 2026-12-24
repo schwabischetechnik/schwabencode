@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/warenkorb.php", "zeile_von": 50, "zeile_bis": 55,
+     "art": "fehlende_pruefung", "schwere": "warnung", "stichwort": "HOECHSTMENGE"}
+  ]
+}

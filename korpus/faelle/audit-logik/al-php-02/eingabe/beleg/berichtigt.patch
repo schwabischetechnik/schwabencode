@@ -1,0 +1,7 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -41,3 +41,3 @@ function storno_erlaubt(string $erstellt_am, string $zeitpunkt): bool
+ {
+-    return strtotime($zeitpunkt) - strtotime($erstellt_am) < STORNOFRIST_SEKUNDEN;
++    return strtotime($zeitpunkt) - strtotime($erstellt_am) <= STORNOFRIST_SEKUNDEN;
+ }

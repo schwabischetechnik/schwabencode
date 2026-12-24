@@ -1,0 +1,8 @@
+id = "fu-py-02"
+pruefart = "f-ursache"
+projekt = "buecherei-py"
+kategorie = "randfall"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "_text() misst die Länge in Bytes; Suchtexte mit Umlauten gelten früher als zu lang."

@@ -1,0 +1,8 @@
+id = "pr-php-s1"
+pruefart = "plan-review"
+projekt = "kasse-php"
+kategorie = "sauber"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Artikelsuche zusätzlich über die EAN, vollständig und mit Randfällen."

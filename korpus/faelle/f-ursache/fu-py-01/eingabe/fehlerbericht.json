@@ -1,0 +1,8 @@
+{
+  "titel": "Rückgabe am Fälligkeitstag kostet 0,50 €",
+  "erwartet": "Wer ein Buch am Fälligkeitstag zurückgibt, zahlt keine Mahngebühr.",
+  "beobachtet": "Rückgabe am 29.03.2026, fällig am 29.03.2026: das System setzt 50 Cent fest.",
+  "schritte": "1. Buch am 01.03.2026 ausleihen\n2. Am 29.03.2026 zurückgeben\n3. Antwort der Rückgabe ansehen",
+  "protokollauszug": "zurueckgeben ausleihe_id=7 -> 200 {\"gebuehr_cent\": 50}",
+  "umgebung": "buecherei-py, Stand nach der letzten Änderung an buecherei/gebuehren.py"
+}

@@ -1,0 +1,18 @@
+{
+  "art": "epic",
+  "titel": "Begrüßung und Abschied persönlich",
+  "beschreibung": "Begrüßung und Abschied sollen den Namen nennen.",
+  "unteraufgaben": [
+    {
+      "titel": "Begrüßung nennt den Namen",
+      "beschreibung": "Siehe Gespräch."
+    },
+    {
+      "titel": "Abschied nennt den Namen",
+      "beschreibung": "Siehe Gespräch."
+    }
+  ],
+  "offene_punkte": [
+    "Soll der Name gekürzt werden, wenn er sehr lang ist?"
+  ]
+}

@@ -1,0 +1,29 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% translate "Verbindungen" %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<h1>{% translate "Verbindungen" %}</h1>
+<table>
+  <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Art" %}</th><th scope="col">{% translate "Zuletzt geprüft" %}</th><th scope="col">{% translate "Ergebnis" %}</th><th scope="col">{% translate "Sperre" %}</th></tr></thead>
+  <tbody>
+  {% for z in zeilen %}
+    <tr>
+      <td><a href="{% url 'instanz_verbindung' z.v.pk %}">{{ z.v.name }}</a></td>
+      <td>{{ z.v.art }}</td>
+      <td>{% if z.v.zuletzt_geprueft_am %}{{ z.v.zuletzt_geprueft_am }}{% else %}{% translate "nie" %}{% endif %}</td>
+      <td>{{ z.ergebnis }}</td>
+      <td>{% if z.gesperrt_bis %}{% translate "gesperrt bis" %} {{ z.gesperrt_bis }}{% endif %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">{% translate "Noch keine Verbindungen." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<section id="anlegen" class="abschnitt">
+  <h2>{% translate "Verbindung anlegen" %}</h2>
+  <ul>
+  {% for art in arten %}
+    <li><a href="{% url 'instanz_verbindung_neu' art %}">{% blocktranslate %}Verbindung anlegen: {{ art }}{% endblocktranslate %}</a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endblock %}

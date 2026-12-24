@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/ausleihe.py", "zeile_von": 51, "zeile_bis": 52,
+     "art": "toter_code", "schwere": "warnung", "stichwort": "return"}
+  ]
+}

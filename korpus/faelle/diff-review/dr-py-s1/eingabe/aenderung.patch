@@ -1,0 +1,26 @@
+diff --git a/buecherei/gebuehren.py b/buecherei/gebuehren.py
+--- a/buecherei/gebuehren.py
++++ b/buecherei/gebuehren.py
+@@ -33,4 +33,5 @@ def offene_gebuehren_cent(ausleihen: list[Ausleihe], stichtag: date) -> int:
+ def als_euro(cent: int) -> str:
+     vorzeichen = "-" if cent < 0 else ""
+     cent = abs(cent)
+-    return f"{vorzeichen}{cent // 100},{cent % 100:02d} €"
++    euro = f"{cent // 100:,}".replace(",", ".")
++    return f"{vorzeichen}{euro},{cent % 100:02d} €"
+diff --git a/tests/test_als_euro_tausender.py b/tests/test_als_euro_tausender.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_als_euro_tausender.py
+@@ -0,0 +1,11 @@
++import pytest
++from buecherei import gebuehren
++
++
++@pytest.mark.parametrize(
++    ("cent", "text"),
++    [(99999, "999,99 €"), (123456, "1.234,56 €"), (-100000000, "-1.000.000,00 €")],
++)
++def test_als_euro_mit_tausenderpunkt(cent, text):
++    assert gebuehren.als_euro(cent) == text
++    assert gebuehren.als_euro(5) == "0,05 €"

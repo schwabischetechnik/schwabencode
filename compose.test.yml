@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: EUPL-1.2
+# Testumgebung: db, forgejo, entwicklung, sshziel (docs/spec/12-tests-und-abnahme.md Abschnitt 3).
+# Kein Dienst veröffentlicht einen Port nach außen. Alle Tests und Abnahmekommandos laufen im
+# Dienst `entwicklung`: docker compose -f compose.test.yml run --rm entwicklung <Kommando>
+
+services:
+  # Gleiche Hauptversion wie im Betrieb (compose.yml).
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: schwabencode
+      POSTGRES_DB: schwabencode
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schwabencode -d schwabencode"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Offizielles Forgejo, LTS-Linie 15.0 (Unterstützung bis 15.07.2027), fest auf eine Version
+  # gepinnt. SQLite, Daten in einem flüchtigen Volumen (make e2e fährt mit -v herunter).
+  forgejo:
+    image: data.forgejo.org/forgejo/forgejo:15.0.12-rootless
+    environment:
+      FORGEJO__security__INSTALL_LOCK: "true"
+      FORGEJO__database__DB_TYPE: sqlite3
+      FORGEJO__server__ROOT_URL: http://forgejo:3000/
+      FORGEJO__server__DOMAIN: forgejo
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__repository__DEFAULT_BRANCH: main
+    volumes:
+      - forgejo_daten:/var/lib/gitea
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/healthz || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  entwicklung:
+    build:
+      context: .
+      target: entwicklung
+    image: schwabencode:entwicklung
+    # Dockers eigenes init als PID 1 sammelt verwaiste Kindprozesse ein, sonst häufen sie sich
+    # unter pytest als PID 1 bis zum Prozesslimit (A298).
+    init: true
+    working_dir: /app
+    volumes:
+      - .:/app
+      # Privater Testschlüssel für sshziel (werkzeuge/testschluessel.sh), nur lesend.
+      - sshschluessel:/schluessel:ro
+      # Werte des eingerichteten Test-Forgejo (werkzeuge/forgejo_einrichten.py), flüchtig.
+      - testwerte:/testwerte
+    environment:
+      SC_DB_URL: postgres://schwabencode@db/schwabencode
+      SC_SCHEIN_KI: "1"
+      SC_TEST_FORGEJO_URL: http://forgejo:3000
+      SC_TEST_SSHZIEL: sshziel
+      SC_TEST_WERTE: /testwerte/forgejo.json
+      HYPOTHESIS_STORAGE_DIRECTORY: /app/.hypothesis
+    depends_on:
+      db:
+        condition: service_healthy
+    # Kein Docker-Steuerkanal für diesen Dienst.
+    command: ["bash"]
+
+  sshziel:
+    build:
+      context: werkzeuge/sshziel
+    image: schwabencode:sshziel
+    volumes:
+      - sshschluessel:/schluessel
+      # NUR TESTUMGEBUNG: Der Steuerkanal des Docker-Daemons ist hier eingehängt, damit die
+      # Sandbox-Tests Container starten können (sandbox_laufzeit = docker). Im Betrieb bekommt
+      # kein Dienst der Anwendung einen Steuerkanal (E15).
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  forgejo_daten:
+  sshschluessel:
+  testwerte:

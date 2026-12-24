@@ -1,0 +1,8 @@
+id = "dr-php-06"
+pruefart = "diff-review"
+projekt = "kasse-php"
+kategorie = "doppelung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Die Summenzeile im Belegtext formatiert den Betrag selbst statt euro() zu nutzen und weicht im Format ab."

@@ -1,0 +1,130 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "was",
+    "wo",
+    "wann",
+    "warum",
+    "warum_nicht_gefangen",
+    "kandidaten",
+    "absicht",
+    "absicht_beleg",
+    "gewaehlt"
+  ],
+  "properties": {
+    "was": {
+      "type": "string"
+    },
+    "wo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "datei",
+        "zeile"
+      ],
+      "properties": {
+        "datei": {
+          "type": "string"
+        },
+        "zeile": {
+          "type": "integer"
+        }
+      }
+    },
+    "wann": {
+      "type": "string"
+    },
+    "warum": {
+      "type": "string"
+    },
+    "warum_nicht_gefangen": {
+      "type": "string"
+    },
+    "kandidaten": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rang",
+          "ursache",
+          "stelle",
+          "beleg",
+          "pruefung"
+        ],
+        "properties": {
+          "rang": {
+            "type": "integer"
+          },
+          "ursache": {
+            "type": "string"
+          },
+          "stelle": {
+            "type": "string"
+          },
+          "beleg": {
+            "type": "string"
+          },
+          "pruefung": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "art",
+              "pfad",
+              "muster",
+              "erwartet"
+            ],
+            "properties": {
+              "art": {
+                "enum": [
+                  "datei_vorhanden",
+                  "datei_fehlt",
+                  "muster_vorhanden",
+                  "muster_fehlt",
+                  "anzahl_treffer"
+                ]
+              },
+              "pfad": {
+                "type": "string"
+              },
+              "muster": {
+                "type": "string"
+              },
+              "erwartet": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "absicht": {
+      "enum": [
+        "defekt",
+        "gewollt",
+        "gewollt_aber_unsichtbar"
+      ]
+    },
+    "absicht_beleg": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gewaehlt": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  }
+}

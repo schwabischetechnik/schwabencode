@@ -1,0 +1,7 @@
+--- a/src/kasse.php
++++ b/src/kasse.php
+@@ -37,3 +37,3 @@ function bezahlen(PDO $pdo, Warenkorb $korb, string $kassierer, string $zeitpunkt
+         }
+-        throw new KassenFehler('Zahlung fehlgeschlagen');
++        throw $fehler;
+     }

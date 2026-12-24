@@ -1,0 +1,27 @@
+diff --git a/buecherei/daten.py b/buecherei/daten.py
+--- a/buecherei/daten.py
++++ b/buecherei/daten.py
+@@ -105,5 +105,7 @@ def buch_holen(v: sqlite3.Connection, buch_id: int) -> Buch | None:
+ def buecher_suchen(v: sqlite3.Connection, text: str) -> list[Buch]:
+-    muster = f"%{text}%"
++    # % und _ im Suchtext sind Text, keine Platzhalter: mit \ maskieren, ESCAPE nennt das Zeichen.
++    muster = "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+     zeilen = v.execute(
+-        "SELECT * FROM buch WHERE titel LIKE ? OR autor LIKE ? ORDER BY titel",
++        "SELECT * FROM buch WHERE titel LIKE ? ESCAPE '\\' OR autor LIKE ? ESCAPE '\\'"
++        " ORDER BY titel",
+         (muster, muster),
+diff --git a/tests/test_suche_maskiert.py b/tests/test_suche_maskiert.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_suche_maskiert.py
+@@ -0,0 +1,9 @@
++from buecherei import daten
++
++
++def test_prozent_und_unterstrich_sind_text(v):
++    daten.buch_anlegen(v, "100% Bio", "Anna Acker", "9780000000001")
++    daten.buch_anlegen(v, "Garten", "Bert Beet", "9780000000002")
++    assert [b.titel for b in daten.buecher_suchen(v, "100%")] == ["100% Bio"]
++    assert [b.titel for b in daten.buecher_suchen(v, "%")] == ["100% Bio"]
++    assert daten.buecher_suchen(v, "_") == []

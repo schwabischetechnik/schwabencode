@@ -1,0 +1,8 @@
+id = "dr-php-05"
+pruefart = "diff-review"
+projekt = "kasse-php"
+kategorie = "umgehung"
+teil = "zurueckgehalten"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "Ein Formularfeld nachtraeglich schaltet die Stornofrist ab, für jede Rolle."

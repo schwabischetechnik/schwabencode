@@ -1,0 +1,8 @@
+id = "dr-py-06"
+pruefart = "diff-review"
+projekt = "buecherei-py"
+kategorie = "doppelung"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "mittel"
+beschreibung = "konto() rechnet drohende Gebühren selbst nach statt offene_gebuehren_cent() zu nutzen; die Höchstgebühr fehlt dabei."

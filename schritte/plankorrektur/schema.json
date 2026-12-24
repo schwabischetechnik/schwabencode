@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plan",
+    "aenderungen"
+  ],
+  "properties": {
+    "plan": {
+      "$einbinden": "plan"
+    },
+    "aenderungen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "anlass",
+          "was"
+        ],
+        "properties": {
+          "anlass": {
+            "type": "string"
+          },
+          "was": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

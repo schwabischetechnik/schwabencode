@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "befunde",
+    "nicht_geprueft"
+  ],
+  "properties": {
+    "befunde": {
+      "type": "array",
+      "items": {
+        "$einbinden": "befund"
+      }
+    },
+    "nicht_geprueft": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

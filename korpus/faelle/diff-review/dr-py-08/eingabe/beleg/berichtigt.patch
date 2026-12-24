@@ -1,0 +1,10 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -107,3 +107,6 @@ def _mitglied_aus(werte: dict[str, str], nutzer: daten.Mitglied) -> int:
+ def _konto(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied) -> Antwort:
+-    return Antwort(200, ausleihe.konto(v, _mitglied_aus(werte, nutzer), date.today()))
++    mitglied_id = _mitglied_aus(werte, nutzer)
++    if nutzer.rolle != PERSONAL and mitglied_id != nutzer.id:
++        return Antwort(403, {"fehler": "Nur das eigene Konto"})
++    return Antwort(200, ausleihe.konto(v, mitglied_id, date.today()))
+

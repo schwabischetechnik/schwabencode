@@ -1,0 +1,35 @@
+diff --git a/buecherei/eingabe.py b/buecherei/eingabe.py
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -106,4 +106,12 @@ def _konto(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied)
+     return Antwort(200, ausleihe.konto(v, mitglied_id, date.today()))
+
+
++def _meine_ausleihen(
++    v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied
++) -> Antwort:
++    offene = daten.offene_ausleihen(v, nutzer.id)
++    liste = [{"id": a.id, "faellig_am": a.faellig_am.isoformat()} for a in offene]
++    return Antwort(200, {"ausleihen": liste})
++
++
+ Handler = Callable[[sqlite3.Connection, dict[str, str], daten.Mitglied], Antwort]
+@@ -118,2 +126,3 @@ AKTIONEN: dict[str, tuple[Handler, frozenset[str]]] = {
+     "konto": (_konto, frozenset({LESER, PERSONAL})),
++    "meine_ausleihen": (_meine_ausleihen, frozenset({LESER, PERSONAL})),
+ }
+diff --git a/tests/test_meine_ausleihen.py b/tests/test_meine_ausleihen.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_meine_ausleihen.py
+@@ -0,0 +1,10 @@
++from buecherei import eingabe
++
++
++def test_meine_ausleihen_zeigt_nur_eigene(v, bestand):
++    for wer in ("leserin", "personal"):
++        werte = {"buch_id": str(bestand["buch"]), "mitglied_id": str(bestand[wer])}
++        eingabe.bearbeiten(v, "ausleihen", werte, bestand[wer])
++    antwort = eingabe.bearbeiten(v, "meine_ausleihen", {}, bestand["leserin"])
++    assert antwort.status == 200
++    assert len(antwort.inhalt["ausleihen"]) == 1

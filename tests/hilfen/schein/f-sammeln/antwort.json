@@ -1,0 +1,11 @@
+{
+  "symptom": "Die Begrüßung zeigt bei leerem Namen ein hängendes Leerzeichen.",
+  "betroffene_stellen": [
+    {
+      "datei": "src/beispiel.py",
+      "zeile": 12,
+      "grund": "Hier wird der Text zusammengesetzt."
+    }
+  ],
+  "fehlende_angaben": []
+}

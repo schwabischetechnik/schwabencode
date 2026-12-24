@@ -1,0 +1,9 @@
+{
+  "symptom": "403 für eine neu angelegte Mitarbeiterin bei einer Aktion, die nur Personal darf",
+  "betroffene_stellen": [
+    {"datei": "buecherei/eingabe.py", "zeile": 139, "grund": "Rollenprüfung in bearbeiten()"},
+    {"datei": "buecherei/eingabe.py", "zeile": 121, "grund": "buch_anlegen nur für PERSONAL"},
+    {"datei": "buecherei/daten.py", "zeile": 119, "grund": "mitglied_anlegen() speichert die Rolle unverändert"}
+  ],
+  "fehlende_angaben": ["gespeicherte Rolle von Clara in der Datenbank"]
+}

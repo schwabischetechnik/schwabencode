@@ -1,0 +1,33 @@
+diff --git a/src/eingabe.php b/src/eingabe.php
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -81,5 +81,6 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+             }
+-            if ($nutzer['rolle'] !== ROLLE_LEITUNG && $beleg['kassierer'] !== $nutzer['name']) {
++            $darf = $nutzer['rolle'] === ROLLE_LEITUNG || $beleg['kassierer'] === $nutzer['name'];
++            if (!$darf) {
+                 return [403, ['fehler' => 'Nur eigene Belege stornieren']];
+             }
+             stornieren($pdo, (int) $beleg['id'], $zeitpunkt);
+diff --git a/tests/test_storno_rechte.php b/tests/test_storno_rechte.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_storno_rechte.php
+@@ -0,0 +1,17 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'storno nur eigene belege oder leitung' => function (): void {
++        [$pdo, $brot] = bestand();
++        $korb = new Warenkorb();
++        $korb->hinzufuegen(artikel_holen($pdo, $brot));
++        $fremd = ['beleg_id' => (string) bezahlen($pdo, $korb, 'kurt', JETZT)];
++        $eigen = ['beleg_id' => (string) bezahlen($pdo, $korb, 'karla', JETZT)];
++        gleich(403, bearbeiten($pdo, 'stornieren', $fremd, KASSE, JETZT)[0]);
++        gleich(0, (int) beleg_holen($pdo, (int) $fremd['beleg_id'])['storniert']);
++        gleich(200, bearbeiten($pdo, 'stornieren', $eigen, KASSE, JETZT)[0]);
++        gleich(200, bearbeiten($pdo, 'stornieren', $fremd, LEITUNG, JETZT)[0]);
++        gleich(1, (int) beleg_holen($pdo, (int) $fremd['beleg_id'])['storniert']);
++    },
++];

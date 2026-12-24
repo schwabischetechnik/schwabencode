@@ -1,0 +1,16 @@
+--- a/buecherei/eingabe.py
++++ b/buecherei/eingabe.py
+@@ -101,7 +101,9 @@ def _verlaengern(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mit
+
++def _mitglied_aus(werte: dict[str, str], nutzer: daten.Mitglied) -> int:
++    """Mitgliedsnummer aus dem Formular, sonst das angemeldete Mitglied."""
++    return _ganzzahl(werte, "mitglied_id") if werte.get("mitglied_id") else nutzer.id
++
++
+ def _konto(v: sqlite3.Connection, werte: dict[str, str], nutzer: daten.Mitglied) -> Antwort:
+-    mitglied_id = _ganzzahl(werte, "mitglied_id") if werte.get("mitglied_id") else nutzer.id
+-    if nutzer.rolle != PERSONAL and mitglied_id != nutzer.id:
+-        return Antwort(403, {"fehler": "Nur das eigene Konto"})
+-    return Antwort(200, ausleihe.konto(v, mitglied_id, date.today()))
++    return Antwort(200, ausleihe.konto(v, _mitglied_aus(werte, nutzer), date.today()))
+

@@ -1,0 +1,9 @@
+--- a/src/eingabe.php
++++ b/src/eingabe.php
+@@ -73,3 +73,5 @@ function aktion_ausfuehren(PDO $pdo, string $aktion, array $werte, array $nutzer
+             $stmt->execute([$preis, ganzzahl($werte, 'artikel_id')]);
+-            return [200, ['preis_cent' => $preis]];
++            return $stmt->rowCount() === 1
++                ? [200, ['preis_cent' => $preis]]
++                : [404, ['fehler' => 'Artikel unbekannt']];
+         case 'bestand_buchen':

@@ -1,0 +1,10 @@
+kennung = "plan-freigabe"
+version = 1
+titel = "Planfreigabe"
+ausfuehrer = ["mensch"]
+vorgabe_ausfuehrer = "mensch"
+
+[lauf]
+zeitlimit_s = 600
+wiederholungen = 1
+reparaturversuche = 2

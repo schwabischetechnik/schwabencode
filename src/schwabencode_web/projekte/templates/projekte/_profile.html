@@ -1,0 +1,20 @@
+{% load i18n %}<section id="profile" class="abschnitt">
+  <h2>{% translate "Modellprofile des Projekts" %}</h2>
+  {% for p in profile %}
+  <div id="profil-{{ p.name }}">
+    <h3>{{ p.name }} {% if p.eigen %}<span class="zustand zustand-ok">{% translate "eigenes Profil" %}</span>{% else %}<span class="zustand zustand-offen">{% translate "Vorgabe der Instanz" %}</span>{% endif %}</h3>
+    {% if gespeichert and abschnitt == "profil-"|add:p.name %}<p class="bestaetigung" role="status">{% translate "Gespeichert." %}</p>{% endif %}
+    <form method="post" action="{% url 'einrichtung_profil' projekt.kurz p.name %}" hx-post="{% url 'einrichtung_profil' projekt.kurz p.name %}" hx-target="#profile" hx-swap="outerHTML">
+      {% csrf_token %}
+      {{ p.formular.as_div }}
+      <button type="submit">{% translate "Profil speichern" %}</button>
+    </form>
+    {% if p.eigen %}
+    <form method="post" action="{% url 'einrichtung_profil_entfernen' projekt.kurz p.name %}" hx-post="{% url 'einrichtung_profil_entfernen' projekt.kurz p.name %}" hx-target="#profile" hx-swap="outerHTML">
+      {% csrf_token %}
+      <button type="submit">{% translate "Vorgabe der Instanz verwenden" %}</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>

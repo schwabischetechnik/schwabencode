@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "buecherei/eingabe.py", "zeile_von": 59, "zeile_bis": 59,
+     "art": "fehlende_pruefung", "schwere": "warnung", "stichwort": "isbn"}
+  ]
+}

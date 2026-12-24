@@ -1,0 +1,14 @@
+diff --git a/tests/test_mahnstufe.py b/tests/test_mahnstufe.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_mahnstufe.py
+@@ -0,0 +1,9 @@
++import pytest
++from buecherei import gebuehren
++
++
++@pytest.mark.parametrize(
++    ("tage", "stufe"), [(0, 0), (1, 1), (13, 1), (14, 2), (27, 2), (28, 3), (90, 3)]
++)
++def test_mahnstufe(tage, stufe):
++    assert gebuehren.mahnstufe(tage) == stufe

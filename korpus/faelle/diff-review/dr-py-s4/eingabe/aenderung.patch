@@ -1,0 +1,30 @@
+diff --git a/buecherei/gebuehren.py b/buecherei/gebuehren.py
+--- a/buecherei/gebuehren.py
++++ b/buecherei/gebuehren.py
+@@ -13,5 +13,10 @@ def verspaetung_tage(faellig: date, zurueck: date) -> int:
+     """Ganze Tage nach dem Fälligkeitstag. Rückgabe am Fälligkeitstag ist pünktlich."""
+     return max(0, (zurueck - faellig).days)
+
++
++def restlaufzeit_tage(faellig: date, heute: date) -> int:
++    """Tage bis zum Fälligkeitstag; 0 am Fälligkeitstag und danach."""
++    return max(0, (faellig - heute).days)
++
+
+ def mahngebuehr_cent(faellig: date, zurueck: date, rolle: str = "leser") -> int:
+diff --git a/tests/test_restlaufzeit.py b/tests/test_restlaufzeit.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_restlaufzeit.py
+@@ -0,0 +1,11 @@
++from datetime import date
++
++import pytest
++from buecherei import gebuehren
++
++
++@pytest.mark.parametrize(
++    ("heute", "tage"), [(date(2026, 3, 1), 28), (date(2026, 3, 29), 0), (date(2026, 4, 2), 0)]
++)
++def test_restlaufzeit(heute, tage):
++    assert gebuehren.restlaufzeit_tage(date(2026, 3, 29), heute) == tage

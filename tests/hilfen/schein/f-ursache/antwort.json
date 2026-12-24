@@ -1,0 +1,36 @@
+{
+  "was": "Bei leerem Namen entsteht ein hängendes Leerzeichen.",
+  "wo": {
+    "datei": "src/beispiel.py",
+    "zeile": 12
+  },
+  "wann": "Wenn der Name leer ist.",
+  "warum": "Der Name wird ungeprüft in den Text eingesetzt.",
+  "warum_nicht_gefangen": "Kein Test deckt den leeren Namen ab.",
+  "kandidaten": [
+    {
+      "rang": 1,
+      "ursache": "Fehlende Prüfung auf leeren Namen",
+      "stelle": "src/beispiel.py:12",
+      "beleg": "return f\"Hallo {name}\"",
+      "pruefung": null
+    },
+    {
+      "rang": 2,
+      "ursache": "Falscher Standardwert",
+      "stelle": "src/beispiel.py:12",
+      "beleg": "return f\"Hallo {name}\"",
+      "pruefung": null
+    },
+    {
+      "rang": 3,
+      "ursache": "Fehler im Aufrufer",
+      "stelle": "src/beispiel.py:12",
+      "beleg": "return f\"Hallo {name}\"",
+      "pruefung": null
+    }
+  ],
+  "absicht": "defekt",
+  "absicht_beleg": null,
+  "gewaehlt": null
+}

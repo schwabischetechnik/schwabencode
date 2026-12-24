@@ -1,0 +1,132 @@
+/* SPDX-License-Identifier: EUPL-1.2 */
+/* Grundgestaltung nach 09 §5: Farben über Variablen, heller und dunkler Modus nach System. */
+:root {
+  --grund: #ffffff;
+  --text: #1a1a1a;
+  --rand: #c8c8c8;
+  --akzent: #0b5394;
+  --fokus: #b35c00;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #141414;
+    --text: #ececec;
+    --rand: #4a4a4a;
+    --akzent: #8ab8e6;
+    --fokus: #ffb15c;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--grund);
+  color: var(--text);
+}
+
+a {
+  color: var(--akzent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+}
+
+.kopf,
+.fuss {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--rand);
+}
+
+.fuss {
+  border-top: 1px solid var(--rand);
+  border-bottom: none;
+  font-size: 0.875rem;
+}
+
+.kopf-name {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.kopf-nav {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+main {
+  padding: 1rem;
+}
+
+code,
+pre {
+  font-family: ui-monospace, monospace;
+}
+
+/* B3: Abschnitte, Formulare, Zustände (Text und Rahmen, nie Farbe allein, 09 §5) */
+.abschnitt {
+  margin: 1.5rem 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rand);
+}
+
+form > div {
+  margin: 0.5rem 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.25rem 0.75rem 0.25rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--rand);
+}
+
+.zustand,
+.hinweis,
+.bestaetigung,
+.fehler,
+.errorlist {
+  border-left: 4px solid var(--rand);
+  padding-left: 0.5rem;
+}
+
+.zustand-ok,
+.bestaetigung {
+  border-left-color: var(--akzent);
+}
+
+.zustand-offen,
+.hinweis,
+.fehler,
+.errorlist {
+  border-left-color: var(--fokus);
+}
+
+.kennung {
+  font-family: ui-monospace, monospace;
+  font-weight: normal;
+}
+
+.unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

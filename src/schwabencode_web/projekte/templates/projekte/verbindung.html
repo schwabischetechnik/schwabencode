@@ -1,0 +1,53 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{% if verbindung %}{{ verbindung.name }}{% else %}{% translate "Neue Verbindung" %}{% endif %} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+<p><a href="{% url 'instanz_verbindungen' %}">{% translate "Alle Verbindungen" %}</a></p>
+<h1>{% if verbindung %}{{ verbindung.name }}{% else %}{% translate "Neue Verbindung" %}{% endif %} ({{ art }})</h1>
+{% if gesperrt_bis %}
+<section id="sperre" class="abschnitt">
+  <p class="hinweis" role="alert">{% translate "Gesperrt bis" %} {{ gesperrt_bis }}</p>
+  <form method="post" action="{% url 'instanz_verbindung_sperre_aufheben' verbindung.pk %}">{% csrf_token %}<button type="submit">{% translate "Sperre aufheben" %}</button></form>
+</section>
+{% endif %}
+{% if pruefung %}
+<section id="pruefung" class="abschnitt">
+  <h2>{% translate "Ergebnis der Prüfung" %}</h2>
+  <ul>
+  {% for z in pruefung %}
+    <li>{% if z.ok %}{% translate "bestanden" %}{% else %}{% translate "gescheitert" %}{% endif %}: {{ z.schritt }}{% if z.meldung %} – {{ z.meldung }}{% endif %}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% elif verbindung.zuletzt_geprueft_am %}
+<p>{% translate "Zuletzt geprüft am" %} {{ verbindung.zuletzt_geprueft_am }}</p>
+{% endif %}
+{% if hostschluessel_fehler %}<p class="hinweis" role="alert">{{ hostschluessel_fehler }}</p>{% endif %}
+{% if hostschluessel %}
+<section id="hostschluessel" class="abschnitt">
+  <h2>{% translate "Abgerufene Hostschlüssel" %}</h2>
+  <p>{% translate "Fingerabdruck prüfen und erst dann übernehmen." %}</p>
+  <ul>
+  {% for h in hostschluessel %}
+    <li>
+      <code>{{ h.fingerabdruck }}</code> <code>{{ h.zeile }}</code>
+      <form method="post" action="{% url 'instanz_verbindung_hostschluessel_uebernehmen' verbindung.pk %}">{% csrf_token %}<input type="hidden" name="zeile" value="{{ h.zeile }}"><button type="submit">{% translate "Diesen Hostschlüssel übernehmen" %}</button></form>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+<section id="angaben" class="abschnitt">
+  <h2>{% translate "Angaben" %}</h2>
+  <form method="post" action="{% if verbindung %}{% url 'instanz_verbindung' verbindung.pk %}{% else %}{% url 'instanz_verbindung_neu' art %}{% endif %}">
+    {% csrf_token %}
+    {{ formular.as_div }}
+    <button type="submit">{% if verbindung %}{% translate "Verbindung speichern" %}{% else %}{% translate "Verbindung anlegen" %}{% endif %}</button>
+  </form>
+</section>
+{% if verbindung and testbar %}
+<section id="werkzeuge" class="abschnitt">
+  <form method="post" action="{% url 'instanz_verbindung_testen' verbindung.pk %}">{% csrf_token %}<button type="submit">{% translate "Verbindung testen" %}</button></form>
+  {% if art == "ssh" %}<form method="post" action="{% url 'instanz_verbindung_hostschluessel' verbindung.pk %}">{% csrf_token %}<button type="submit">{% translate "Hostschlüssel abrufen" %}</button></form>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

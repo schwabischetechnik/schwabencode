@@ -1,0 +1,39 @@
+{% extends "rahmen.html" %}{% load i18n %}
+{% block titel %}{{ titel }} · {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block inhalt %}
+{% include "aufgaben/handlung_teil_kopf.html" %}
+<h1>{{ titel }}</h1>
+<p>{% translate "Umgebung" %}: <code>{{ umgebung }}</code> · {% translate "Commit" %}: <code>{{ aufgabe.merge_commit|default:"–" }}</code></p>
+
+<section aria-labelledby="vorpruefungen-titel">
+  <h2 id="vorpruefungen-titel">{% translate "Vorprüfungen" %}</h2>
+  {% if pruefungen %}
+  <table>
+    <thead><tr><th scope="col">{% translate "Prüfung" %}</th><th scope="col">{% translate "Ergebnis" %}</th><th scope="col">{% translate "Sperrend" %}</th><th scope="col">{% translate "Text" %}</th></tr></thead>
+    <tbody>{% for p in pruefungen %}<tr>
+      <td>{{ p.name }}</td>
+      <td>{% if p.bestanden %}<span aria-hidden="true">✓</span> {% translate "bestanden" %}{% else %}<span aria-hidden="true">✗</span> {% translate "nicht bestanden" %}{% endif %}</td>
+      <td>{% if p.sperrend %}{% translate "ja" %}{% else %}{% translate "nein" %}{% endif %}</td>
+      <td>{{ p.text }}</td>
+    </tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+</section>
+
+<section aria-labelledby="ausloesen-titel">
+  <h2 id="ausloesen-titel">{% translate "Auslösen" %}</h2>
+  <form method="post" action="{% if live %}{% url 'deploy_live' projekt.kurz aufgabe.pk %}{% else %}{% url 'deploy_integration' projekt.kurz aufgabe.pk %}{% endif %}">
+    {% csrf_token %}{{ form.erwartete_version }}
+    {% if live %}<div><label for="{{ form.bestaetigung.id_for_label }}">{{ form.bestaetigung.label }} (<code>{{ projekt.kurz }}</code>)</label> {{ form.bestaetigung }} {{ form.bestaetigung.errors }}</div>{% endif %}
+    <div><label for="{{ form.uebersteuern_grund.id_for_label }}">{{ form.uebersteuern_grund.label }}</label> {{ form.uebersteuern_grund }} {{ form.uebersteuern_grund.errors }}</div>
+    <button type="submit"{% if gesperrt %} disabled{% endif %}>{% translate "Auslösen" %}</button>
+  </form>
+</section>
+
+<section aria-labelledby="protokolle-titel">
+  <h2 id="protokolle-titel">{% translate "Bisherige Protokolle dieser Umgebung" %}</h2>
+  {% for d in protokolle %}
+    <details><summary>{{ d.begonnen_am|date:"Y-m-d H:i" }} · {{ d.skript }} · {% translate "Exit-Code" %} {{ d.exit_code|default_if_none:"–" }} · <code>{{ d.commit|slice:":12" }}</code></summary><pre>{{ d.ausgabe }}</pre></details>
+  {% empty %}<p>{% translate "Noch keine Protokolle." %}</p>{% endfor %}
+</section>
+{% endblock %}

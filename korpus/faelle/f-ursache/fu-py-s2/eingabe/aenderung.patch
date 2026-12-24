@@ -1,0 +1,10 @@
+--- a/buecherei/ausleihe.py
++++ b/buecherei/ausleihe.py
+@@ -61,3 +61,6 @@ def verlaengern(v: sqlite3.Connection, ausleihe_id: int, heute: date) -> date:
+     if heute > ausleihe.faellig_am:
+-        raise AusleihFehler("Überfällige Ausleihen werden nicht verlängert")
++        raise AusleihFehler(
++            "Überfällige Ausleihen werden nicht verlängert "
++            f"(fällig war der {ausleihe.faellig_am:%d.%m.%Y})"
++        )
+     neu = ausleihe.faellig_am + timedelta(days=VERLAENGERUNG_TAGE)

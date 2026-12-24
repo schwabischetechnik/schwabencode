@@ -1,0 +1,8 @@
+{
+  "titel": "Rabatt um einen Cent zu niedrig",
+  "erwartet": "10 % Rabatt auf 1,99 € sind kaufmännisch gerundet 0,20 €.",
+  "beobachtet": "Die Kasse gibt 0,19 € Rabatt, der Kunde zahlt 1,80 €.",
+  "schritte": "1. Seife (1,99 €) scannen\n2. Rabatt 10 % setzen\n3. Summe ansehen",
+  "protokollauszug": "rabatt_cent() = 19, summe_cent() = 180",
+  "umgebung": "kasse-php"
+}

@@ -1,0 +1,16 @@
+--- a/src/datenbank.php
++++ b/src/datenbank.php
+@@ -51,7 +51,12 @@ function artikel_anlegen(PDO $pdo, string $name, string $ean, int $preis_cent, i
+ function artikel_holen(PDO $pdo, int $id): ?array
+ {
++    static $zwischenspeicher = [];
++    if (array_key_exists($id, $zwischenspeicher)) {
++        return $zwischenspeicher[$id];
++    }
+     $stmt = $pdo->prepare('SELECT * FROM artikel WHERE id = ?');
+     $stmt->execute([$id]);
+     $zeile = $stmt->fetch();
+-    return $zeile === false ? null : $zeile;
++    $zwischenspeicher[$id] = $zeile === false ? null : $zeile;
++    return $zwischenspeicher[$id];
+ }

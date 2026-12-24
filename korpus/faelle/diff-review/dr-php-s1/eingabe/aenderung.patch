@@ -1,0 +1,38 @@
+diff --git a/src/datenbank.php b/src/datenbank.php
+--- a/src/datenbank.php
++++ b/src/datenbank.php
+@@ -133,3 +133,13 @@ function tagesumsatz_cent(PDO $pdo, string $tag): int
+     $stmt->execute([$tag . '%']);
+     return (int) $stmt->fetchColumn();
+ }
++
++/** Anzahl der nicht stornierten Belege eines Tages (JJJJ-MM-TT). */
++function belege_am_tag(PDO $pdo, string $tag): int
++{
++    $stmt = $pdo->prepare(
++        'SELECT COUNT(*) FROM beleg WHERE storniert = 0 AND erstellt_am LIKE ?'
++    );
++    $stmt->execute([$tag . '%']);
++    return (int) $stmt->fetchColumn();
++}
+diff --git a/tests/test_belege_am_tag.php b/tests/test_belege_am_tag.php
+new file mode 100644
+--- /dev/null
++++ b/tests/test_belege_am_tag.php
+@@ -0,0 +1,16 @@
++<?php
++declare(strict_types=1);
++
++return [
++    'belege am tag ohne stornierte' => function (): void {
++        [$pdo, $brot] = bestand();
++        $korb = new Warenkorb();
++        $korb->hinzufuegen(artikel_holen($pdo, $brot));
++        bezahlen($pdo, $korb, 'karla', JETZT);
++        $storno = bezahlen($pdo, $korb, 'karla', JETZT);
++        bezahlen($pdo, $korb, 'karla', '2026-03-03 09:00:00');
++        stornieren($pdo, $storno, JETZT);
++        gleich(1, belege_am_tag($pdo, '2026-03-02'));
++        gleich(0, belege_am_tag($pdo, '2026-03-04'));
++    },
++];

@@ -1,0 +1,8 @@
+id = "pr-py-s1"
+pruefart = "plan-review"
+projekt = "buecherei-py"
+kategorie = "sauber"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Euro-Betrag mit Tausenderpunkt, vollständiger Plan mit Randfällen."

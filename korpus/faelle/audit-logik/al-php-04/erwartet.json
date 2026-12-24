@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"datei": "src/eingabe.php", "zeile_von": 74, "zeile_bis": 76,
+     "art": "toter_code", "schwere": "warnung", "stichwort": "return"}
+  ]
+}

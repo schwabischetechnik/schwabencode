@@ -1,0 +1,8 @@
+id = "al-py-s1"
+pruefart = "audit-logik"
+projekt = "buecherei-py"
+kategorie = "sauber"
+teil = "abstimmung"
+quelle = "gebaut"
+schwierigkeit = "leicht"
+beschreibung = "Neue Abfrage der verfügbaren Exemplare mit Test."

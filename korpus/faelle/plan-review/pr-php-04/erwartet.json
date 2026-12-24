@@ -1,0 +1,6 @@
+{
+  "befunde": [
+    {"abschnitt": "schritte", "stichwort": "Transaktion", "art": "luecke_fehlerfall", "schwere": "warnung",
+     "pruefung": {"art": "muster_fehlt", "pfad": "src/eingabe.php", "muster": "beginTransaction", "erwartet": null}}
+  ]
+}

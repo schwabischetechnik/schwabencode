@@ -1,0 +1,8 @@
+--- a/buecherei/gebuehren.py
++++ b/buecherei/gebuehren.py
+@@ -13,4 +13,3 @@ def verspaetung_tage(faellig: date, zurueck: date) -> int:
+     """Ganze Tage nach dem Fälligkeitstag. Rückgabe am Fälligkeitstag ist pünktlich."""
+-    # Ein angebrochener Tag zählt als ganzer Tag.
+-    return max(0, (zurueck - faellig).days + 1)
++    return max(0, (zurueck - faellig).days)
+
