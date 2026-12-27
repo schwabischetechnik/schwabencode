@@ -791,10 +791,31 @@ def _skelett_spannen(text: str, menge: "_Pruefmenge") -> list[_Spanne]:
         while ab != -1:
             spannen.append((ab, ab + len(form), "bekannt"))
             ab = sicht.find(form, ab + 1)
+    spannen += _prozent_spannen(skelett, sicht, menge)
     zurueck = [
         (*_rand_erweitert(skelett, sicht, von, bis, menge), art) for von, bis, art in spannen
     ]
     return zurueck + _kopf_spannen(skelett, len(text))
+
+
+def _prozent_spannen(skelett: _Skelett, sicht: str, menge: "_Pruefmenge") -> list[_Spanne]:
+    """Die Fundstellen der ganzen Prozentformen (`skel_prozent`) im gefalteten Skelett, nur wo
+    eine Lesart die Form trägt: Lücken davor, innen und danach wie in `_kurz_funde` (A1698)."""
+    luecken = skelett.luecken
+    spannen: list[_Spanne] = []
+    for s, zerlegungen in menge.skel_prozent.items():
+        n = len(s)
+        ab = sicht.find(s)
+        while ab != -1:
+            if any(
+                _endet_mit(luecken[ab], d[0])
+                and _beginnt_mit(luecken[ab + n], d[n])
+                and all(_genau(luecken[ab + k], d[k]) for k in range(1, n))
+                for d in zerlegungen
+            ):
+                spannen.append((ab, ab + n, "bekannt"))
+            ab = sicht.find(s, ab + 1)
+    return spannen
 
 
 def _rand_erweitert(
@@ -1110,13 +1131,15 @@ class _Pruefmenge:
     skel_laengen: tuple[int, ...]
     skel_ganze: tuple[str, ...]
     # W1: jedes Stück aus `norm_stuecke` mit kürzerem Skelett, zerlegt (`_zerlegen`), als
-    # `{L: {Skelett: {(d_0, …, d_L), …}}}`; geprüft exakt über die Lücken (`_kurz_funde`); dazu
-    # jede ganze Prozentform ab BEKANNT_MIN Skelettzeichen (A1698)
+    # `{L: {Skelett: {(d_0, …, d_L), …}}}`; geprüft exakt über die Lücken (`_kurz_funde`)
     skel_kurz: dict[int, dict[str, frozenset[tuple[str, ...]]]]
     # A1698: je Skelett eines Normteils mit `+`/`-` am Rand dessen Zerlegungen `(d_0, …, d_L)`
     # (`_zerlegen`), und die Längen dieser Skelette; nur Normteile mit Randzeichen
     rand: dict[str, frozenset[tuple[str, ...]]]
     rand_laengen: tuple[int, ...]
+    # A1698: je Skelett einer ganzen Prozentform eines ungerahmten Werts ab BEKANNT_MIN
+    # Skelettzeichen ihre Zerlegungen; nur die Senke sucht sie (`_prozent_spannen`)
+    skel_prozent: dict[str, frozenset[tuple[str, ...]]]
 
 
 @functools.lru_cache(maxsize=8)
@@ -1131,12 +1154,15 @@ def _pruefmenge(werte: tuple[str, ...], rahmen: frozenset[str]) -> _Pruefmenge:
     norm_ganze: set[str] = set()
     gedeckt: set[str] = set()
     norm_gedeckt: set[str] = set()
+    prozentformen: set[str] = set()
     for wert in werte:
         formen = _formen(wert)  # zuerst: ein nicht kodierbarer Wert endet wertfrei (Codex 6)
         neu, neu_norm, gerahmt = _teilstuecke(wert, rahmen)
         stuecke |= neu
         norm_stuecke |= neu_norm
         normformen = _normformen(wert)
+        if not gerahmt:
+            prozentformen |= {f for f in normformen if "%" in f}
         norm_ganze |= normformen if gerahmt else {f for f in normformen if len(f) < BRUCHSTUECK_MIN}
         if not gerahmt:  # Prozentformen nur mit ihren `%`-Stücken in `norm_stuecke`
             gedeckt |= {f for f in formen if len(f) >= BRUCHSTUECK_MIN}
@@ -1153,13 +1179,15 @@ def _pruefmenge(werte: tuple[str, ...], rahmen: frozenset[str]) -> _Pruefmenge:
             skel_kurz.setdefault(len(skelett), {}).setdefault(skelett, set()).add(zwischen)
     rand: dict[str, set[tuple[str, ...]]] = {}
     alle_normformen = {f for wert in werte for f in _normformen(wert)}
-    # Jede ganze Prozentform ab BEKANNT_MIN Skelettzeichen zusätzlich exakt über die Lücken wie
-    # W1: Ihre Fenster ohne `%` sind keine Normteile, in einer gemischten Lesart steht sie aber
-    # ganz. Über das Skelett allein sperrte `a-b-c` wie `a+b+c` (A1698, vierte Kalt-Review).
-    for f in alle_normformen:
+    # Jede ganze Prozentform eines ungerahmten Werts ab BEKANNT_MIN Skelettzeichen: Ihre Fenster
+    # ohne `%` sind keine Normteile, in einer gemischten Lesart steht sie aber ganz. Gesucht exakt
+    # über die Lücken (über das Skelett allein sperrte `a-b-c` wie `a+b+c`), per `find` statt als
+    # gleitendes Fenster (ein PEM hat ein Skelett von 2000 Zeichen); gerahmte deckt `skel_ganze`.
+    skel_prozent: dict[str, set[tuple[str, ...]]] = {}
+    for f in prozentformen:
         skelett, zwischen = _zerlegen(f)
-        if "%" in f and len(skelett) >= BEKANNT_MIN:
-            skel_kurz.setdefault(len(skelett), {}).setdefault(skelett, set()).add(zwischen)
+        if len(skelett) >= BEKANNT_MIN:
+            skel_prozent.setdefault(skelett, set()).add(zwischen)
     for w in norm_stuecke | norm_ganze | alle_normformen:
         if w[:1] not in ("+", "-") and w[-1:] not in ("+", "-"):
             continue  # nur Teile mit `+`/`-` am Rand haben ein `d_0` bzw. `d_L`
@@ -1179,6 +1207,7 @@ def _pruefmenge(werte: tuple[str, ...], rahmen: frozenset[str]) -> _Pruefmenge:
         {n: {s: frozenset(ds) for s, ds in je.items()} for n, je in skel_kurz.items()},
         {s: frozenset(zs) for s, zs in rand.items()},
         tuple(sorted({len(s) for s in rand})),
+        {s: frozenset(zs) for s, zs in skel_prozent.items()},
     )
 
 
