@@ -32,6 +32,8 @@ from schwabencode_kern.pruefungen.geheimnisse import schwaerzen
 from schwabencode_kern.pruefungen.typen import Treffer
 
 ZEITLIMIT_S = 300
+# Marke im Text jedes Commits der Arbeitsschleife (05 §10.8, `arbeitsschleife.commit_nachricht`)
+LAUF_MARKE = "Schwabencode-Lauf:"
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 # Im Betrieb nur HTTPS zu Forgejo (07 §2). Ein `@` in der Adresse wäre ein Zugang in der Adresse
 # und ist verboten. `file` gilt nur, wenn Testcode `test_erlaubt_file=True` übergibt.
@@ -534,14 +536,23 @@ def dateien_je_commit(zugang: GitZugang, basis: str, kopf: str) -> list[str]:
 def commit_betreffe(zugang: GitZugang, basis: str, kopf: str, pfad: str) -> list[str]:
     """Nur die Betreffzeilen der Commits `basis..kopf`, die `pfad` berühren, älteste zuerst
     (05 Z.158, Quelle `absichtsbelege`). Der übrige Text bleibt draußen: dort kann stehen, was
-    der Umsetzende über seine Arbeit urteilt, und das sieht die Linse nicht (Blind-Regel)."""
+    der Umsetzende über seine Arbeit urteilt, und das sieht die Linse nicht (Blind-Regel). Ohne
+    die eigenen Commits der Arbeitsschleife (Zeile `Schwabencode-Lauf:` im Text, 05 §10.8): Ihr
+    Betreff `Schritt <nr>: <ziel>` ist Plantext, und `plan` ist für die Linse blind (A1699)."""
     if not pfad:
         return []
     ausgabe = _pflicht(
         zugang,
-        ["log", "--reverse", "--format=%s%x00", f"{_ref(basis)}..{_ref(kopf)}", "--", pfad],
+        ["log", "--reverse", "--format=%s%x1f%b%x00", f"{_ref(basis)}..{_ref(kopf)}", "--", pfad],
     ).decode("utf-8", errors="replace")
-    return [n.strip() for n in ausgabe.split("\0") if n.strip()]
+    betreffe = []
+    for eintrag in ausgabe.split("\0"):
+        betreff, _, text = eintrag.partition("\x1f")
+        if any(z.startswith(LAUF_MARKE) for z in text.splitlines()):
+            continue
+        if betreff.strip():
+            betreffe.append(betreff.strip())
+    return betreffe
 
 
 def commit_nachrichten(zugang: GitZugang, basis: str, kopf: str) -> list[str]:

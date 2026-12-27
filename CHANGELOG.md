@@ -2,6 +2,9 @@
 
 ## Unveröffentlicht
 
+- **Befundprüfung:** Die Linse „Absicht“ sieht bei den Commit-Betreffzeilen nur noch die von
+  Menschen. Die Betreffe der Arbeitsschleife (`Schritt <nr>: <ziel>`) sind Plantext, und den Plan
+  sieht die Linse nicht (A1699).
 - **Schwärzung:** Ein `+` oder `-` direkt am Rand eines bekannten Werts wird mitgeschwärzt, wenn
   es in einer Lesart des Texts zum Wert gehört, etwa als Base64-Zeichen über einer Diff-Falte oder
   als kodiertes Zeichen des Werts. Vorher konnte so ein Randzeichen stehen bleiben (A1698).

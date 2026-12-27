@@ -17,7 +17,9 @@ import pytest
 
 from schwabencode_kern import git as git_modul
 from schwabencode_kern.arbeitsplatz import GIT_WARTUNG_IM_VORDERGRUND, REF_MUSTER
+from schwabencode_kern.arbeitsschleife import commit_nachricht
 from schwabencode_kern.git import (
+    LAUF_MARKE,
     Commit,
     DatierterCommit,
     GitAblehnung,
@@ -560,6 +562,21 @@ def test_commit_betreffe_nur_betreff_und_nur_zur_datei(welt: Welt) -> None:
     assert commit_betreffe(welt.zugang, basis, kopf, "a.py") == ["Schritt 1: a ändern"]
     assert commit_betreffe(welt.zugang, basis, kopf, "b.py") == ["Schritt 2: b anlegen"]
     assert commit_betreffe(welt.zugang, basis, kopf, "") == []
+
+
+def test_commit_betreffe_ohne_eigene_commits_der_schleife(welt: Welt) -> None:
+    """A1699 (Frage 05, Eigentümer 27.12.2026): Der Betreff eines Commits der Arbeitsschleife ist
+    Plantext, `plan` ist für die Linse blind. Ein Commit eines Menschen bleibt Beleg."""
+    basis = welt.commit("a.py", "x = 1\n")
+    eigen = commit_nachricht(1, "a so ändern, wie der Plan es will", 7, 3)
+    welt.commit("a.py", "x = 2\n", nachricht=eigen)
+    welt.commit("a.py", "x = 3\n", nachricht="Grenze laut Ticket #12 bewusst bei 3")
+    kopf = roh(welt.arbeit, "rev-parse", "HEAD")
+    spiegel_aktualisieren(welt.zugang)
+    assert LAUF_MARKE in eigen
+    assert commit_betreffe(welt.zugang, basis, kopf, "a.py") == [
+        "Grenze laut Ticket #12 bewusst bei 3"
+    ]
 
 
 def test_diff_nennt_pfade_mit_umlaut_unquotiert(welt: Welt) -> None:

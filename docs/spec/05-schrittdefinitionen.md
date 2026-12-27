@@ -155,7 +155,7 @@ Jede Quelle ist eine reine Funktion im Kern, die aus bereitgestellten Rohdaten T
 | `werkzeug_treffer` | Kandidaten aus den mechanischen Prüfungen, die zur Ebene passen (08) |
 | `pruefergebnisse` | Ergebnis von `pruefungen` |
 | `befund` | ein einzelner Befund mit Code-Umgebung (±40 Zeilen) |
-| `absichtsbelege` | Tests, Kommentare und Commit-Betreffzeilen zur Stelle eines Befunds |
+| `absichtsbelege` | Tests, Kommentare und Commit-Betreffzeilen zur Stelle eines Befunds; seit 27.12.2026 ohne die eigenen Commits der Arbeitsschleife (Zeile `Schwabencode-Lauf:`), deren Betreff Plantext ist (A1699) |
 | `fehlerbericht` | Angaben aus dem Formular „Fehler melden“ |
 | `letzte_commits` | die letzten 20 Commits des Hauptzweigs, die eine betroffene Datei berühren: Hash, Datum, Betreff |
 | `sammlung` | angenommene Ausgabe von `f-sammeln` |
