@@ -1713,6 +1713,14 @@ def _zitat(teil: str) -> str:
     fest=True,
     eingaben=(("~a~aaaa0~0a000~~",), "QQMH4w\n+YTAwMH5\n+Z"),
 )
+@example(  # A1698, Review 3: Präfix mit Leerraum hinten fällt weg, das `+` danach gehört zum Wert
+    fest=True,
+    eingaben=(("\u00e4bcdefg-h ",), "%c3%a4bcdefg\n-h\n+  +"),
+)
+@example(  # A1698, Review 3: dasselbe mit Base64
+    fest=True,
+    eingaben=(("2wxfogo4mvn4\u00fe\u00fea4\u07fe",), "J3eGZvZ280bXZuNMO\n+w75hNN\n-  ++"),
+)
 @given(fest=st.just(False), eingaben=_t3_eingaben())
 def test_e31_keine_lesart_gibt_frei(fest: bool, eingaben: tuple[tuple[str, ...], str]) -> None:
     """T3 (Leitstand 16.12.): Kein Teil hängt an einer Lesart. Das Netz sperrt, wenn irgendeine
@@ -1758,6 +1766,15 @@ def test_e31_rand_pw_vorn_bleibt() -> None:
     „Daten“: der Leerraum trennt), Präfix und Einrückung der Diff-Zeile bleiben stehen."""
     w = ('8"+000000000', "~00000000000")
     assert schwaerzen("zz0\n+    MDAwMDAwMDAwMD\n+zz", bekannt=w) == f"zz0\n+    {GESCHWAERZT}\n+zz"
+
+
+def test_e31_rand_nur_passende_zeichen() -> None:
+    """A1698, Review 3: Die Erweiterung liest die Zeichen, nicht nur ihre Zahl. Trägt ein
+    Normteil am Rand `-`, bleibt ein Faltenpräfix `+` stehen, das keine Lesart braucht."""
+    aus = schwaerzen("+key=%c3%a4cdefg\n+next line", bekannt=("\u00e4cdefg-xyz",))
+    assert aus == f"+key={GESCHWAERZT}\n+next line"
+    aus = schwaerzen("zz\n+%c3%a4cdefghij rest", bekannt=("ab-\u00e4cdefghij",))
+    assert aus == f"zz\n+{GESCHWAERZT} rest"
 
 
 def test_e31_orakel_positivkontrolle() -> None:

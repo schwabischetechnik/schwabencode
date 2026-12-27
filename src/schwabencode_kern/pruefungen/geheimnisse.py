@@ -799,38 +799,47 @@ def _skelett_spannen(text: str, menge: "_Pruefmenge") -> list[_Spanne]:
 def _rand_erweitert(
     skelett: _Skelett, sicht: str, von: int, bis: int, menge: "_Pruefmenge"
 ) -> tuple[int, int]:
-    """Die Skelettspanne `[von, bis)` als Spanne im Text, an jedem Rand um die `+`/`-` der Lücke
-    erweitert, die ein Normteil mit einem Skelett, das dort beginnt bzw. endet, am Rand tragen
-    kann (A1698): bis so viele wörtliche `+`/`-` (`L`) darin liegen, wie das längste `d_0` bzw.
-    `d_L` hat, oder die Lücke zu Ende ist. Ein Faltenpräfix (`P`) zählt nicht, denn es kann in
-    einer Lesart wegfallen, es verschiebt nur die Grenze; vom Präfix kommt das Zeichen dazu, der
-    Umbruch davor bleibt, wenn er außen liegt. Ein Präfix mit Leerraum dahinter (`Pw`) liegt vorn
-    nie am Wert (Lesart „Daten“: der Leerraum trennt), hinten kann es das letzte Zeichen sein."""
+    """Die Skelettspanne `[von, bis)` als Spanne im Text, an jedem Rand um die Lücke erweitert,
+    soweit ein Normteil, dessen Skelett dort beginnt bzw. endet, sein `+`/`-` am Rand (`d_0` bzw.
+    `d_L`) aus ihr beziehen kann (A1698). Gelesen wie in `_endet_mit` und `_beginnt_mit`, Zeichen
+    für Zeichen: Vorn zählt das äußerste Element, das in einem Lauf bis zum Lückenende das erste
+    Zeichen von `d_0` liefert, hinten das letzte, das das letzte Zeichen von `d_L` liefert (ein
+    Präfix mit Leerraum dahinter nur als letztes Zeichen, sonst fällt es weg). Vom Faltenpräfix
+    kommt nur das Zeichen dazu, der Umbruch davor bleibt, wenn er außen liegt."""
     her, luecken = skelett.herkunft, skelett.luecken
-    vorn = max(
-        (menge.rand_vorn.get(sicht[von : von + k], 0) for k in menge.rand_laengen),
-        default=0,
-    )
-    hinten = max(
-        (menge.rand_hinten.get(sicht[bis - k : bis], 0) for k in menge.rand_laengen if k <= bis),
-        default=0,
-    )
     anfang, ende = her[von], her[bis - 1] + 1
-    zahl = 0
-    for art, _, _, stelle in reversed(luecken[von] if vorn else []):
+    vorn = {d for k in menge.rand_laengen for d in menge.rand_vorn.get(sicht[von : von + k], ())}
+    hinten = {
+        d
+        for k in menge.rand_laengen
+        if k <= bis
+        for d in menge.rand_hinten.get(sicht[bis - k : bis], ())
+    }
+    luecke = luecken[von]
+    for j, (art, _, _, stelle) in enumerate(luecke):
         if art[0] == "L" or (art[0] == "P" and not art.endswith("w")):
-            anfang = stelle
-            zahl += art[0] == "L"
-            if zahl == vorn:
+            if any(_liefert_ab(luecke, j, d) for d in vorn if d[0] == art[1]):
+                anfang = min(anfang, stelle)
                 break
-    zahl = 0
-    for art, _, _, stelle in luecken[bis] if hinten else []:
-        if art[0] in "LP":
-            ende = stelle + 1
-            zahl += art[0] == "L"
-            if zahl == hinten or art.endswith("w"):
+    luecke = luecken[bis]
+    for d in hinten:
+        stellen = {0}
+        for art, _, _, stelle in luecke:
+            if art[0] in "LP" and art[1] == d[-1] and len(d) - 1 in stellen:
+                ende = max(ende, stelle + 1)
+            stellen = _schritt(stellen, art, d)
+            if not stellen:
                 break
     return anfang, ende
+
+
+def _liefert_ab(luecke: list[_Element], j: int, d: str) -> bool:
+    """Kann die Lücke ab Element `j`, das das erste Zeichen von `d` liefert, bis zu ihrem Ende
+    genau `d` liefern?"""
+    stellen = {1}
+    for art, *_ in luecke[j + 1 :]:
+        stellen = _schritt(stellen, art, d)
+    return len(d) in stellen
 
 
 def _direkte_spannen(
@@ -1086,10 +1095,10 @@ class _Pruefmenge:
     # W1: jedes Stück aus `norm_stuecke` mit kürzerem Skelett, zerlegt (`_zerlegen`), als
     # `{L: {Skelett: {(d_0, …, d_L), …}}}`; geprüft exakt über die Lücken (`_kurz_funde`)
     skel_kurz: dict[int, dict[str, frozenset[tuple[str, ...]]]]
-    # A1698: je Skelett eines Normteils mit `+`/`-` am Rand die längste Zahl davon vorn (`d_0`)
-    # bzw. hinten (`d_L`), und die Längen dieser Skelette; nur Skelette mit Randzeichen
-    rand_vorn: dict[str, int]
-    rand_hinten: dict[str, int]
+    # A1698: je Skelett eines Normteils mit `+`/`-` am Rand dessen Randfolgen vorn (`d_0`) bzw.
+    # hinten (`d_L`), und die Längen dieser Skelette; nur Skelette mit Randzeichen
+    rand_vorn: dict[str, frozenset[str]]
+    rand_hinten: dict[str, frozenset[str]]
     rand_laengen: tuple[int, ...]
 
 
@@ -1125,14 +1134,16 @@ def _pruefmenge(werte: tuple[str, ...], rahmen: frozenset[str]) -> _Pruefmenge:
         skelett, zwischen = _zerlegen(w)
         if 0 < len(skelett) < BEKANNT_MIN:  # ein leeres Skelett hat keine Stelle
             skel_kurz.setdefault(len(skelett), {}).setdefault(skelett, set()).add(zwischen)
-    rand_vorn: dict[str, int] = {}
-    rand_hinten: dict[str, int] = {}
+    rand_vorn: dict[str, set[str]] = {}
+    rand_hinten: dict[str, set[str]] = {}
     for w in norm_stuecke | norm_ganze | {f for wert in werte for f in _normformen(wert)}:
+        if w[:1] not in ("+", "-") and w[-1:] not in ("+", "-"):
+            continue  # nur Teile mit `+`/`-` am Rand haben ein `d_0` bzw. `d_L`
         skelett, zwischen = _zerlegen(w)
         if skelett and zwischen[0]:
-            rand_vorn[skelett] = max(rand_vorn.get(skelett, 0), len(zwischen[0]))
+            rand_vorn.setdefault(skelett, set()).add(zwischen[0])
         if skelett and zwischen[-1]:
-            rand_hinten[skelett] = max(rand_hinten.get(skelett, 0), len(zwischen[-1]))
+            rand_hinten.setdefault(skelett, set()).add(zwischen[-1])
     return _Pruefmenge(
         frozenset(stuecke),
         tuple(sorted(ganze)),
@@ -1144,8 +1155,8 @@ def _pruefmenge(werte: tuple[str, ...], rahmen: frozenset[str]) -> _Pruefmenge:
         tuple(sorted({len(s) for s in skel_stuecke})),
         tuple(sorted({_skel(f) for f in norm_ganze})),
         {n: {s: frozenset(ds) for s, ds in je.items()} for n, je in skel_kurz.items()},
-        rand_vorn,
-        rand_hinten,
+        {s: frozenset(ds) for s, ds in rand_vorn.items()},
+        {s: frozenset(ds) for s, ds in rand_hinten.items()},
         tuple(sorted({len(s) for s in (*rand_vorn, *rand_hinten)})),
     )
 
