@@ -2,6 +2,9 @@
 
 ## Unveröffentlicht
 
+- **Schwärzung:** Ein `+` oder `-` direkt am Rand eines bekannten Werts wird mitgeschwärzt, wenn
+  es in einer Lesart des Texts zum Wert gehört, etwa als Base64-Zeichen über einer Diff-Falte oder
+  als kodiertes Zeichen des Werts. Vorher konnte so ein Randzeichen stehen bleiben (A1698).
 - **Lizenz:** englischer Wortlaut in `LICENSE`, deutscher in `LIZENZ` (vorher beide in `LICENSE`),
   damit GitHub die EUPL-1.2 erkennt. Die Wortlaute sind unverändert (A1697).
 - **Veröffentlichung:** GitHub ist das führende Repo. `werkzeuge/veroeffentlichen.sh` prüft vor jedem

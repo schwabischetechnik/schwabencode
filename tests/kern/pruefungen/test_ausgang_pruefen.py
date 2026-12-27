@@ -1679,6 +1679,13 @@ def _zitat(teil: str) -> str:
         kommentar._serialisieren({"patch": "xxxxxxxxxxxyxabcxyz+0189%2fx"}),
     ),
 )
+@example(  # A1698, Review: `-+-` am Rand ist quote_plus der Klartextzeichen `- -` des Werts.
+    fest=True,
+    eingaben=(
+        ("- -ab-cx\u00e4\u00e4\u00e4\u00e4",),
+        kommentar._serialisieren({"patch": " -+-ab\n-cx%c\n+3%a4%c3%a4%c3%a4%c3%a4"}),
+    ),
+)
 @given(fest=st.just(False), eingaben=_t3_eingaben())
 def test_e31_keine_lesart_gibt_frei(fest: bool, eingaben: tuple[tuple[str, ...], str]) -> None:
     """T3 (Leitstand 16.12.): Kein Teil hängt an einer Lesart. Das Netz sperrt, wenn irgendeine
@@ -1692,6 +1699,31 @@ def test_e31_keine_lesart_gibt_frei(fest: bool, eingaben: tuple[tuple[str, ...],
         if fest:
             raise AssertionError(("Festfall verworfen", x)) from fehler
         raise
+
+
+def test_e31_rand_plus_gemischte_lesart() -> None:
+    """A1698 (Hypothesis-Fund der Abnahme vom 27.12.2026): In der gemischten Lesart „Präfix der
+    ersten Falte bleibt, der zweiten nicht“ steht `+MDAwMDAwMDA`, Base64 mit Versatz 2 eines
+    Werts; das `+` ist ein Zeichen der Form. Der Kern ersetzt es mit (vorher blieb es stehen).
+    Alle Prüfungen von T3 bis zur Deckung laufen hier; das Urteil über die stehengebliebenen
+    Stücke ist `mehrdeutig` (das `\\n` zwischen den Ersetzungen kann jede der beiden Falten
+    sein), deshalb ist der Fall kein Festfall von T3, der ihn verwürfe (B1)."""
+    w = ('8"+000000000', "~00000000000")
+    x = kommentar._serialisieren({"patch": '8\\"+000000000\n+M\n+DAwMDAwMDAwMD'})
+    for b in w:
+        if _in_lesart(_normteile_ab_8((b,)), x):
+            assert _gesperrt(x, (b,)), (x, b)
+    aus, ersetzt = geheimnisse._schwaerzen(x, w, False)
+    assert aus == schwaerzen(x, bekannt=w)
+    assert not _in_lesart(_normteile_ab_8(w), aus), aus
+    roh = _sucher(_rohmenge(w))
+    assert not any(roh(sicht) for sicht in (aus, aus.replace(MASKE, "-"))), aus
+    assert schwaerzen_und_pruefen(x, bekannt=w) == aus
+    orakel = _orakelspannen(x, w)
+    rand = x.index("+M")
+    assert any(a == rand for a, _ in orakel), orakel
+    assert all(any(v <= a and e <= b for v, b, _ in ersetzt) for a, e in orakel), (orakel, ersetzt)
+    assert _ganz_ersetzt(x, aus, orakel) == "mehrdeutig"
 
 
 def test_e31_orakel_positivkontrolle() -> None:

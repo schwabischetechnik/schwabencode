@@ -776,8 +776,11 @@ def _bekannte_spannen(text: str, roh: _Suche, norm: _Suche) -> list[_Spanne]:
 def _skelett_spannen(text: str, menge: "_Pruefmenge") -> list[_Spanne]:
     """E31: Die Fundstellen der Skelettstücke und der ganzen Skelettformen im gefalteten Skelett
     von `text`, dazu die kurzen Fenster (W1), über die Herkunft auf den Text zurückgebildet: Die
-    Spanne umfasst dann auch die Falten und `+`/`-` dazwischen. Dazu der Skelett-Kopf (F5): Trifft
-    `_kopf_trifft`, zählt der ganze Block als Spanne. Dieselben Sichten wie im Netz."""
+    Spanne umfasst dann auch die Falten und `+`/`-` dazwischen. An jedem Rand kommen aus der Lücke
+    so viele `+`/`-` dazu, wie ein Normteil mit diesem Skelett dort trägt (`_rand_erweitert`):
+    Je nach Lesart ist so ein Zeichen Base64 oder ein wörtliches Zeichen des Werts (A1698). Dazu
+    der Skelett-Kopf (F5): Trifft `_kopf_trifft`, zählt der ganze Block als Spanne.
+    Dieselben Sichten wie im Netz."""
     skelett = _skelett(text)
     sicht = skelett.sicht.translate(_FALT)
     spannen = _stueck_spannen(sicht, menge.skel_stuecke, menge.skel_laengen)
@@ -787,9 +790,32 @@ def _skelett_spannen(text: str, menge: "_Pruefmenge") -> list[_Spanne]:
         while ab != -1:
             spannen.append((ab, ab + len(form), "bekannt"))
             ab = sicht.find(form, ab + 1)
-    her = skelett.herkunft
-    zurueck = [(her[von], her[bis - 1] + 1, art) for von, bis, art in spannen]
+    zurueck = [
+        (*_rand_erweitert(skelett, sicht, von, bis, menge), art) for von, bis, art in spannen
+    ]
     return zurueck + _kopf_spannen(skelett, len(text))
+
+
+def _rand_erweitert(
+    skelett: _Skelett, sicht: str, von: int, bis: int, menge: "_Pruefmenge"
+) -> tuple[int, int]:
+    """Die Skelettspanne `[von, bis)` als Spanne im Text, an jedem Rand um die `+`/`-` der Lücke
+    erweitert, die ein Normteil mit dem Skelett am Rand dort tragen kann (A1698): höchstens so
+    viele, wie das längste `d_0` bzw. `d_L` eines solchen Normteils hat. Ein `+`/`-` ist ein
+    wörtliches Zeichen (`L`) oder das Präfix einer Falte (`P`); vom Präfix kommt nur das Zeichen
+    dazu, der Umbruch davor bleibt, wenn er außen liegt."""
+    her, luecken = skelett.herkunft, skelett.luecken
+    laengen = [k for k in menge.rand_laengen if k <= bis - von]
+    vorn = max((menge.rand_vorn.get(sicht[von : von + k], 0) for k in laengen), default=0)
+    hinten = max((menge.rand_hinten.get(sicht[bis - k : bis], 0) for k in laengen), default=0)
+    anfang, ende = her[von], her[bis - 1] + 1
+    zeichen = [e[3] for e in luecken[von] if e[0][0] in "LP"]
+    if vorn and zeichen:
+        anfang = zeichen[-min(vorn, len(zeichen))]
+    zeichen = [e[3] for e in luecken[bis] if e[0][0] in "LP"]
+    if hinten and zeichen:
+        ende = zeichen[min(hinten, len(zeichen)) - 1] + 1
+    return anfang, ende
 
 
 def _direkte_spannen(
@@ -1045,6 +1071,11 @@ class _Pruefmenge:
     # W1: jedes Stück aus `norm_stuecke` mit kürzerem Skelett, zerlegt (`_zerlegen`), als
     # `{L: {Skelett: {(d_0, …, d_L), …}}}`; geprüft exakt über die Lücken (`_kurz_funde`)
     skel_kurz: dict[int, dict[str, frozenset[tuple[str, ...]]]]
+    # A1698: je Skelett eines Normteils mit `+`/`-` am Rand die längste Zahl davon vorn (`d_0`)
+    # bzw. hinten (`d_L`), und die Längen dieser Skelette; nur Skelette mit Randzeichen
+    rand_vorn: dict[str, int]
+    rand_hinten: dict[str, int]
+    rand_laengen: tuple[int, ...]
 
 
 @functools.lru_cache(maxsize=8)
@@ -1079,6 +1110,14 @@ def _pruefmenge(werte: tuple[str, ...], rahmen: frozenset[str]) -> _Pruefmenge:
         skelett, zwischen = _zerlegen(w)
         if 0 < len(skelett) < BEKANNT_MIN:  # ein leeres Skelett hat keine Stelle
             skel_kurz.setdefault(len(skelett), {}).setdefault(skelett, set()).add(zwischen)
+    rand_vorn: dict[str, int] = {}
+    rand_hinten: dict[str, int] = {}
+    for w in norm_stuecke | norm_ganze:
+        skelett, zwischen = _zerlegen(w)
+        if skelett and zwischen[0]:
+            rand_vorn[skelett] = max(rand_vorn.get(skelett, 0), len(zwischen[0]))
+        if skelett and zwischen[-1]:
+            rand_hinten[skelett] = max(rand_hinten.get(skelett, 0), len(zwischen[-1]))
     return _Pruefmenge(
         frozenset(stuecke),
         tuple(sorted(ganze)),
@@ -1090,6 +1129,9 @@ def _pruefmenge(werte: tuple[str, ...], rahmen: frozenset[str]) -> _Pruefmenge:
         tuple(sorted({len(s) for s in skel_stuecke})),
         tuple(sorted({_skel(f) for f in norm_ganze})),
         {n: {s: frozenset(ds) for s, ds in je.items()} for n, je in skel_kurz.items()},
+        rand_vorn,
+        rand_hinten,
+        tuple(sorted({len(s) for s in (*rand_vorn, *rand_hinten)})),
     )
 
 
