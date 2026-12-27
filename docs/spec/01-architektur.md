@@ -32,7 +32,7 @@ Name nach E20: Anzeigename „Schwabencode“, technischer Kurzname `schwabencod
 
 ```
 /
-├── LICENSE                      EUPL-1.2, deutscher und englischer Wortlaut (E19)
+├── LICENSE                      EUPL-1.2, englischer Wortlaut (E19; deutscher in LIZENZ, A1697)
 ├── README.md
 ├── Makefile
 ├── pyproject.toml

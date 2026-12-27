@@ -71,13 +71,14 @@ Code-Kommentaren stehen deshalb Rollen und Ablagen aus dieser Zeit:
   ihrer Ursprungsfassung. Die liegt unverändert unter `werkzeuge/ursprung/`, damit die Abnahme
   auch in einem Klon ohne Git-Geschichte läuft. Ein Test prüft ihre SHA-256; die Datei wird nie
   bearbeitet.
-- Die öffentliche Fassung entsteht mit `werkzeuge/veroeffentlichen.sh <ref> --muster <datei>
-  [--zweig <name>]` aus einem Commit. Ausgelassen wird, was `.gitattributes` mit `export-ignore`
-  markiert (interne Arbeitsdateien). Das Skript prüft die übrigen Dateien gegen eine Musterdatei
-  mit Wörtern, die nicht hinausgehen dürfen. Diese Datei liegt außerhalb des Repos, weil sie die
-  Wörter selbst enthält. Mit `--zweig` setzt es einen lokalen Zweig mit genau einem Commit ohne
-  Vorgänger. Rückgabe 0 heißt sauber, 1 heißt Fund, 2 heißt Aufruf- oder Prüffehler.
+- Das Repo auf GitHub ist das führende. Was dort landet, ist dauerhaft öffentlich. Vor jedem Push
+  prüft `werkzeuge/veroeffentlichen.sh <ref> --muster <datei> [--seit <commit> | --neu-gegen
+  <remote>]` den ganzen Baum von `<ref>` und jeden neuen Commit: Autor, Committer, Nachricht, jeden
+  neuen Dateistand (auch Zwischenstände und Binärdateien) und jeden neuen Pfad. Die Musterdatei mit
+  den Wörtern, die nicht hinausgehen dürfen, liegt außerhalb des Repos, weil sie die Wörter selbst
+  enthält. Interne Arbeitsdateien sind in `.gitattributes` mit `export-ignore` markiert und dürfen
+  nie versioniert werden. Rückgabe 0 heißt sauber, 1 heißt Fund, 2 heißt Aufruf- oder Prüffehler.
 
 ## Lizenz
 
-Beiträge stehen unter der EUPL 1.2 wie das ganze Projekt (`LICENSE`).
+Beiträge stehen unter der EUPL 1.2 wie das ganze Projekt (`LICENSE` englisch, `LIZENZ` deutsch).

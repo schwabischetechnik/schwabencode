@@ -96,7 +96,7 @@ Einstellungen kommen aus Umgebungsvariablen. Vorlage: `.env.beispiel`.
 
 ## Lizenz
 
-EUPL 1.2, Wortlaut deutsch und englisch in `LICENSE`.
+EUPL 1.2. Der englische Wortlaut steht in `LICENSE`, der deutsche in `LIZENZ`.
 
 ## In English
 

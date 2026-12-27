@@ -2,14 +2,18 @@
 
 ## Unveröffentlicht
 
-- **Doku:** neue README für Außenstehende (mit Bild der Aufgabenseite und englischer
-  Zusammenfassung), `CONTRIBUTING.md`, `SECURITY.md`; datierte Hinweise in den Dokumenten der Bauzeit.
-- **Abnahme:** läuft ohne Git-Geschichte, die Ursprungsfassung der Tabelle 12 liegt unter
-  `werkzeuge/ursprung/`.
-- **Veröffentlichung:** `.gitattributes` hält interne Arbeitsdateien aus der öffentlichen Fassung
-  heraus, `werkzeuge/veroeffentlichen.sh` erzeugt und prüft sie.
+- **Lizenz:** englischer Wortlaut in `LICENSE`, deutscher in `LIZENZ` (vorher beide in `LICENSE`),
+  damit GitHub die EUPL-1.2 erkennt. Die Wortlaute sind unverändert (A1697).
+- **Veröffentlichung:** GitHub ist das führende Repo. `werkzeuge/veroeffentlichen.sh` prüft vor jedem
+  Push auch jeden neuen Commit (`--seit`, `--neu-gegen`); die Erzeugung eines geschichtslosen
+  Zweigs entfällt.
 
-## 1.1.0 (23.12.2026)
+## 1.1.0 (23.12.2026, auf GitHub seit 27.12.2026)
+
+Am Produktcode unverändert kamen mit der Veröffentlichung auf GitHub hinzu: eine README für
+Außenstehende (mit Bild der Aufgabenseite und englischer Zusammenfassung), `CONTRIBUTING.md`,
+`SECURITY.md`, datierte Hinweise in den Dokumenten der Bauzeit und eine Abnahme, die ohne
+Git-Geschichte läuft (Ursprungsfassung der Tabelle 12 unter `werkzeuge/ursprung/`).
 
 Für den ersten Probebetrieb.
 
