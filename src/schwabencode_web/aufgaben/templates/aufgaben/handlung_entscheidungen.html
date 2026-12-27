@@ -1,14 +1,15 @@
 {% extends "rahmen.html" %}{% load i18n %}
 {% block titel %}{% translate "Offene Entscheidungen" %} · {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block brotkrumen %}{% include "aufgaben/_brotkrumen.html" %}{% endblock %}
 {% block inhalt %}
 {% include "aufgaben/handlung_teil_kopf.html" %}
 <h1>{% translate "Offene Entscheidungen" %}</h1>
-<p>{% translate "Je Frage eine Antwort. Bei „Eigene Antwort“ ist die Anmerkung Pflicht." %}</p>
+<p class="leise">{% translate "Je Frage eine Antwort. Bei „Eigene Antwort“ ist die Anmerkung Pflicht." %}</p>
 <form method="post" action="{% url 'entscheidungen' projekt.kurz aufgabe.pk %}">
   {% csrf_token %}{{ form.erwartete_version }}
   {{ form.non_field_errors }}
   {% for b in bloecke %}
-  <section aria-labelledby="entscheidung-{{ b.e.nr }}">
+  <section class="karte entscheidung" aria-labelledby="entscheidung-{{ b.e.nr }}">
     <h2 id="entscheidung-{{ b.e.nr }}">{{ b.e.nr }} · {{ b.e.frage }}</h2>
     <dl>
       <dt>{% translate "Was" %}</dt><dd>{{ b.e.frage }}</dd>
@@ -24,6 +25,6 @@
   {% empty %}
   <p>{% translate "Der Plan nennt keine offenen Entscheidungen." %}</p>
   {% endfor %}
-  <button type="submit">{% translate "Antworten absenden" %}</button>
+  <p class="zeile"><button type="submit" class="absenden">{% translate "Antworten absenden" %}</button> <span class="noch-offen">{% translate "Noch nicht jede Frage beantwortet" %}</span></p>
 </form>
 {% endblock %}

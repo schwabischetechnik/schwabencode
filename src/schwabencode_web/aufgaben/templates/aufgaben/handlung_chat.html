@@ -1,5 +1,6 @@
 {% extends "rahmen.html" %}{% load i18n %}
 {% block titel %}{% translate "Planungs-Chat" %} · {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block brotkrumen %}{% include "aufgaben/_brotkrumen.html" %}{% endblock %}
 {% block inhalt %}
 {% include "aufgaben/handlung_teil_kopf.html" %}
 <h1>{% translate "Planungs-Chat" %}</h1>
@@ -37,7 +38,7 @@
 {% if darf_entwurf %}
 <form method="post" action="{% url 'chat' projekt.kurz aufgabe.pk %}">
   {% csrf_token %}<input type="hidden" name="erwartete_version" id="version-entwurf" value="{{ version }}">
-  <button type="submit" name="aktion" value="entwurf">{% translate "Entwurf erzeugen" %}</button>
+  <button class="neben" type="submit" name="aktion" value="entwurf">{% translate "Entwurf erzeugen" %}</button>
 </form>
 {% endif %}
 {% if darf_ueberspringen %}
@@ -46,7 +47,7 @@
   <form method="post" action="{% url 'chat' projekt.kurz aufgabe.pk %}">
     {% csrf_token %}<input type="hidden" name="erwartete_version" id="version-ueberspringen" value="{{ ueberspringen.erwartete_version.value|default_if_none:version }}">
     <div>{{ ueberspringen.grund.label_tag }} {{ ueberspringen.grund }} {{ ueberspringen.grund.errors }}</div>
-    <button type="submit" name="aktion" value="ueberspringen">{% translate "Chat überspringen" %}</button>
+    <button class="neben" type="submit" name="aktion" value="ueberspringen">{% translate "Chat überspringen" %}</button>
   </form>
 </section>
 {% endif %}

@@ -10,10 +10,10 @@
     <input type="hidden" name="#{{ feld.name }}" value="{{ feld.anzahl }}">
     {% for feld in feld.kinder %}
       <div>{% include "aufgaben/schritt_feld.html" %}
-      <button type="submit" name="liste" value="-{{ feld.name }}" formnovalidate>{% translate "Eintrag entfernen" %} ({{ feld.beschriftung }})</button></div>
+      <button class="neben" type="submit" name="liste" value="-{{ feld.name }}" formnovalidate>{% translate "Eintrag entfernen" %} ({{ feld.beschriftung }})</button></div>
     {% empty %}<p>{% translate "Keine Einträge." %}</p>
     {% endfor %}
-    {% if feld.mit_aufnahme %}<button type="submit" name="liste" value="+{{ feld.name }}" formnovalidate>{% translate "Eintrag hinzufügen" %}</button>{% endif %}
+    {% if feld.mit_aufnahme %}<button class="neben" type="submit" name="liste" value="+{{ feld.name }}" formnovalidate>{% translate "Eintrag hinzufügen" %}</button>{% endif %}
   {% else %}
     {% for wert, text in feld.optionen %}<label><input type="checkbox" name="{{ feld.name }}" value="{{ wert }}"{% if wert in feld.gewaehlt %} checked{% endif %}> {{ text }}</label>
     {% endfor %}

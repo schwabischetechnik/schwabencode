@@ -5,6 +5,20 @@ und was dort Vorrang hat. Sie ist die Vorgabe für die Bildentwürfe und für di
 Inhalte eine Seite hat, legt weiterhin `docs/spec/09-oberflaeche-und-rechte.md` §4 fest. Diese Datei
 regelt, **wie stark** etwas hervortritt.
 
+## Entscheidung zur Gestaltung
+
+Der Eigentümer hat am 27.12.2026 aus drei Bildrichtungen gewählt (Wortlaut): „A vom Aufbau her, B vom Stil
+her. C vom Stil her als Nachtmodus, aber immer Aufbau A“. Die zweite Bildrunde hat er freigegeben („Ja passt
+so“). Daraus folgt:
+
+- **Aufbau:** Seitenleiste links mit Logo und Anzeigename, „Wartet auf mich“ mit Zähler, „Projekte“ und für
+  Instanz-Admins „Verwaltung“; Version unten. Oben eine dünne Kopfzeile mit Brotkrumen links, Konto und
+  Abmelden rechts. Auf schmalen Bildschirmen wandert die Seitenleiste nach oben.
+- **Heller Modus:** gebrochenes Weiß, Seitenleiste in Leinen, Waldgrün als Akzent, Salbei für die aktuelle
+  Seite, Überschriften mit Serifen.
+- **Dunkler Modus:** dunkler Grund, Cyan als Akzent, Petrol für die aktuelle Seite, derselbe Aufbau.
+- Beide Modi sind ein Stylesheet mit zwei Farbsätzen; der Modus folgt der Systemeinstellung.
+
 ## Grundsatz
 
 Vorgabe des Eigentümers (27.12.2026, Wortlaut):

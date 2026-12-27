@@ -2,6 +2,12 @@
 
 ## Unveröffentlicht
 
+- **Oberfläche:** neue Gestaltung für alle Seiten nach `docs/gestaltung/masken.md`. Seitenleiste mit
+  „Wartet auf mich“, Projekten und Verwaltung, Kopfzeile mit Brotkrumen und Konto. Heller Modus in
+  warmen Tönen mit Waldgrün, dunkler Modus mit Cyan, beide nach Systemeinstellung. Die Tafel zeigt die
+  acht Schritte als Spalten, die Aufgabe den aktuellen Schritt als Karte, die Unterlagen als Reiter.
+  Formularziele, Feldnamen und Rechte sind unverändert. Neue Texte: „Zum Inhalt“, „Verwaltung“,
+  „Noch nicht jede Frage beantwortet“, „Gescheiterte Zeilen“.
 - **Befundprüfung:** Die Linse „Absicht“ sieht bei den Commit-Betreffzeilen nur noch die von
   Menschen. Die Betreffe der Arbeitsschleife (`Schritt <nr>: <ziel>`) sind Plantext, und den Plan
   sieht die Linse nicht (A1699).

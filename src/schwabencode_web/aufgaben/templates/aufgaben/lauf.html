@@ -1,14 +1,14 @@
 {% extends "rahmen.html" %}{% load i18n %}
 {% block titel %}{% translate "Lauf" %} {{ lauf.nummer }} · {{ zeile.titel }} – {{ sc_anzeigename }}{% endblock %}
+{% block brotkrumen %}<nav class="brotkrumen" aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › <a href="{% url 'aufgabe' projekt.kurz aufgabe.pk %}">{% translate "Aufgabe" %} {{ marke }}</a> › {% translate "Lauf" %} {{ lauf.nummer }}</nav>{% endblock %}
 {% block inhalt %}
-<nav aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › <a href="{% url 'aufgabe' projekt.kurz aufgabe.pk %}">{% translate "Aufgabe" %} {{ marke }}</a> › {% translate "Lauf" %} {{ lauf.nummer }}</nav>
 <p>{% translate "Aufgabe" %} {{ marke }} · {{ projekt.name }}</p>
 <h1>{% translate "Lauf" %} {{ lauf.nummer }} · {{ zeile.titel }}</h1>
 {% if lauf.fehler %}<p role="alert">{% translate "Fehler" %}: {{ lauf.fehler }}</p>{% endif %}
 {% if vermerk_baustufe %}<p id="vermerk-baustufe">{{ vermerk_baustufe }}</p>{% endif %}
 
-<section aria-labelledby="laufdaten-titel">
-  <h2 id="laufdaten-titel">{% translate "Laufdaten" %}</h2>
+<details class="karte">
+  <summary id="laufdaten-titel">{% translate "Laufdaten" %} · {{ zeile.zustand }} · {{ zeile.art }}{% if zeile.dauer %} · {{ zeile.dauer }}{% endif %}{% if lauf.modell %} · {{ lauf.modell }}{% endif %}</summary>
   <dl>
     <dt>{% translate "Zustand" %}</dt><dd>{{ zeile.zustand }}</dd>
     <dt>{% translate "Art" %}</dt><dd>{{ zeile.art }}</dd>
@@ -27,14 +27,15 @@
     <dt>{% translate "Eingabe-Hash" %}</dt><dd><code>{{ lauf.eingabe_hash|default:"–" }}</code></dd>
   </dl>
   {% if kommentar_url %}<p><a href="{{ kommentar_url }}">{% translate "Forgejo-Kommentar" %}</a></p>{% endif %}
-</section>
+</details>
 
 <section aria-labelledby="inhalte-titel">
-  <h2 id="inhalte-titel">{% translate "Laufinhalte" %}</h2>
-  <nav aria-label="{% translate 'Laufinhalte' %}">
-    <a href="#ergebnis">{% translate "Ergebnis" %}</a> · <a href="#eingabepaket">{% translate "Eingabepaket" %}</a> · <a href="#rohausgaben">{% translate "Rohausgaben" %}</a> · <a href="#werkzeugaufrufe">{% translate "Werkzeugaufrufe" %}</a> · <a href="#protokoll">{% translate "Protokoll" %}</a>
+  <h2 id="inhalte-titel" class="unsichtbar">{% translate "Laufinhalte" %}</h2>
+  {% if annahme_url %}<p><a class="knopf" href="{{ annahme_url }}">{% translate "Ergebnis annehmen oder zurückweisen" %}</a></p>{% endif %}
+  <nav class="reiter-navi" aria-label="{% translate 'Laufinhalte' %}">
+    <a href="#ergebnis">{% translate "Ergebnis" %}</a> <a href="#eingabepaket">{% translate "Eingabepaket" %}</a> <a href="#rohausgaben">{% translate "Rohausgaben" %}</a> <a href="#werkzeugaufrufe">{% translate "Werkzeugaufrufe" %}</a> <a href="#protokoll">{% translate "Protokoll" %}</a>
   </nav>
-  {% if annahme_url %}<p><a href="{{ annahme_url }}">{% translate "Ergebnis annehmen oder zurückweisen" %}</a></p>{% endif %}
+  <div class="reiter">
 
   <section id="ergebnis">
     <h3>{% translate "Ergebnis" %}</h3>
@@ -61,14 +62,14 @@
   <section id="werkzeugaufrufe">
     <h3>{% translate "Werkzeugaufrufe" %}</h3>
     {% if werkzeugaufrufe %}
-    <table>
+    <div class="tabelle-rahmen"><table>
       <thead><tr><th scope="col">{% translate "Nr." %}</th><th scope="col">{% translate "Werkzeug" %}</th><th scope="col">{% translate "Argumente" %}</th><th scope="col">{% translate "Erfolg" %}</th><th scope="col">{% translate "Dauer" %}</th><th scope="col">{% translate "Ergebnis" %}</th></tr></thead>
       <tbody>
       {% for w in werkzeugaufrufe %}
         <tr><td>{{ w.aufruf.nummer }}</td><td>{{ w.aufruf.werkzeug }}</td><td><pre>{{ w.argumente }}</pre></td><td>{% if w.aufruf.erfolg %}{% translate "ja" %}{% else %}{% translate "nein" %}{% endif %}</td><td>{{ w.dauer }}</td><td><pre>{{ w.aufruf.ergebnis }}</pre></td></tr>
       {% endfor %}
       </tbody>
-    </table>
+    </table></div>
     {% else %}<p>{% translate "Keine Werkzeugaufrufe." %}</p>{% endif %}
   </section>
 
@@ -76,5 +77,6 @@
     <h3>{% translate "Protokoll" %}</h3>
     {% if protokoll %}<ol>{% for p in protokoll %}<li><pre>{{ p }}</pre></li>{% endfor %}</ol>{% else %}<p>{% translate "Kein Protokoll." %}</p>{% endif %}
   </section>
+  </div>
 </section>
 {% endblock %}

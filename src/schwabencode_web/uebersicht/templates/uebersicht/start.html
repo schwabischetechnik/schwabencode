@@ -4,16 +4,16 @@
 <h1>{% translate "Wartet auf mich" %}</h1>
 {% if not anzahl %}
   <p>{% translate "Nichts wartet auf dich." %}</p>
-  <p><span aria-hidden="true">✓</span> {% translate "Wenn eine Aufgabe deine Rolle braucht, erscheint sie hier." %}</p>
+  <p class="leise"><span aria-hidden="true">✓</span> {% translate "Wenn eine Aufgabe deine Rolle braucht, erscheint sie hier." %}</p>
 {% endif %}
 
 {% if stoerungen %}
 <section aria-labelledby="stoerungen-titel">
   <h2 id="stoerungen-titel">{% translate "Störungen" %}</h2>
-  <ul>
+  <ul class="eingang">
   {% for e in stoerungen %}
-    <li role="alert"><span aria-hidden="true">!</span> {% translate "Störung" %}{% if e.b.projekt %} · {{ e.b.projekt.name }}{% endif %} · {{ e.b.text }} · <time datetime="{{ e.b.angelegt_am|date:'c' }}">{{ e.b.angelegt_am|date:"d.m.Y H:i" }}</time>
-      <form method="post" action="{% url 'eingang_gelesen' e.b.pk %}">{% csrf_token %}<button type="submit">{% translate "Gelesen" %}</button></form>
+    <li role="alert"><span><span aria-hidden="true">!</span> {% translate "Störung" %}{% if e.b.projekt %} · {{ e.b.projekt.name }}{% endif %} · {{ e.b.text }}</span> <time datetime="{{ e.b.angelegt_am|date:'c' }}">{{ e.b.angelegt_am|date:"d.m.Y H:i" }}</time>
+      <form method="post" action="{% url 'eingang_gelesen' e.b.pk %}">{% csrf_token %}<button type="submit" class="neben">{% translate "Gelesen" %}</button></form>
     </li>
   {% endfor %}
   </ul>
@@ -22,14 +22,14 @@
 
 {% for g in gruppen %}
 <section>
-  <h2>{{ g.name }} <span>({{ g.eintraege|length }})</span></h2>
+  <h2>{{ g.name }} <span class="leise">({{ g.eintraege|length }})</span></h2>
   <table>
-    <thead><tr><th scope="col">{% translate "Art" %}</th><th scope="col">{% translate "Aufgabe" %}</th><th scope="col">{% translate "Schritt" %}</th><th scope="col">{% translate "Offen seit" %}</th></tr></thead>
+    <thead><tr><th scope="col">{% translate "Aufgabe" %}</th><th scope="col">{% translate "Art" %}</th><th scope="col">{% translate "Schritt" %}</th><th scope="col">{% translate "Offen seit" %}</th></tr></thead>
     <tbody>
     {% for e in g.eintraege %}
       <tr>
-        <td><span aria-hidden="true">◷</span> {{ e.art }}</td>
         <td>{% if e.url %}<a href="{{ e.url }}">{{ e.marke }} · {{ e.aufgabe.titel }}</a>{% else %}{{ e.b.text }}{% endif %}</td>
+        <td><span aria-hidden="true">◷</span> {{ e.art }}</td>
         <td>{{ e.schritt }}</td>
         <td><time datetime="{{ e.b.angelegt_am|date:'c' }}">{{ e.b.angelegt_am|date:"d.m.Y H:i" }}</time></td>
       </tr>
@@ -39,13 +39,13 @@
 </section>
 {% endfor %}
 
-<section aria-labelledby="projekte-titel">
+<section id="projekte" aria-labelledby="projekte-titel">
   <h2 id="projekte-titel">{% translate "Meine Projekte" %}</h2>
   {% for m in meine %}
-    <article>
-      <h3><a href="{% url 'tafel' m.projekt.kurz %}">{{ m.projekt.name }}</a></h3>
+    <article class="karte projektzeile">
+      <h3><a href="{% url 'tafel' m.projekt.kurz %}">{{ m.projekt.name }}</a> <span class="kennung">{{ m.projekt.kurz }}</span></h3>
       <p>{% blocktranslate count n=m.aktiv %}{{ n }} aktive Aufgabe{% plural %}{{ n }} aktive Aufgaben{% endblocktranslate %} · {% blocktranslate count n=m.freigaben %}{{ n }} offene Freigabe{% plural %}{{ n }} offene Freigaben{% endblocktranslate %}</p>
-      <p>{% for u in m.stand %}{{ u.name }} {% if u.commit %}<code>{{ u.commit }}</code>{% else %}{% translate "kein Stand" %}{% endif %}{% if u.smoke_gescheitert %} <span aria-hidden="true">⚠</span> {% translate "Smoke-Test gescheitert" %}{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+      <p>{% for u in m.stand %}{{ u.name }} {% if u.commit %}<code>{{ u.commit }}</code>{% else %}{% translate "kein Stand" %}{% endif %}{% if u.smoke_gescheitert %} <span class="kennzeichen k-fehler"><span aria-hidden="true">⚠</span> {% translate "Smoke-Test gescheitert" %}</span>{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
     </article>
   {% empty %}
     <p>{% translate "Du siehst noch kein Projekt." %}</p>

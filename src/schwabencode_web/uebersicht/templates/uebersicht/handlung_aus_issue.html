@@ -1,7 +1,7 @@
 {% extends "rahmen.html" %}{% load i18n %}
 {% block titel %}{% translate "Aufgabe aus Issue" %} · {{ projekt.name }} – {{ sc_anzeigename }}{% endblock %}
+{% block brotkrumen %}<nav class="brotkrumen" aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › {% translate "Aufgabe aus Issue" %}</nav>{% endblock %}
 {% block inhalt %}
-<nav aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › {% translate "Aufgabe aus Issue" %}</nav>
 <h1>{% translate "Aufgabe aus Issue" %}</h1>
 {% if meldung %}<p class="hinweis" role="alert">{{ meldung }}</p>{% endif %}
 {% if issue %}
@@ -18,6 +18,6 @@
 <form method="post" action="{% url 'aus_issue' projekt.kurz %}">
   {% csrf_token %}
   <div>{{ form.nr.label_tag }} {{ form.nr }} {{ form.nr.errors }}</div>
-  <button type="submit" name="aktion" value="lesen">{% translate "Issue lesen" %}</button>
+  <button class="neben" type="submit" name="aktion" value="lesen">{% translate "Issue lesen" %}</button>
 </form>
 {% endblock %}

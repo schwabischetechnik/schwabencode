@@ -1,16 +1,30 @@
 {% extends "basis.html" %}{% load i18n %}
-{% comment %}Seitenrahmen der angemeldeten Seiten (09 §5): Konto und, für Instanz-Admins, die Verwaltung.{% endcomment %}
-{% block eingang %}{% if user.is_authenticated %}
-      <a href="{% url 'start' %}">{% translate "Wartet auf mich" %} <span>({{ sc_eingang_zahl|default:0 }})</span></a>
-{% endif %}{% endblock %}
-{% block konto %}{% if user.is_authenticated %}
-      <a href="{% url 'konto' %}">{{ user.anzeigename }}</a>
+{% comment %}Seitenrahmen der angemeldeten Seiten (09 §5, docs/gestaltung/masken.md „Rahmen“): Seitenleiste mit
+„Wartet auf mich“, Projekten und, für Instanz-Admins, der Verwaltung; Kopfzeile mit Brotkrumen und Konto.
+Die Markierung folgt dem Pfad.{% endcomment %}
+{% block leiste %}{% if user.is_authenticated %}{% with p=request.path %}
+    <nav class="navi" aria-label="{% translate 'Hauptnavigation' %}">
+      <a href="{% url 'start' %}"{% if p == "/" %} aria-current="page"{% endif %}>{% translate "Wartet auf mich" %} <span>{{ sc_eingang_zahl|default:0 }}</span></a>
+      <a href="{% url 'start' %}#projekte"{% if p|slice:":3" == "/p/" %} aria-current="true"{% endif %}>{% translate "Projekte" %}</a>
       {% if user.ist_instanz_admin %}
-      <a href="{% url 'instanz_projekte' %}">{% translate "Projekte" %}</a>
-      <a href="{% url 'instanz_nutzer' %}">{% translate "Nutzer" %}</a>
-      <a href="{% url 'instanz_modelle' %}">{% translate "Modellprofile" %}</a>
-      <a href="{% url 'instanz_verbindungen' %}">{% translate "Verbindungen" %}</a>
-      <a href="{% url 'instanz_betrieb' %}">{% translate "Betrieb" %}</a>
+      <details class="verwaltung{% if p|slice:":9" == "/instanz/" %} hier{% endif %}"{% if p|slice:":9" == "/instanz/" %} open{% endif %}>
+        <summary>{% translate "Verwaltung" %}</summary>
+        <a href="{% url 'instanz_projekte' %}"{% if "/instanz/projekte/" in p %} aria-current="page"{% endif %}>{% translate "Projekte" %}</a>
+        <a href="{% url 'instanz_nutzer' %}"{% if "/instanz/nutzer/" in p %} aria-current="page"{% endif %}>{% translate "Nutzer" %}</a>
+        <a href="{% url 'instanz_modelle' %}"{% if "/instanz/modelle/" in p %} aria-current="page"{% endif %}>{% translate "Modellprofile" %}</a>
+        <a href="{% url 'instanz_verbindungen' %}"{% if "/instanz/verbindungen/" in p %} aria-current="page"{% endif %}>{% translate "Verbindungen" %}</a>
+        <a href="{% url 'instanz_betrieb' %}"{% if "/instanz/betrieb/" in p %} aria-current="page"{% endif %}>{% translate "Betrieb" %}</a>
+      </details>
       {% endif %}
+    </nav>
+{% endwith %}{% endif %}{% endblock %}
+{% block oben %}{% if user.is_authenticated %}
+  <div class="oben">
+    {% block brotkrumen %}{% endblock %}
+    {% block projektwahl %}{% endblock %}
+    <div class="konto">
+      <a href="{% url 'konto' %}">{{ user.anzeigename }}</a>
       <form method="post" action="{% url 'abmelden' %}" class="abmelden">{% csrf_token %}<button type="submit">{% translate "Abmelden" %}</button></form>
+    </div>
+  </div>
 {% endif %}{% endblock %}

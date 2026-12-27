@@ -1,11 +1,11 @@
 {% load i18n %}{% comment %}Kopfleiste und Spalten der Tafel (09 §4 „Übersicht“). htmx lädt diesen Teil alle 15 s neu.{% endcomment %}
 <div id="tafel" hx-get="{{ request.path }}" hx-trigger="every 15s" hx-swap="outerHTML">
-  <div class="tafel-kopfleiste">
+  <div class="tafel-kopfleiste kennzahlen">
     {% for u in stand %}
     <section aria-label="{{ u.name }}">
       <p>{{ u.name }}</p>
       {% if u.commit %}
-        <p><code>{{ u.commit }}</code>{% if u.smoke_gescheitert %} <strong><span aria-hidden="true">⚠</span> {% translate "Smoke-Test gescheitert" %}</strong>{% endif %}</p>
+        <p><span class="kennzeichen{% if u.smoke_gescheitert %} k-fehler{% endif %}"><code>{{ u.commit }}</code></span>{% if u.smoke_gescheitert %} <strong><span aria-hidden="true">⚠</span> {% translate "Smoke-Test gescheitert" %}</strong>{% endif %}</p>
         <p><small>{% if u.aufgabe %}<a href="{% url 'aufgabe' projekt.kurz u.aufgabe.pk %}">{{ u.marke }}</a> · {% endif %}{{ u.am|date:"d.m.Y H:i" }}</small></p>
       {% else %}
         <p><strong>{% translate "Kein Stand" %}</strong></p>
@@ -29,10 +29,11 @@
     </section>
   </div>
 
-  <h2>{% translate "Aufgaben nach Schritt" %}</h2>
-  <p>{% blocktranslate count n=anzahl %}{{ n }} Aufgabe{% plural %}{{ n }} Aufgaben{% endblocktranslate %} · {% translate "Aktualisierung alle 15 s" %}</p>
+  <h2 class="unsichtbar">{% translate "Aufgaben nach Schritt" %}</h2>
+  <p class="leise">{% blocktranslate count n=anzahl %}{{ n }} Aufgabe{% plural %}{{ n }} Aufgaben{% endblocktranslate %} · {% translate "Aktualisierung alle 15 s" %}</p>
+  <div class="spalten">
   {% for spalte in spalten %}
-  <section>
+  <section class="spalte">
     <h3>{{ spalte.titel }}</h3>
     <p>{% blocktranslate count n=spalte.anzahl %}{{ n }} Aufgabe{% plural %}{{ n }} Aufgaben{% endblocktranslate %}</p>
     {% for k in spalte.sichtbar %}{% include "uebersicht/_karte.html" %}{% empty %}<p><small>{% translate "Noch keine Aufgabe in diesem Schritt." %}</small></p>{% endfor %}
@@ -44,4 +45,5 @@
     {% endif %}
   </section>
   {% endfor %}
+  </div>
 </div>

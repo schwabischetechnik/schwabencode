@@ -1,8 +1,8 @@
 {% extends "rahmen.html" %}{% load i18n %}
 {% comment %}Handformular eines Schritts (09 §4 „Handformular“, Maske 12): oben das Eingabepaket, darunter das Formular aus dem Ausgabeschema.{% endcomment %}
 {% block titel %}{{ titel }} – {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block brotkrumen %}<nav class="brotkrumen" aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › <a href="{{ aufgabe_url }}">{% translate "Aufgabe" %} {{ marke }}</a></nav>{% endblock %}
 {% block inhalt %}
-<nav aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › <a href="{{ aufgabe_url }}">{% translate "Aufgabe" %} {{ marke }}</a></nav>
 <header>
   <p>{% translate "Aufgabe" %} {{ marke }} · {{ projekt.name }}</p>
   <h1>{{ titel }}</h1>

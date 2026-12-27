@@ -116,6 +116,7 @@ Adressen stehen in Klammern. `<kurz>` ist `Projekt.kurz`. Jede Seite prüft Anme
 ## 5. Gestaltung
 
 - Eine Grundvorlage mit Kopfzeile (Anzeigename `SC_ANZEIGENAME`, Projektwahl, Eingangsliste mit Zähler, Konto), Hauptbereich, Fußzeile mit Version.
+  - Nachtrag 28.12.2026 (Gestaltung nach `docs/gestaltung/masken.md`): Anzeigename, Eingangsliste mit Zähler und Verwaltung stehen in einer Seitenleiste links, auf schmalen Bildschirmen oben. Die Kopfzeile trägt Brotkrumen, den Platz für die Projektwahl und das Konto. Die Version steht unten in der Seitenleiste.
 - Ein eigenes Stylesheet, höchstens 600 Zeilen, ohne Framework. Farben über CSS-Variablen, heller und dunkler Modus nach Systemeinstellung.
 - Zustände tragen immer Text **und** Farbe, nie Farbe allein.
 - Bedienbar mit der Tastatur, sichtbarer Fokus, Beschriftung an jedem Formularfeld, Kontrast mindestens 4.5:1 für Text.

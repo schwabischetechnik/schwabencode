@@ -4,7 +4,7 @@
   <div id="umgebung-{{ u.art }}">
     <h3>{{ u.art }} {% if u.vorhanden %}<span class="zustand zustand-ok">{% translate "angelegt" %}</span>{% else %}<span class="zustand zustand-offen">{% translate "fehlt" %}</span>{% endif %}</h3>
     {% if gespeichert and abschnitt == "umgebung-"|add:u.art %}<p class="bestaetigung" role="status">{% translate "Gespeichert." %}</p>{% endif %}
-    <form method="post" action="{% url 'einrichtung_umgebung' projekt.kurz u.art %}" hx-post="{% url 'einrichtung_umgebung' projekt.kurz u.art %}" hx-target="#umgebungen" hx-swap="outerHTML">
+    <form class="raster" method="post" action="{% url 'einrichtung_umgebung' projekt.kurz u.art %}" hx-post="{% url 'einrichtung_umgebung' projekt.kurz u.art %}" hx-target="#umgebungen" hx-swap="outerHTML">
       {% csrf_token %}
       {{ u.formular.as_div }}
       <button type="submit">{% translate "Umgebung speichern" %}</button>

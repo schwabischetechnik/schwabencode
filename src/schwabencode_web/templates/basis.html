@@ -7,15 +7,13 @@
   <link rel="stylesheet" href="{% static 'schwabencode.css' %}">
   <script src="{% static 'htmx.min.js' %}" defer></script>
 </head>
-<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
-  <header class="kopf">
-    <a class="kopf-name" href="/">{{ sc_anzeigename }}</a>
-    <nav class="kopf-nav" aria-label="{% translate 'Hauptnavigation' %}">
-      {% block projektwahl %}{% endblock %}
-      {% block eingang %}{% endblock %}
-      {% block konto %}{% endblock %}
-    </nav>
+<body class="{% if user.is_authenticated %}mit-leiste{% else %}ohne-leiste{% endif %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a class="sprung" href="#haupt">{% translate "Zum Inhalt" %}</a>
+  <header class="leiste">
+    <a class="marke" href="/"><svg viewBox="0 0 42 32" aria-hidden="true" focusable="false"><path d="M8 4 2 15h4l-5 9h6v6h2v-6h6l-5-9h4zM21 0l-7 13h5l-6 11h7v8h2v-8h7l-6-11h5zM34 4l-6 11h4l-5 9h6v6h2v-6h6l-5-9h4z"/></svg>{{ sc_anzeigename }}</a>
+    {% block leiste %}{% endblock %}
   </header>
+  {% block oben %}{% endblock %}
   <main id="haupt">
     {% block inhalt %}{% endblock %}
   </main>

@@ -1,5 +1,6 @@
 {% extends "rahmen.html" %}{% load i18n %}
 {% block titel %}{% translate "Befunde" %} · {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block brotkrumen %}{% include "aufgaben/_brotkrumen.html" %}{% endblock %}
 {% block inhalt %}
 {% include "aufgaben/handlung_teil_kopf.html" %}
 <h1>{% translate "Befunde" %}</h1>
@@ -9,7 +10,7 @@
   <fieldset>
     <legend>{% translate "Filter" %}</legend>
     {% for feld in filter %}<div>{{ feld.label_tag }} {{ feld }}</div>{% endfor %}
-    <button type="submit">{% translate "Filtern" %}</button>
+    <button class="neben" type="submit">{% translate "Filtern" %}</button>
   </fieldset>
 </form>
 

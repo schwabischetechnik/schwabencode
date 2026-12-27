@@ -1,5 +1,6 @@
 {% extends "rahmen.html" %}{% load i18n %}
 {% block titel %}{% blocktranslate %}{{ titel }} annehmen{% endblocktranslate %} · {{ marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block brotkrumen %}{% include "aufgaben/_brotkrumen.html" %}{% endblock %}
 {% block inhalt %}
 {% include "aufgaben/handlung_teil_kopf.html" %}
 <h1>{% blocktranslate %}{{ titel }} annehmen{% endblocktranslate %}</h1>
@@ -38,7 +39,7 @@
   <form method="post" action="{% url 'annahme_zurueckweisen' projekt.kurz aufgabe.pk lauf.nummer %}">
     {% csrf_token %}{{ grund_form.erwartete_version }}
     <div><label for="{{ grund_form.grund.id_for_label }}">{% translate "Grund der Zurückweisung" %}</label> {{ grund_form.grund }} {{ grund_form.grund.errors }}</div>
-    <button type="submit">{% translate "Zurückweisen" %}</button>
+    <button class="neben" type="submit">{% translate "Zurückweisen" %}</button>
   </form>
 </section>
 {% endif %}

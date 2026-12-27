@@ -1,2 +1,1 @@
-{% load i18n %}<nav aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › <a href="{% url 'aufgabe' projekt.kurz aufgabe.pk %}">{% translate "Aufgabe" %} {{ marke }}</a></nav>
-{% if meldung %}<p class="hinweis" role="alert">{{ meldung }}</p>{% endif %}
+{% load i18n %}{% if meldung %}<p class="hinweis" role="alert">{{ meldung }}</p>{% endif %}

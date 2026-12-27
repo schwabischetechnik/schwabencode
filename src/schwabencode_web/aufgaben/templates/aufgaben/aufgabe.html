@@ -1,11 +1,13 @@
 {% extends "rahmen.html" %}{% load i18n %}
 {% block titel %}{{ aufgabe.titel|default:marke }} – {{ sc_anzeigename }}{% endblock %}
+{% block brotkrumen %}<nav class="brotkrumen" aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › <span>{% translate "Aufgabe" %} {{ marke }}</span></nav>{% endblock %}
 {% block inhalt %}
-<nav aria-label="{% translate 'Brotkrumen' %}"><a href="{% url 'tafel' projekt.kurz %}">{{ projekt.name }}</a> › {% translate "Aufgabe" %} {{ marke }}</nav>
+<div class="aufgabe">
 {% include "aufgaben/_aufgabe_kopf.html" %}
 
 <section aria-labelledby="schritte-titel">
-  <h2 id="schritte-titel">{% translate "Schritte der Aufgabe" %}</h2>
+  <h2 id="schritte-titel" class="unsichtbar">{% translate "Schritte der Aufgabe" %}</h2>
+  <div class="schrittleiste">
   {% for gruppe in leiste %}
   <section>
     <h3>{{ gruppe.titel }}</h3>
@@ -17,14 +19,18 @@
     </ol>
   </section>
   {% endfor %}
+  </div>
 </section>
 
 <section aria-labelledby="unterlagen-titel">
-  <h2 id="unterlagen-titel">{% translate "Unterlagen" %}</h2>
-  <nav aria-label="{% translate 'Unterlagen' %}">
-    <a href="#plan">{% translate "Plan" %}</a> · <a href="#befunde">{% translate "Befunde" %}</a> · <a href="#notizen">{% translate "Notizen" %}</a> · <a href="#chat">{% translate "Chat" %}</a> · <a href="#deployprotokolle">{% translate "Deployprotokolle" %}</a> · <a href="#outbox">{% translate "Forgejo-Ausgang" %}</a>
+  <h2 id="unterlagen-titel" class="unsichtbar">{% translate "Unterlagen" %}</h2>
+  {% comment %}Was gerade zu tun oder kaputt ist, steht vor den Reitern, nie nur in einem verborgenen Reiter.{% endcomment %}
+  {% if aufgabe.schritt == "chat" %}<p><a class="knopf" href="{% url 'chat' projekt.kurz aufgabe.pk %}">{% translate "Zum Chat: Nachricht, Entwurf erzeugen, Ohne Chat fortfahren" %}</a></p>{% endif %}
+  {% if outbox_gescheitert %}<p role="alert">{% translate "Forgejo-Spiegel unvollständig" %} · <a href="#outbox">{% translate "Forgejo-Ausgang" %}</a></p>{% endif %}
+  <nav class="reiter-navi" aria-label="{% translate 'Unterlagen' %}">
+    <a href="#plan">{% translate "Plan" %}</a> <a href="#befunde">{% translate "Befunde" %}</a> <a href="#notizen">{% translate "Notizen" %}</a> <a href="#chat">{% translate "Chat" %}</a> <a href="#deployprotokolle">{% translate "Deployprotokolle" %}</a> <a href="#outbox">{% translate "Forgejo-Ausgang" %}</a>
   </nav>
-
+  <div class="reiter">
   <section id="plan">
     <h3>{% translate "Plan" %}</h3>
     {% if plan %}<pre>{{ plan }}</pre>{% else %}<p>{% translate "Noch kein Plan." %}</p>{% endif %}
@@ -33,14 +39,14 @@
   <section id="befunde">
     <h3>{% translate "Befunde" %}</h3>
     {% if befunde %}
-    <table>
+    <div class="tabelle-rahmen"><table>
       <thead><tr><th scope="col">{% translate "Befund" %}</th><th scope="col">{% translate "Schwere" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Quelle" %}</th><th scope="col">{% translate "Runde" %}</th><th scope="col">{% translate "Stelle" %}</th></tr></thead>
       <tbody>
       {% for f in befunde %}
         <tr><td>{{ f.titel }}</td><td>{{ f.schwere }}</td><td>{{ f.status }}</td><td>{{ f.quelle }}</td><td>{{ f.runde }}</td><td><code>{{ f.stelle }}</code></td></tr>
       {% endfor %}
       </tbody>
-    </table>
+    </table></div>
     {% comment %}W5b: Seite „Befunde“ mit Filter und der Auswahl für offene Fälle (09 §4, 03 §6).{% endcomment %}
     {% else %}<p>{% translate "Keine Befunde." %}</p>{% endif %}
   </section>
@@ -48,16 +54,16 @@
   <section id="notizen">
     <h3>{% translate "Notizen" %}</h3>
     {% for n in notizen %}
-      <article><p><strong>{{ n.autor_name }}</strong> · <time datetime="{{ n.angelegt_am|date:'c' }}">{{ n.angelegt_am|date:"d.m.Y H:i" }}</time></p><p>{{ n.text|linebreaksbr }}</p></article>
+      <article class="karte"><p><strong>{{ n.autor_name }}</strong> · <time datetime="{{ n.angelegt_am|date:'c' }}">{{ n.angelegt_am|date:"d.m.Y H:i" }}</time></p><p>{{ n.text|linebreaksbr }}</p></article>
     {% empty %}<p>{% translate "Hier erscheinen Notizen zur Aufgabe." %}</p>{% endfor %}
   </section>
 
   <section id="chat">
     <h3>{% translate "Chatverlauf" %}</h3>
     {% for c in chat %}
-      <article><p><strong>{% if c.nutzer %}{{ c.nutzer.anzeigename }}{% else %}{{ c.get_rolle_display }}{% endif %}</strong> · <time datetime="{{ c.angelegt_am|date:'c' }}">{{ c.angelegt_am|date:"d.m.Y H:i" }}</time></p><p>{{ c.text|linebreaksbr }}</p></article>
+      <article class="karte"><p><strong>{% if c.nutzer %}{{ c.nutzer.anzeigename }}{% else %}{{ c.get_rolle_display }}{% endif %}</strong> · <time datetime="{{ c.angelegt_am|date:'c' }}">{{ c.angelegt_am|date:"d.m.Y H:i" }}</time></p><p>{{ c.text|linebreaksbr }}</p></article>
     {% empty %}<p>{% translate "Noch kein Chat." %}</p>{% endfor %}
-    <p><a href="{% url 'chat' projekt.kurz aufgabe.pk %}">{% if aufgabe.schritt == "chat" %}{% translate "Zum Chat: Nachricht, Entwurf erzeugen, Ohne Chat fortfahren" %}{% else %}{% translate "Chat ansehen" %}{% endif %}</a></p>
+    <p><a href="{% url 'chat' projekt.kurz aufgabe.pk %}">{% translate "Chat ansehen" %}</a></p>
   </section>
 
   <section id="deployprotokolle">
@@ -70,26 +76,28 @@
   <section id="outbox">
     <h3>{% translate "Forgejo-Ausgang" %}</h3>
     {% if outbox %}
-    <table>
+    <div class="tabelle-rahmen"><table>
       <thead><tr><th scope="col">{% translate "Folge" %}</th><th scope="col">{% translate "Aktion" %}</th><th scope="col">{% translate "Zustand" %}</th><th scope="col">{% translate "Versuche" %}</th><th scope="col">{% translate "Letzter Fehler" %}</th></tr></thead>
       <tbody>
       {% for o in outbox %}
         <tr><td>{{ o.folge }}</td><td>{{ o.aktion }}</td><td>{{ o.zustand }}</td><td>{{ o.versuche }}</td><td>{{ o.letzter_fehler }}</td></tr>
       {% endfor %}
       </tbody>
-    </table>
+    </table></div>
     {% if outbox_gescheitert %}
     {% comment %}04 Z.136: gescheiterte Zeile erneut senden, nur für P+ (09 Z.55).{% endcomment %}
-    <p role="alert">{% translate "Forgejo-Spiegel unvollständig" %}</p>
+    <p>{% translate "Gescheiterte Zeilen" %}</p>
     {% if darf_erneut_senden %}{% for o in outbox_gescheitert %}
-    <form method="post" action="{% url 'outbox_erneut_senden' projekt.kurz o.pk %}">{% csrf_token %}<button type="submit">{% blocktranslate with folge=o.folge aktion=o.aktion %}erneut senden: Folge {{ folge }} ({{ aktion }}){% endblocktranslate %}</button></form>
+    <form method="post" action="{% url 'outbox_erneut_senden' projekt.kurz o.pk %}">{% csrf_token %}<button type="submit" class="neben">{% blocktranslate with folge=o.folge aktion=o.aktion %}erneut senden: Folge {{ folge }} ({{ aktion }}){% endblocktranslate %}</button></form>
     {% endfor %}{% endif %}
     {% endif %}
     {% else %}<p>{% translate "Nichts an Forgejo zu senden." %}</p>{% endif %}
   </section>
+
+  </div>
 </section>
 
-<section aria-labelledby="verlauf-titel">
+<section id="laufverlauf" aria-labelledby="verlauf-titel">
   <h2 id="verlauf-titel">{% translate "Laufverlauf" %}</h2>
   {% for z in laeufe %}
     <details id="lauf-{{ z.lauf.nummer }}">
@@ -100,4 +108,5 @@
     </details>
   {% empty %}<p>{% translate "Noch kein Lauf." %}</p>{% endfor %}
 </section>
+</div>
 {% endblock %}

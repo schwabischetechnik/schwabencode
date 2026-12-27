@@ -1,7 +1,7 @@
 {% load i18n %}<section id="profil-{{ zeile.name }}" class="abschnitt">
   <h2>{{ zeile.name }}</h2>
   {% if gespeichert and abschnitt == zeile.name %}<p class="bestaetigung" role="status">{% translate "Gespeichert." %}</p>{% endif %}
-  <form method="post" action="{% url 'instanz_modell' zeile.name %}" hx-post="{% url 'instanz_modell' zeile.name %}" hx-target="#profil-{{ zeile.name }}" hx-swap="outerHTML">
+  <form class="raster" method="post" action="{% url 'instanz_modell' zeile.name %}" hx-post="{% url 'instanz_modell' zeile.name %}" hx-target="#profil-{{ zeile.name }}" hx-swap="outerHTML">
     {% csrf_token %}
     {{ zeile.formular.as_div }}
     <button type="submit">{% translate "Profil speichern" %}</button>
