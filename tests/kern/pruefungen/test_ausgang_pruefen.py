@@ -1721,6 +1721,14 @@ def _zitat(teil: str) -> str:
     fest=True,
     eingaben=(("2wxfogo4mvn4\u00fe\u00fea4\u07fe",), "J3eGZvZ280bXZuNMO\n+w75hNN\n-  ++"),
 )
+@example(  # A1698, Review 4: ganze Prozentform nur in gemischter Lesart
+    fest=True,
+    eingaben=(("\u00e4abcdefghijk lmn",), "%c3%a4abc\n+defghijk\n+lmn"),
+)
+@example(  # A1698, Review 4: dasselbe mit `+` am Ende der Form
+    fest=True,
+    eingaben=(("\u00e4abcdefghij ",), "%c3%a4abc\n+defghij\n+Q"),
+)
 @given(fest=st.just(False), eingaben=_t3_eingaben())
 def test_e31_keine_lesart_gibt_frei(fest: bool, eingaben: tuple[tuple[str, ...], str]) -> None:
     """T3 (Leitstand 16.12.): Kein Teil hängt an einer Lesart. Das Netz sperrt, wenn irgendeine
@@ -1775,6 +1783,29 @@ def test_e31_rand_nur_passende_zeichen() -> None:
     assert aus == f"+key={GESCHWAERZT}\n+next line"
     aus = schwaerzen("zz\n+%c3%a4cdefghij rest", bekannt=("ab-\u00e4cdefghij",))
     assert aus == f"zz\n+{GESCHWAERZT} rest"
+    # Review 4: Ein nur skelettgleicher Treffer zieht kein Randzeichen nach sich, das keine
+    # Lesart dem Wert zuordnet (Ausgabe wie vor A1698).
+    aus = schwaerzen("zz-0\n+>c%c3%a4\n+  +zz", bekannt=("---0c\u00e4 +.+c1-- ",))
+    assert aus == f"zz-{GESCHWAERZT}\n+  +zz"
+    aus = schwaerzen("zz\n+XDl-Y3gxeGM4OGJ6O", bekannt=("/a \u00e4__a+ ~\\9~cx1xc88bz8",))
+    assert aus == f"zz\n+{GESCHWAERZT}"
+
+
+def test_e31_rand_langer_lauf_linear(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A1698, Review 4: Ein langer Lauf aus `-` vor dem Wert (Trennlinien) kostet linear viele
+    Schritte, nicht quadratisch (vorher 22 s für 6000 Zeichen)."""
+    zaehler = [0]
+    echt = geheimnisse._schritt
+
+    def gezaehlt(stellen: set[int], art: str, d: str) -> set[int]:
+        zaehler[0] += 1
+        return echt(stellen, art, d)
+
+    monkeypatch.setattr(geheimnisse, "_schritt", gezaehlt)
+    w = ('8"+000000000', "~00000000000")
+    aus = schwaerzen("zz" + "-" * 6000 + "MDAwMDAwMDAwMD", bekannt=w)
+    assert aus.endswith(GESCHWAERZT)
+    assert zaehler[0] < 200_000, zaehler[0]
 
 
 def test_e31_orakel_positivkontrolle() -> None:
