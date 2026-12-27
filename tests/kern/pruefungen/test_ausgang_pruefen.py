@@ -1686,6 +1686,33 @@ def _zitat(teil: str) -> str:
         kommentar._serialisieren({"patch": " -+-ab\n-cx%c\n+3%a4%c3%a4%c3%a4%c3%a4"}),
     ),
 )
+@example(  # A1698, Review 2: Faltenpräfix fällt weg, das `+` kommt aus einem L weiter außen
+    fest=True,
+    eingaben=(("a0~0~~~a~00~0",), "QQ+\n-MH5\n+fmF+MDBQQ"),
+)
+@example(  # A1698, Review 2: dasselbe hinten
+    fest=True,
+    eingaben=(("aa~a~a~00~~~~~a",), "QQfmF\n+YX4wMH5\n-+QQ"),
+)
+@example(  # A1698, Review 2: dasselbe URL-safe
+    fest=True,
+    eingaben=(("a0~~aa~a~~~0~aa~a",), "QQ-\n+fjB\n-YWF-YQ=QQ"),
+)
+@example(  # A1698, Review 2: dasselbe serialisiert (Masken)
+    fest=True,
+    eingaben=(
+        ("a0~~aa~a~~~0~aa~a",),
+        kommentar._serialisieren({"patch": "QQ--\n+fjB\n-YWF-YQ=QQ"}),
+    ),
+)
+@example(  # A1698, Review 2: ganze Prozentform als Randschlüssel
+    fest=True,
+    eingaben=(("- -abcdefghi\u00e4",), "Q-\n+-abcdef\n-ghi%c3%a4"),
+)
+@example(  # A1698, Review 2: Rand hinten
+    fest=True,
+    eingaben=(("~a~aaaa0~0a000~~",), "QQMH4w\n+YTAwMH5\n+Z"),
+)
 @given(fest=st.just(False), eingaben=_t3_eingaben())
 def test_e31_keine_lesart_gibt_frei(fest: bool, eingaben: tuple[tuple[str, ...], str]) -> None:
     """T3 (Leitstand 16.12.): Kein Teil hängt an einer Lesart. Das Netz sperrt, wenn irgendeine
@@ -1724,6 +1751,13 @@ def test_e31_rand_plus_gemischte_lesart() -> None:
     assert any(a == rand for a, _ in orakel), orakel
     assert all(any(v <= a and e <= b for v, b, _ in ersetzt) for a, e in orakel), (orakel, ersetzt)
     assert _ganz_ersetzt(x, aus, orakel) == "mehrdeutig"
+
+
+def test_e31_rand_pw_vorn_bleibt() -> None:
+    """A1698, Review 2: Ein Faltenpräfix mit Einrückung dahinter liegt vorn nie am Wert (Lesart
+    „Daten“: der Leerraum trennt), Präfix und Einrückung der Diff-Zeile bleiben stehen."""
+    w = ('8"+000000000', "~00000000000")
+    assert schwaerzen("zz0\n+    MDAwMDAwMDAwMD\n+zz", bekannt=w) == f"zz0\n+    {GESCHWAERZT}\n+zz"
 
 
 def test_e31_orakel_positivkontrolle() -> None:

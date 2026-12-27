@@ -800,21 +800,36 @@ def _rand_erweitert(
     skelett: _Skelett, sicht: str, von: int, bis: int, menge: "_Pruefmenge"
 ) -> tuple[int, int]:
     """Die Skelettspanne `[von, bis)` als Spanne im Text, an jedem Rand um die `+`/`-` der Lücke
-    erweitert, die ein Normteil mit dem Skelett am Rand dort tragen kann (A1698): höchstens so
-    viele, wie das längste `d_0` bzw. `d_L` eines solchen Normteils hat. Ein `+`/`-` ist ein
-    wörtliches Zeichen (`L`) oder das Präfix einer Falte (`P`); vom Präfix kommt nur das Zeichen
-    dazu, der Umbruch davor bleibt, wenn er außen liegt."""
+    erweitert, die ein Normteil mit einem Skelett, das dort beginnt bzw. endet, am Rand tragen
+    kann (A1698): bis so viele wörtliche `+`/`-` (`L`) darin liegen, wie das längste `d_0` bzw.
+    `d_L` hat, oder die Lücke zu Ende ist. Ein Faltenpräfix (`P`) zählt nicht, denn es kann in
+    einer Lesart wegfallen, es verschiebt nur die Grenze; vom Präfix kommt das Zeichen dazu, der
+    Umbruch davor bleibt, wenn er außen liegt. Ein Präfix mit Leerraum dahinter (`Pw`) liegt vorn
+    nie am Wert (Lesart „Daten“: der Leerraum trennt), hinten kann es das letzte Zeichen sein."""
     her, luecken = skelett.herkunft, skelett.luecken
-    laengen = [k for k in menge.rand_laengen if k <= bis - von]
-    vorn = max((menge.rand_vorn.get(sicht[von : von + k], 0) for k in laengen), default=0)
-    hinten = max((menge.rand_hinten.get(sicht[bis - k : bis], 0) for k in laengen), default=0)
+    vorn = max(
+        (menge.rand_vorn.get(sicht[von : von + k], 0) for k in menge.rand_laengen),
+        default=0,
+    )
+    hinten = max(
+        (menge.rand_hinten.get(sicht[bis - k : bis], 0) for k in menge.rand_laengen if k <= bis),
+        default=0,
+    )
     anfang, ende = her[von], her[bis - 1] + 1
-    zeichen = [e[3] for e in luecken[von] if e[0][0] in "LP"]
-    if vorn and zeichen:
-        anfang = zeichen[-min(vorn, len(zeichen))]
-    zeichen = [e[3] for e in luecken[bis] if e[0][0] in "LP"]
-    if hinten and zeichen:
-        ende = zeichen[min(hinten, len(zeichen)) - 1] + 1
+    zahl = 0
+    for art, _, _, stelle in reversed(luecken[von] if vorn else []):
+        if art[0] == "L" or (art[0] == "P" and not art.endswith("w")):
+            anfang = stelle
+            zahl += art[0] == "L"
+            if zahl == vorn:
+                break
+    zahl = 0
+    for art, _, _, stelle in luecken[bis] if hinten else []:
+        if art[0] in "LP":
+            ende = stelle + 1
+            zahl += art[0] == "L"
+            if zahl == hinten or art.endswith("w"):
+                break
     return anfang, ende
 
 
@@ -1112,7 +1127,7 @@ def _pruefmenge(werte: tuple[str, ...], rahmen: frozenset[str]) -> _Pruefmenge:
             skel_kurz.setdefault(len(skelett), {}).setdefault(skelett, set()).add(zwischen)
     rand_vorn: dict[str, int] = {}
     rand_hinten: dict[str, int] = {}
-    for w in norm_stuecke | norm_ganze:
+    for w in norm_stuecke | norm_ganze | {f for wert in werte for f in _normformen(wert)}:
         skelett, zwischen = _zerlegen(w)
         if skelett and zwischen[0]:
             rand_vorn[skelett] = max(rand_vorn.get(skelett, 0), len(zwischen[0]))
