@@ -72,8 +72,8 @@ Code-Kommentaren stehen deshalb Rollen und Ablagen aus dieser Zeit:
   auch in einem Klon ohne Git-Geschichte läuft. Ein Test prüft ihre SHA-256; die Datei wird nie
   bearbeitet.
 - Das Repo auf GitHub ist das führende. Was dort landet, ist dauerhaft öffentlich. Vor jedem Push
-  prüft `werkzeuge/veroeffentlichen.sh <ref> --muster <datei> [--seit <commit> | --neu-gegen
-  <remote>]` den ganzen Baum von `<ref>` und jeden neuen Commit: Autor, Committer, Nachricht, jeden
+  prüft `werkzeuge/veroeffentlichen.sh <ref> --muster <datei> [--seit <commit> |
+  --ganz]` den ganzen Baum von `<ref>` und jeden neuen Commit: Autor, Committer, Nachricht, jeden
   neuen Dateistand (auch Zwischenstände und Binärdateien) und jeden neuen Pfad. Die Musterdatei mit
   den Wörtern, die nicht hinausgehen dürfen, liegt außerhalb des Repos, weil sie die Wörter selbst
   enthält. Interne Arbeitsdateien sind in `.gitattributes` mit `export-ignore` markiert und dürfen

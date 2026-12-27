@@ -5,7 +5,7 @@
 - **Lizenz:** englischer Wortlaut in `LICENSE`, deutscher in `LIZENZ` (vorher beide in `LICENSE`),
   damit GitHub die EUPL-1.2 erkennt. Die Wortlaute sind unverändert (A1697).
 - **Veröffentlichung:** GitHub ist das führende Repo. `werkzeuge/veroeffentlichen.sh` prüft vor jedem
-  Push auch jeden neuen Commit (`--seit`, `--neu-gegen`); die Erzeugung eines geschichtslosen
+  Push auch jeden neuen Commit (`--seit`, für neue Zweige `--ganz`); die Erzeugung eines geschichtslosen
   Zweigs entfällt.
 
 ## 1.1.0 (23.12.2026, auf GitHub seit 27.12.2026)
