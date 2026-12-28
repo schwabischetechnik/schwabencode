@@ -42,10 +42,10 @@
 <section aria-labelledby="befunde-titel">
   <h2 id="befunde-titel">{% translate "Befunde und beantwortete Fragen" %}</h2>
   {% if lage.befunde %}
-  <table>
+  <div class="tabelle-rahmen"><table>
     <thead><tr><th scope="col">{% translate "Befund" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Schwere" %}</th><th scope="col">{% translate "Quelle" %}</th></tr></thead>
     <tbody>{% for f in lage.befunde %}<tr><td>{{ f.titel }}</td><td>{{ f.get_status_display }}</td><td>{{ f.schwere }}</td><td>{{ f.quelle }}</td></tr>{% endfor %}</tbody>
-  </table>
+  </table></div>
   {% else %}<p>{% translate "Keine Befunde in dieser Runde." %}</p>{% endif %}
   {% if lage.antworten %}
   <ul>{% for x in lage.antworten %}<li>{{ x.nr }} · {{ x.gewaehlt }}{% if x.anmerkung %} · {{ x.anmerkung }}{% endif %}</li>{% endfor %}</ul>

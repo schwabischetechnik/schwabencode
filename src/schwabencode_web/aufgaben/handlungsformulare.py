@@ -18,8 +18,10 @@ from django.utils.translation import gettext_lazy as _
 from schwabencode_kern.schema import ANNAHME_FELDER
 
 KLASSEN = (("trivial", _("trivial")), ("normal", _("normal")), ("gross", _("groß")))
+# Werte wie in den Schritt-Schemata; angezeigt klein wie die Klassen, aber mit Umlaut.
+_SPERRLISTE_TEXT = {"abhaengigkeiten": _("abhängigkeiten")}
 SPERRLISTE = tuple(
-    (w, w)
+    (w, _SPERRLISTE_TEXT.get(w, w))
     for w in (
         "datenbank",
         "berechtigung",
@@ -33,6 +35,14 @@ SPERRLISTE = tuple(
         "ausnahme",
     )
 )
+
+
+def sperrliste_text(werte: Sequence[str]) -> str:
+    """Die Sperrliste einer Aufgabe zum Anzeigen, mit denselben Texten wie im Annahmeformular."""
+    texte = dict(SPERRLISTE)
+    return ", ".join(str(texte.get(w, w)) for w in werte)
+
+
 ENTWURFSARTEN = (("aufgabe", _("Aufgabe")), ("epic", _("Epic")))
 ABSICHTEN = (
     ("defekt", _("Defekt")),
@@ -181,11 +191,11 @@ class GrundFormular(Versioniert):
 
 
 class DeployFormular(Versioniert):
-    """Deploy auslösen (09 §4 „Deploy“, 10 §5): bei Live die Kurzbezeichnung des Projekts als
+    """Deploy auslösen (09 §4 „Deploy“, 10 §5): bei Live den Kurznamen des Projekts als
     Bestätigung; V10 übersteuern nur mit Grund (P+, der Dienst prüft das Recht)."""
 
     bestaetigung = forms.CharField(
-        label=_("Kurzbezeichnung des Projekts zur Bestätigung"), required=False, strip=True
+        label=_("Kurzname des Projekts zur Bestätigung"), required=False, strip=True
     )
     uebersteuern_grund = forms.CharField(
         label=_("Grund für bewusstes Zurückgehen (V10 übersteuern)"),
@@ -203,7 +213,7 @@ class DeployFormular(Versioniert):
     def clean_bestaetigung(self) -> str:
         wert = str(self.cleaned_data.get("bestaetigung") or "")
         if self.kurz is not None and wert != self.kurz:
-            raise forms.ValidationError(_("Die Kurzbezeichnung stimmt nicht."))
+            raise forms.ValidationError(_("Der Kurzname stimmt nicht."))
         return wert
 
 

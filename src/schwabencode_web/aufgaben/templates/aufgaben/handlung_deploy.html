@@ -9,7 +9,7 @@
 <section aria-labelledby="vorpruefungen-titel">
   <h2 id="vorpruefungen-titel">{% translate "Vorprüfungen" %}</h2>
   {% if pruefungen %}
-  <table>
+  <div class="tabelle-rahmen"><table>
     <thead><tr><th scope="col">{% translate "Prüfung" %}</th><th scope="col">{% translate "Ergebnis" %}</th><th scope="col">{% translate "Sperrend" %}</th><th scope="col">{% translate "Text" %}</th></tr></thead>
     <tbody>{% for p in pruefungen %}<tr>
       <td>{{ p.name }}</td>
@@ -17,7 +17,7 @@
       <td>{% if p.sperrend %}{% translate "ja" %}{% else %}{% translate "nein" %}{% endif %}</td>
       <td>{{ p.text }}</td>
     </tr>{% endfor %}</tbody>
-  </table>
+  </table></div>
   {% endif %}
 </section>
 

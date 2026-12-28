@@ -34,7 +34,7 @@ from schwabencode_kern.zustand import (
     grundkennung,
 )
 from schwabencode_web import rechte
-from schwabencode_web.aufgaben import schrittformulare, steuerung
+from schwabencode_web.aufgaben import handlungsformulare, schrittformulare, steuerung
 from schwabencode_web.aufgaben.models import (
     Aufgabe,
     AufgabeZustand,
@@ -155,13 +155,19 @@ def schritt_von(kennung: str) -> Schritt | None:
     return SCHRITT_NACH_KENNUNG.get(grundkennung(kennung))
 
 
+# Zusätze, die ein Wort sind und kein Name: sie erscheinen ausgeschrieben. Ebenen und Arme der
+# Prüfkette (`audit:logik`, `diff-review:a`) bleiben Kennungen.
+ZUSATZ_TITEL = {"entwurf": _("Entwurf"), "nachricht": _("Nachricht"), "hand": _("von Hand")}
+
+
 def schritt_titel(kennung: str) -> str:
-    """Titel des Schritts, bei Unterläufen mit Zusatz („Audit-Ebenen: logik“)."""
+    """Titel des Schritts, bei Unterläufen mit Zusatz („Audit-Ebenen: logik“,
+    „Planungs-Chat: Entwurf“)."""
     s = schritt_von(kennung)
     if s is None:
         return kennung
     zusatz = kennung.partition(":")[2]
-    return f"{s.titel}: {zusatz}" if zusatz else s.titel
+    return f"{s.titel}: {ZUSATZ_TITEL.get(zusatz, zusatz)}" if zusatz else s.titel
 
 
 def schrittzustand(laeufe: Iterable[Schrittlauf]) -> str:
@@ -414,6 +420,7 @@ def _kopf_kontext(
         if web and aufgabe.zweig
         else "",
         "pr_url": f"{web}/pulls/{aufgabe.pr_nr}" if web and aufgabe.pr_nr is not None else "",
+        "sperrliste": handlungsformulare.sperrliste_text(aufgabe.sperrliste or []),
         "lage": {"wort": wort, "symbol": symbol, "text": text, "satz": LAGE_SATZ[wort]},
         "schritt_nr": s.nr if s else "",
         "schritt_titel": schritt_titel(aufgabe.schritt),

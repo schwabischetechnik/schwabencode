@@ -61,7 +61,7 @@
   <section id="chat">
     <h3>{% translate "Chatverlauf" %}</h3>
     {% for c in chat %}
-      <article class="karte"><p><strong>{% if c.nutzer %}{{ c.nutzer.anzeigename }}{% else %}{{ c.get_rolle_display }}{% endif %}</strong> · <time datetime="{{ c.angelegt_am|date:'c' }}">{{ c.angelegt_am|date:"d.m.Y H:i" }}</time></p><p>{{ c.text|linebreaksbr }}</p></article>
+      <article class="karte"><p><strong>{{ c.absender }}</strong> · <time datetime="{{ c.angelegt_am|date:'c' }}">{{ c.angelegt_am|date:"d.m.Y H:i" }}</time></p><p>{{ c.text|linebreaksbr }}</p></article>
     {% empty %}<p>{% translate "Noch kein Chat." %}</p>{% endfor %}
     <p><a href="{% url 'chat' projekt.kurz aufgabe.pk %}">{% translate "Chat ansehen" %}</a></p>
   </section>

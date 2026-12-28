@@ -524,7 +524,7 @@ def _mit_tatsachen(handlung: Callable[[], object]) -> str:
 @projekt_seite(Aktion.ANSEHEN)
 def deploy(request: HttpRequest, projekt: Projekt, aufgabe_id: int, kennung: str) -> HttpResponse:
     """`…/schritt/deploy-integration/` und `…/schritt/deploy-live/`: Vorprüfungen, Commit,
-    Umgebung, Schaltfläche „Auslösen“; bei Live die Kurzbezeichnung als Bestätigung.
+    Umgebung, Schaltfläche „Auslösen“; bei Live der Kurzname als Bestätigung.
 
     Recht: E+ für `int`, P+ für `live` (09 §2), schon zum Ansehen; der Dienst prüft es noch einmal.
     Die Tatsachen aus Git und SSH entstehen vor dem Dienstaufruf, außerhalb seiner Transaktion

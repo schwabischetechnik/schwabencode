@@ -191,7 +191,7 @@ Abgleichstand je Projekt.
   des Projekts. Wer dort auf den Hauptzweig schreiben darf, bestimmt, was auf den Umgebungen
   ausgeführt wird. Der Schutz des Hauptzweigs in Forgejo gehört deshalb zur Sicherheit der
   Anwendung.
-- Live löst nur ein Mensch mit der Rolle Leitung aus, nach Eingabe der Kurzbezeichnung des
+- Live löst nur ein Mensch mit der Rolle Leitung aus, nach Eingabe des Kurznamens des
   Projekts. Wer diese Rolle bekommt, entscheidet der Admin des Projekts.
 - Texte aus Aufgaben, Code und Protokollen gehen an den eingetragenen LLM-Anbieter. Bei einem
   lokalen Gerät bleiben sie im Haus, bei einem fremden Anbieter nicht.

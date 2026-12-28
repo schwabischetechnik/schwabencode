@@ -1,7 +1,7 @@
 {% load i18n %}<section id="rollen" class="abschnitt">
   <h2>{% translate "Rollen" %}</h2>
   {% if gespeichert and abschnitt == "rollen" %}<p class="bestaetigung" role="status">{% translate "Gespeichert." %}</p>{% endif %}
-  <table>
+  <div class="tabelle-rahmen"><table>
     <thead><tr><th scope="col">{% translate "Nutzer" %}</th><th scope="col">{% translate "Rolle" %}</th><th scope="col"><span class="unsichtbar">{% translate "Aktion" %}</span></th></tr></thead>
     <tbody>
     {% for r in rollen %}
@@ -19,7 +19,7 @@
       <tr><td colspan="3">{% translate "Noch keine Rollen vergeben." %}</td></tr>
     {% endfor %}
     </tbody>
-  </table>
+  </table></div>
   <form method="post" action="{% url 'einrichtung_rolle_vergeben' projekt.kurz %}" hx-post="{% url 'einrichtung_rolle_vergeben' projekt.kurz %}" hx-target="#rollen" hx-swap="outerHTML">
     {% csrf_token %}
     {{ rolle_formular.as_div }}

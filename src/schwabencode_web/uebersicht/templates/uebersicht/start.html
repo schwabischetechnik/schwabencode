@@ -23,19 +23,19 @@
 {% for g in gruppen %}
 <section>
   <h2>{{ g.name }} <span class="leise">({{ g.eintraege|length }})</span></h2>
-  <table>
-    <thead><tr><th scope="col">{% translate "Aufgabe" %}</th><th scope="col">{% translate "Art" %}</th><th scope="col">{% translate "Schritt" %}</th><th scope="col">{% translate "Offen seit" %}</th></tr></thead>
-    <tbody>
+  <div class="tabelle-rahmen"><table class="stapeln" role="table">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{% translate "Aufgabe" %}</th><th scope="col" role="columnheader">{% translate "Art" %}</th><th scope="col" role="columnheader">{% translate "Schritt" %}</th><th scope="col" role="columnheader">{% translate "Offen seit" %}</th></tr></thead>
+    <tbody role="rowgroup">
     {% for e in g.eintraege %}
-      <tr>
-        <td>{% if e.url %}<a href="{{ e.url }}">{{ e.marke }} · {{ e.aufgabe.titel }}</a>{% else %}{{ e.b.text }}{% endif %}</td>
-        <td><span aria-hidden="true">◷</span> {{ e.art }}</td>
-        <td>{{ e.schritt }}</td>
-        <td><time datetime="{{ e.b.angelegt_am|date:'c' }}">{{ e.b.angelegt_am|date:"d.m.Y H:i" }}</time></td>
+      <tr role="row">
+        <td role="cell">{% if e.url %}<a href="{{ e.url }}">{{ e.marke }} · {{ e.aufgabe.titel }}</a>{% else %}{{ e.b.text }}{% endif %}</td>
+        <td role="cell"><span aria-hidden="true">◷</span> {{ e.art }}</td>
+        <td role="cell">{{ e.schritt }}</td>
+        <td role="cell"><time datetime="{{ e.b.angelegt_am|date:'c' }}">{{ e.b.angelegt_am|date:"d.m.Y H:i" }}</time></td>
       </tr>
     {% endfor %}
     </tbody>
-  </table>
+  </table></div>
 </section>
 {% endfor %}
 

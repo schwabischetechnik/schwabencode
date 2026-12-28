@@ -12,7 +12,7 @@
       <span>{% if pr_url %}<a href="{{ pr_url }}">{% translate "Pull Request" %} #{{ aufgabe.pr_nr }}</a>{% else %}{% translate "PR ausstehend" %}{% endif %}</span>
       <a href="{{ befunde_url }}">{% translate "Befunde" %}</a>
     </p>
-    {% if aufgabe.sperrliste %}<p role="note" class="hinweis">⚠ {% translate "Sperrliste berührt" %}: {{ aufgabe.sperrliste|join:", " }}</p>{% endif %}
+    {% if aufgabe.sperrliste %}<p role="note" class="hinweis">⚠ {% translate "Sperrliste berührt" %}: {{ sperrliste }}</p>{% endif %}
   </header>
   <section id="aktueller-schritt" class="karte schritt-karte" aria-labelledby="aktueller-schritt-titel">
     <p><span aria-hidden="true">{{ lage.symbol }}</span> <strong>{{ lage.text }}</strong> · {% translate "Schritt" %} {{ schritt_nr }} · {{ schritt_titel }}</p>

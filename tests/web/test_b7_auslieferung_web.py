@@ -228,7 +228,7 @@ def test_deaktivierter_instanz_admin_spielt_nichts_ein(
 
 def test_post_auf_eine_andere_umgebung_wird_abgewiesen(monkeypatch: pytest.MonkeyPatch) -> None:
     """Diff-Review B7 (4): steht die Aufgabe in deploy-live, löst die int-Seite nichts aus (dort
-    fehlte die Bestätigung mit der Kurzbezeichnung)."""
+    fehlte die Bestätigung mit dem Kurznamen)."""
     b = _projekt(monkeypatch)
     a = _bei_live(b)
     c = angemeldet(b.nutzer("leitung"))

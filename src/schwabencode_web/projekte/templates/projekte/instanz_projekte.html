@@ -2,7 +2,7 @@
 {% block titel %}{% translate "Projekte" %} – {{ sc_anzeigename }}{% endblock %}
 {% block inhalt %}
 <h1>{% translate "Projekte" %}</h1>
-<table>
+<div class="tabelle-rahmen"><table>
   <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Kurzname" %}</th><th scope="col">{% translate "Repository" %}</th><th scope="col">{% translate "Zustand" %}</th></tr></thead>
   <tbody>
   {% for p in projekte %}
@@ -16,7 +16,7 @@
     <tr><td colspan="4">{% translate "Noch keine Projekte." %}</td></tr>
   {% endfor %}
   </tbody>
-</table>
+</table></div>
 <section id="anlegen" class="abschnitt">
   <h2>{% translate "Projekt anlegen" %}</h2>
   <form method="post" action="{% url 'instanz_projekte' %}">

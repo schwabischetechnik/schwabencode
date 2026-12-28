@@ -12,7 +12,7 @@
 <section aria-labelledby="gespraech-titel">
   <h2 id="gespraech-titel">{% translate "Gespräch" %}</h2>
   {% for c in verlauf %}
-    <article><p><strong>{% if c.nutzer %}{{ c.nutzer.anzeigename }}{% else %}{{ c.get_rolle_display }}{% endif %}</strong> · <time datetime="{{ c.angelegt_am|date:'c' }}">{{ c.angelegt_am|date:"d.m.Y H:i" }}</time></p><p>{{ c.text|linebreaksbr }}</p></article>
+    <article><p><strong>{{ c.absender }}</strong> · <time datetime="{{ c.angelegt_am|date:'c' }}">{{ c.angelegt_am|date:"d.m.Y H:i" }}</time></p><p>{{ c.text|linebreaksbr }}</p></article>
   {% empty %}<p>{% translate "Noch kein Chat." %}</p>{% endfor %}
   {% if fehlversuch %}
     <p>{% translate "Die KI konnte nicht antworten:" %} {{ fehlversuch.fehler }}</p>

@@ -2,7 +2,7 @@
 {% block titel %}{% translate "Verbindungen" %} – {{ sc_anzeigename }}{% endblock %}
 {% block inhalt %}
 <h1>{% translate "Verbindungen" %}</h1>
-<table>
+<div class="tabelle-rahmen"><table>
   <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Art" %}</th><th scope="col">{% translate "Zuletzt geprüft" %}</th><th scope="col">{% translate "Ergebnis" %}</th><th scope="col">{% translate "Sperre" %}</th></tr></thead>
   <tbody>
   {% for z in zeilen %}
@@ -17,7 +17,7 @@
     <tr><td colspan="5">{% translate "Noch keine Verbindungen." %}</td></tr>
   {% endfor %}
   </tbody>
-</table>
+</table></div>
 <section id="anlegen" class="abschnitt">
   <h2>{% translate "Verbindung anlegen" %}</h2>
   <ul>

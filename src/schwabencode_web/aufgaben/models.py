@@ -10,6 +10,7 @@ from typing import Any
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils.translation import gettext_lazy
 
 from schwabencode_web.grundmodelle import (
     AUSWAHL_LAENGE,
@@ -269,6 +270,13 @@ class ChatRolle(models.TextChoices):
     WERKZEUG = "werkzeug"
 
 
+CHAT_ABSENDER = {
+    ChatRolle.NUTZER.value: gettext_lazy("Nutzer"),
+    ChatRolle.KI.value: gettext_lazy("KI"),
+    ChatRolle.WERKZEUG.value: gettext_lazy("Werkzeug"),
+}
+
+
 class Chatnachricht(Zeitstempel):
     aufgabe = models.ForeignKey(Aufgabe, on_delete=models.PROTECT, related_name="chat")
     rolle = _auswahl(ChatRolle)
@@ -277,6 +285,13 @@ class Chatnachricht(Zeitstempel):
     lauf = models.ForeignKey(
         Schrittlauf, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
+
+    @property
+    def absender(self) -> str:
+        """Name im Verlauf: der Nutzer, sonst die Rolle als Wort („KI“, nicht der Wert „ki“)."""
+        if self.nutzer_id is not None:
+            return str(self.nutzer.anzeigename)
+        return str(CHAT_ABSENDER.get(self.rolle, self.rolle))
 
     class Meta:
         verbose_name_plural = "Chatnachrichten"

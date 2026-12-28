@@ -580,4 +580,13 @@ form.raster > p, form.raster > ul, form.raster > button { grid-column: 1 / -1; j
   .eingang li, .schritt-karte { grid-template-columns: minmax(0, 1fr); }
   .schritt-karte > .schritt-aktionen { justify-content: flex-start; grid-column: 1; grid-row: auto; }
   dl { grid-template-columns: minmax(0, 1fr); }
+  /* Listen wie „Wartet auf mich“: je Zeile eine Karte. Die Kopfzeile bleibt für Vorlesehilfen; dafür
+     trägt die Tabelle ausdrückliche Rollen, weil Safari sie sonst mit dem display-Wechsel verwirft. */
+  .stapeln thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .stapeln tbody, .stapeln tr { display: block; }
+  .stapeln tr { padding: 0.75rem 1rem; border-bottom: 1px solid var(--rand); }
+  .stapeln tbody tr:last-child { border-bottom: 0; }
+  .stapeln td { display: inline; padding: 0; border: 0; }
+  .stapeln td:first-child { display: block; margin-bottom: 0.25rem; }
+  .stapeln td:nth-child(n + 3)::before { content: " · " / ""; color: var(--leise); }
 }

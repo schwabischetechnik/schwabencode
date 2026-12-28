@@ -22,6 +22,18 @@ from schwabencode_web.projekte.models import (
 )
 
 KURZ_HINWEIS = gettext_lazy("2 bis 30 Zeichen: Kleinbuchstaben a–z, Ziffern und Bindestrich.")
+# Ohne eigene Beschriftung bildet Django sie aus dem Feldnamen („Repo besitzer“).
+BESCHRIFTUNGEN = {
+    "kurz": gettext_lazy("Kurzname"),
+    "repo_besitzer": gettext_lazy("Repo-Besitzer"),
+    "repo_name": gettext_lazy("Repo-Name"),
+    "sandbox_laufzeit": gettext_lazy("Sandbox-Laufzeit"),
+    "vier_augen": gettext_lazy("Vier-Augen-Prinzip"),
+    "ssh": gettext_lazy("SSH-Verbindung"),
+    "eingabe_budget": gettext_lazy("Eingabebudget"),
+    "ausgabe_budget": gettext_lazy("Ausgabebudget"),
+    "zeichen_je_token": gettext_lazy("Zeichen je Token"),
+}
 
 
 # `forms.ModelForm` ohne Typparameter: zur Laufzeit ist die Klasse nicht generisch
@@ -30,6 +42,7 @@ class ProjektAnlegenFormular(forms.ModelForm):
     class Meta:
         model = Projekt
         fields = dienste.ANLEGEN
+        labels = BESCHRIFTUNGEN
         help_texts = {"kurz": KURZ_HINWEIS}
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
@@ -41,12 +54,14 @@ class StammdatenFormular(forms.ModelForm):
     class Meta:
         model = Projekt
         fields = dienste.STAMMDATEN
+        labels = BESCHRIFTUNGEN
 
 
 class ArbeitsortFormular(forms.ModelForm):
     class Meta:
         model = Projekt
         fields = dienste.ARBEITSORT
+        labels = BESCHRIFTUNGEN
 
 
 class VerbindungenFormular(forms.ModelForm):
@@ -71,6 +86,7 @@ class UmgebungFormular(forms.ModelForm):
     class Meta:
         model = Umgebung
         fields = dienste.UMGEBUNG
+        labels = BESCHRIFTUNGEN
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
@@ -93,3 +109,4 @@ class ProfilFormular(forms.ModelForm):
     class Meta:
         model = Modellprofil
         fields = dienste.PROFIL
+        labels = BESCHRIFTUNGEN

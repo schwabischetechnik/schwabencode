@@ -9,7 +9,7 @@
 </section>
 <section id="warteschlangen" class="abschnitt">
   <h2>{% translate "Warteschlangen" %}</h2>
-  <table>
+  <div class="tabelle-rahmen"><table>
     <thead><tr><th scope="col">{% translate "Warteschlange" %}</th><th scope="col">{% translate "wartend" %}</th><th scope="col">{% translate "laufend" %}</th></tr></thead>
     <tbody>
     {% for s in schlangen %}
@@ -18,11 +18,11 @@
       <tr><td colspan="3">{% translate "Keine wartenden Jobs." %}</td></tr>
     {% endfor %}
     </tbody>
-  </table>
+  </table></div>
 </section>
 <section id="outbox" class="abschnitt">
   <h2>{% translate "Outbox" %}</h2>
-  <table>
+  <div class="tabelle-rahmen"><table>
     <thead><tr><th scope="col">{% translate "Projekt" %}</th><th scope="col">{% translate "Zustand" %}</th><th scope="col">{% translate "Zeilen" %}</th></tr></thead>
     <tbody>
     {% for o in outbox %}
@@ -31,7 +31,7 @@
       <tr><td colspan="3">{% translate "Nichts offen, nichts gescheitert." %}</td></tr>
     {% endfor %}
     </tbody>
-  </table>
+  </table></div>
   {% if gescheitert %}
   <h3>{% translate "Zuletzt gescheitert" %}</h3>
   <ul>
@@ -41,7 +41,7 @@
 </section>
 <section id="abgleich" class="abschnitt">
   <h2>{% translate "Abgleich je Projekt" %}</h2>
-  <table>
+  <div class="tabelle-rahmen"><table>
     <thead><tr><th scope="col">{% translate "Projekt" %}</th><th scope="col">{% translate "Zuletzt" %}</th><th scope="col">{% translate "Fehler in Folge" %}</th><th scope="col">{% translate "Gesperrt bis" %}</th><th scope="col">{% translate "Letzter Fehler" %}</th></tr></thead>
     <tbody>
     {% for p in projekte %}{% with s=p.abgleichstand %}
@@ -50,6 +50,6 @@
       <tr><td colspan="5">{% translate "Noch keine Projekte." %}</td></tr>
     {% endfor %}
     </tbody>
-  </table>
+  </table></div>
 </section>
 {% endblock %}
