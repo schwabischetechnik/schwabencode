@@ -8,6 +8,8 @@ from schwabencode_web.aufgaben.ansichten import schritt_titel
 from schwabencode_web.aufgaben.handlungsformulare import SPERRLISTE
 from schwabencode_web.aufgaben.models import Chatnachricht
 
+pytestmark = pytest.mark.db
+
 
 @pytest.mark.parametrize(
     ("kennung", "titel"),

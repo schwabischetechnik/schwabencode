@@ -5,6 +5,10 @@ waagerecht, statt die ganze Seite zu verbreitern. „Wartet auf mich“ stapelt 
 import re
 from pathlib import Path
 
+import pytest
+
+pytestmark = pytest.mark.db
+
 WEB = Path(__file__).resolve().parents[2] / "src" / "schwabencode_web"
 SCHMAL = "@media (max-width: 760px)"
 

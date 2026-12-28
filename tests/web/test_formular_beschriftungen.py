@@ -6,6 +6,8 @@ import pytest
 
 from schwabencode_web.projekte import formulare as f
 
+pytestmark = pytest.mark.db
+
 ERWARTET = {
     f.ProjektAnlegenFormular: {
         "kurz": "Kurzname",
